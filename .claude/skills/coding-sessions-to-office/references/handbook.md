@@ -86,7 +86,7 @@ Wenn sich eine Sitzung nicht direkt lesen lässt:
   nur die Datei. Beide Agenten laufen parallel, jeder in eigenem Worktree und eigenem Ordner.
 - **Prüfen, bevor etwas als fertig gilt:**
   1. `python3 -I <Skill>/scripts/check_records.py notes <Log> <Notizen…>` und
-     `python3 -I <Skill>/scripts/check_records.py minutes <Log> <Protokoll> 42000`.
+     `python3 -I <Skill>/scripts/check_records.py minutes <Log> <Protokoll> <Obergrenze>`.
   2. Lies jede Notiz und das ganze Protokoll selbst. Schlage zu jeder Aussage, die dir auffällt,
      die Quelle im Log nach (Zahlen, Zeitangaben, wer etwas entschieden hat, Überschriften, die
      mehr sagen als der Text). Berichtige mit `note change`.

@@ -121,23 +121,32 @@ Duplikate. Bis zur Freigabe änderst du eine Notiz mit `note change <ID> --sessi
 Nacherzählung**. Oliver: „Eine Nacherzählung kann niemand brauchen.“ Es hält fest, was besprochen,
 vorgeschlagen, eingewandt und entschieden wurde, und warum.
 
-- Ein Punkt je abgeschlossenem Gedanken, genau ein Sprecher je Punkt (`- Oliver: …` oder
-  `- Claude: …`), ganze kurze Sätze, am Ende die Ereignis-IDs. Kein Telegrammstil.
-- **Olivers Aussagen haben Vorrang.** Seine Wünsche, Einwände, Fragen und Entscheidungen bleiben
-  inhaltlich erhalten. Mehrere Gedanken aus einer Äußerung dürfen ein Punkt sein.
-- **Claudes Antworten schrumpfen auf den Kern:** meist ein Punkt je Antwort mit dem Vorschlag und
-  seinem Grund, der Rückfrage, dem Ergebnis oder der Warnung. Tabellen, Aufzählungen von Details,
-  Zwischenschritte und Vollzugsmeldungen („gespeichert, hochgeladen, geprüft“) fallen weg oder
-  werden ein Halbsatz. Mehrere Vollzugsmeldungen hintereinander werden ein Punkt mit mehreren IDs.
-- Eine Zustimmung ist ein eigener Punkt und sagt, wozu zugestimmt wird.
-- Eine Überschrift je Thema, in Alltagssprache und mit Datum, in der Reihenfolge des Gesprächs.
+- **Ein Punkt je Gedanke, nicht je Nachricht.** Ein Gedanke überspannt oft mehrere Nachrichten:
+  eine Frage, die Antwort, eine Rückfrage, die Zustimmung. Das ist EIN Punkt, der sagt, was am
+  Ende feststand, und alle beteiligten Ereignis-IDs nennt. Oliver: „Gedanken können mehrere
+  Nachrichten überspannen.“ Wer jede Nachricht einzeln wiedergibt, schreibt eine Nacherzählung.
+- Der Punkt gehört dem Sprecher, von dem der Gedanke stammt (`- Oliver: …` oder `- Claude: …`).
+  Was der andere dazu beigetragen hat, steht als Halbsatz darin („Claude hatte X vorgeschlagen“),
+  wenn es das Ergebnis geprägt hat; sonst fällt es weg. Lege nie Worte in den Mund eines Sprechers,
+  die der andere gesagt hat.
+- Reine Verständnisfragen, ihre Antworten, „Ja“, „Mach“ und Vollzugsmeldungen („gespeichert,
+  hochgeladen, geprüft“) sind keine eigenen Punkte. Ihre IDs stehen am Punkt des Gedankens, zu dem
+  sie gehören.
+- **Olivers Gedanken haben Vorrang.** Seine Wünsche, Einwände und Entscheidungen bleiben
+  inhaltlich erhalten, mit dem Grund.
+- **Von Claude bleibt der Kern:** der Vorschlag mit seinem Grund, die Warnung, das Ergebnis, und
+  was Claude nicht geprüft hat. Tabellen, Aufzählungen von Details und Zwischenschritte fallen weg.
+- Ganze kurze Sätze, am Ende die Ereignis-IDs. Kein Telegrammstil.
+- Eine Überschrift je Thema, die das Ergebnis nennt, in Alltagssprache und in der Reihenfolge des
+  Gesprächs. Bei mehrtägigen Sitzungen mit Datum. Richtwert: zwei bis vier Punkte je Thema.
 - Am Ende `## Entscheidungen` (nur was Oliver entschieden oder ausdrücklich bestätigt hat, je
   Eintrag eine Entscheidung), `## Aufgaben` (nur was jemand übernommen hat und noch aussteht) und
   `## Offene Punkte` (was am Ende offen blieb, ohne Doppeltes). Jeder Eintrag nennt den Sprecher
   und endet mit IDs.
 - Jede Äußerung des Logs kommt mindestens einmal als Quelle vor.
-- **Länge:** etwa 15 bis 20 Prozent der Länge des Logs, höchstens etwa 40.000 Zeichen. Zu kurz
-  (Telegrammstil mit unerklärten Kürzeln) ist genauso falsch wie zu lang.
+- **Länge:** Richtwert ein Punkt je vier bis sechs Äußerungen und etwa 5 bis 10 Prozent der Länge
+  des Logs, höchstens etwa 20.000 Zeichen; sehr kurze Sitzungen dürfen im Verhältnis länger sein.
+  Zu kurz (Telegrammstil mit unerklärten Kürzeln) ist genauso falsch wie zu lang.
 
 `minutes update` ersetzt den ganzen Text. Schreibe den Text in eine Datei F und führe aus:
 `office-web meeting join S --no-browser`, dann `office-web minutes update --session S --file F`.
@@ -217,7 +226,7 @@ Einträge mit `note change`, `decision change` und den `remove`-Befehlen.
 | Sprache | Englisch | Deutsch, Fachwörter erklärt |
 | Tags | stage, portal, hub … | eigene deutsche Liste |
 | Seiten holen | ein Agent liest mit `kinds`-Filter und tippt nichts ab | ohne Filter, jede Seite landet als Datei, ein Skript baut die Import-Datei |
-| Protokoll | höchstens etwa 16.000 Zeichen | verdichtet, 15 bis 20 Prozent des Logs, höchstens etwa 40.000 Zeichen |
+| Protokoll | ein Punkt je abgeschlossenem Gedanken, höchstens etwa 16.000 Zeichen | ein Punkt je Gedanke über mehrere Nachrichten hinweg, 5 bis 10 Prozent des Logs |
 | Modelle | Haiku oder Sonnet holen, Fable schreibt | Haiku holt und schreibt, die ausführende Sitzung prüft |
 | `meeting leave` | Teil des Ablaufs | nur auf Olivers Anweisung |
 | Entscheidungen | nach dem Schreiben melden | erst vorschlagen, nach Olivers Ja eintragen |

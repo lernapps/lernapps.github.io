@@ -37,29 +37,40 @@ zusammen.
 - Eine Überschrift `## …` je Thema, in Alltagssprache und mit Datum, in der Reihenfolge des
   Gesprächs (zum Beispiel „## 5. Oktober: Dank, Datenschutz und Cookies“, NICHT „E1 bis E5“).
   Richtwert: ein Thema je zusammenhängendem Gesprächsabschnitt, nicht je Äußerung.
-- Ein Punkt je abgeschlossenem Gedanken: `- Oliver: …` oder `- Claude: …`, ein bis zwei ganze
-  Sätze, am Ende die Ereignis-IDs `[12, 13]`. Genau EIN Sprecher je Punkt; mische nie die Worte
-  beider.
+- EIN PUNKT JE GEDANKE, NICHT JE NACHRICHT: `- Oliver: …` oder `- Claude: …`, ein bis drei ganze
+  Sätze, am Ende alle Ereignis-IDs, die zu dem Gedanken gehören, `[8, 9, 10, 11, 12]`.
+  Richtwert: zwei bis vier Punkte je Thema.
 
 ## Verdichten
 
-- OLIVERS Aussagen haben Vorrang: Seine Wünsche, Einwände, Fragen und Entscheidungen bleiben
-  inhaltlich erhalten, knapp formuliert. Mehrere Gedanken aus derselben Äußerung dürfen EIN Punkt
-  sein.
-- CLAUDES Antworten schrumpfen auf den Kern: meist EIN Punkt je Antwort (der Vorschlag mit seinem
-  Grund, die Rückfrage, das Ergebnis oder die Warnung). Tabellen, Aufzählungen von Details und
-  Zwischenschritte fallen weg. Vollzugsmeldungen („gespeichert, hochgeladen, geprüft“) werden ein
-  Halbsatz; mehrere hintereinander werden ein Punkt mit mehreren IDs. Keine Commit-Nummern, keine
-  Dateipfade, wenn sie nicht nötig sind.
-- Eine Zustimmung ist ein eigener Punkt und sagt, WOZU zugestimmt wird.
+- Ein Gedanke überspannt oft mehrere Nachrichten: Frage, Antwort, Rückfrage, Zustimmung. Schreibe
+  dafür EINEN Punkt, der sagt, was am Ende feststand und warum. Gib nicht jede Nachricht einzeln
+  wieder: Das wäre eine Nacherzählung.
+  Beispiel. Log: Oliver fragt „Wieso chrome?“ [8]; Claude erklärt den Begriff und nennt ihn selbst
+  Insider-Sprache [9]; Oliver: „Frame finde ich einfacher verständlich“ [10]; Claude kündigt die
+  Umbenennung an [11]; Oliver: „Also Site-Frame“ [12]. Protokoll, EIN Punkt:
+  `- Oliver: Der gemeinsame Rahmen heißt „Site-Frame“ statt „chrome“. Claude hatte „chrome“ gewählt
+  und selbst als Insider-Sprache eingeräumt; „Frame“ ist für Oliver leichter zu verstehen.
+  [8, 9, 10, 11, 12]`
+- Der Punkt gehört dem Sprecher, von dem der Gedanke stammt. Was der andere beigetragen hat, steht
+  als Halbsatz darin, wenn es das Ergebnis geprägt hat; sonst fällt es weg. Lege nie einem Sprecher
+  Worte in den Mund, die der andere gesagt hat.
+- Keine eigenen Punkte sind: reine Verständnisfragen und ihre Antworten, „Ja“, „Mach“,
+  Vollzugsmeldungen („gespeichert, hochgeladen, geprüft“). Ihre IDs stehen am Punkt des Gedankens,
+  zu dem sie gehören.
+- OLIVERS Gedanken haben Vorrang: Seine Wünsche, Einwände und Entscheidungen bleiben inhaltlich
+  erhalten, mit dem Grund.
+- Von CLAUDE bleibt der Kern: der Vorschlag mit seinem Grund, die Warnung, das Ergebnis, und was
+  Claude nicht geprüft hat. Tabellen, Aufzählungen von Details und Zwischenschritte fallen weg.
+  Keine Commit-Nummern, keine Dateipfade, wenn sie nicht nötig sind.
 - FACHWÖRTER: Schreibe in Alltagssprache. Kürzel einer Methode oder eines Werkzeugs lässt du weg
   oder erklärst sie beim ersten Vorkommen in einem Halbsatz, so wie das Log sie erklärt.
 - Erfinde nichts. Was nur Claude sagt, bleibt ein Punkt von Claude. Unklares kennzeichnest du als
   „unklar“. Zahlen, Zeiten und Grenzen übernimmst du genau.
 - Jede Äußerung (`<erste ID>` bis `<letzte ID>`) kommt mindestens einmal als Quelle vor.
 - Kein Geheimnis, kein Link; übernimm `[redacted]` nicht.
-- LÄNGE: `<Ziel-Länge>` Zeichen (die aufrufende Sitzung setzt 15 bis 20 Prozent der Länge des Logs
-  ein, höchstens 40.000). Deutlich darunter wird es Telegrammstil, deutlich darüber eine
+- LÄNGE: `<Ziel-Länge>` Zeichen (die aufrufende Sitzung setzt 5 bis 10 Prozent der Länge des Logs
+  ein, höchstens 20.000; Richtwert ein Punkt je vier bis sechs Äußerungen). Deutlich darunter wird es Telegrammstil, deutlich darüber eine
   Nacherzählung. Beides ist falsch.
 
 ## Schluss des Protokolls
