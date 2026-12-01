@@ -78,10 +78,15 @@ Vorschau und frage, ob du weitermachen sollst.
 - Freigegebene Notizen und Protokolle ändern sich nie. Schreibe neue.
 - Der Hub begrenzt die Länge des Protokolls nicht bei 16.000 Zeichen (ein Protokoll mit 161.000
   Zeichen wurde angenommen). Die Länge bestimmst du nach der Regel unten.
-- **Unklar:** Das Original sagt an einer Stelle „When an agent joins and leaves, the hub releases
-  the session“. Die Hilfe von `office meeting leave` sagt, dass Agenten eine Sitzung nicht offen
-  halten und ihr Verlassen nichts beendet. Solange Oliver das nicht geklärt hat, rufe
-  `meeting leave` nicht auf: Tritt bei, schreibe das Protokoll und bleibe in der Sitzung.
+- Erprobt am 1. Dezember 2026 mit `ccr-01EyV1Hd`: `meeting end` als `claude-web` hat die Sitzung
+  sofort freigegeben; Notizen, Protokoll und Entscheidungen standen danach im Archiv.
+- **`meeting leave` rufst du nur auf, wenn Oliver es sagt.** Das Original sagt an einer Stelle
+  „When an agent joins and leaves, the hub releases the session“; die Hilfe von
+  `office meeting leave` sagt, dass das Verlassen durch einen Agenten nichts beendet. Tritt bei,
+  schreibe das Protokoll und bleibe in der Sitzung.
+- Der Stop-Hook `scripts/sync.sh` ist in `.claude/settings.json` dieses Repositories eingetragen.
+  Er bringt jede Claude-Code-Sitzung in diesem Repository nach jedem Zug als `cc2-<ID>` in den
+  Mandanten `lernapps`. Ohne `office-web` auf dem Pfad tut er nichts.
 
 ## Deine Rolle: der Protokollant im Nachhinein
 
@@ -189,7 +194,8 @@ Einträge mit `note change`, `decision change` und den `remove`-Befehlen.
 - `scripts/check_records.py`: prüft Notizen und Protokoll gegen das Log (Form, IDs, Länge).
 - `scripts/export2office.py`: wandelt eine Export-Datei in das Import-Format.
 - `scripts/cc2office.py` und `scripts/sync.sh`: Stop-Hook, der eine laufende Claude-Code-Sitzung
-  selbst in das Office bringt (`cc2-<ID>`). Er ist in diesem Repository nicht eingetragen.
+  selbst in das Office bringt (`cc2-<ID>`). Er ist in `.claude/settings.json` eingetragen und
+  braucht `office-web`, `jq` und `python3`; fehlt `office-web`, endet er ohne Fehler.
 - `scripts/release-all.sh`, `scripts/run-curator.sh`: führt Oliver mit seinem eigenen Schlüssel aus.
 
 ## Nie
@@ -213,5 +219,5 @@ Einträge mit `note change`, `decision change` und den `remove`-Befehlen.
 | Seiten holen | ein Agent liest mit `kinds`-Filter und tippt nichts ab | ohne Filter, jede Seite landet als Datei, ein Skript baut die Import-Datei |
 | Protokoll | höchstens etwa 16.000 Zeichen | verdichtet, 15 bis 20 Prozent des Logs, höchstens etwa 40.000 Zeichen |
 | Modelle | Haiku oder Sonnet holen, Fable schreibt | Haiku holt und schreibt, die ausführende Sitzung prüft |
-| `meeting leave` | Teil des Ablaufs | nicht aufrufen, bis geklärt |
+| `meeting leave` | Teil des Ablaufs | nur auf Olivers Anweisung |
 | Entscheidungen | nach dem Schreiben melden | erst vorschlagen, nach Olivers Ja eintragen |

@@ -116,6 +116,10 @@ Wenn sich eine Sitzung nicht direkt lesen lässt:
   und Prüfung ([prompts/curator-lint.md](prompts/curator-lint.md)).
 - Bereiche für lernapps (Vorschlag, bis das Wiki eine eigene Ordnung hat): `plattformdesign`,
   `produkt`, `apps`, `tooling`, `betrieb`, `governance`, `prozess`.
+- **Der Hook** `scripts/sync.sh` (Ereignis `Stop` in `.claude/settings.json`) bringt die laufende
+  Sitzung nach jedem Zug in das Office (`cc2-<ID>`). Ist die Sitzung beendet oder lässt sie sich
+  nicht fortsetzen, beginnt er `-2`, dann `-3`. Er wirkt nur, wenn die Umgebung `office-web`
+  bereitstellt (Schritt 0).
 - Quellen findet der Kurator in einem Klon des Mandanten (`office sync init`) oder über
   `note list`, `minutes list` und `decision list`.
 
