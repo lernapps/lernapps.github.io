@@ -33,5 +33,5 @@ Werkzeugs und ein Aufruf des Skripts. Höre nicht vorzeitig auf.
 Zahl der gespeicherten Seiten, Zahl der direkt gelieferten Seiten, die älteste ausgegebene
 Ereigniszeit, der letzte Cursor, ob `has_more` False wurde, und jeder Fehler.
 
-Direkt gelieferte Seiten fehlen in der Import-Datei. Die aufrufende Sitzung entscheidet dann, ob sie
-diese Seiten einzeln nachlädt (zum Beispiel mit kleinerem `limit` und `after_id`).
+Direkt gelieferte Seiten fehlen in der Import-Datei. Die aufrufende Sitzung lädt sie nach, wie im
+Handbuch unter „Holen“ beschrieben (späterer Cursor, damit die Seite groß genug für eine Datei wird).

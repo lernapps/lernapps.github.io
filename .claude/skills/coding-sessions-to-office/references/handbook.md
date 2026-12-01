@@ -43,6 +43,13 @@ Flags wie `--tenant` stehen hinter dem Befehl: `office-web session list --tenant
   - Mit dem Filter `kinds` sind die Seiten klein genug, um direkt im Kontext des Agenten zu landen.
     Dann kann er sie nicht speichern, ohne sie abzutippen, und eine große Sitzung passt nicht in
     seinen Kontext. Deshalb ohne Filter.
+  - Eine kleine Seite (meist die älteste, mit dem Anfang der Sitzung) kommt trotzdem direkt zurück
+    und fehlt dann. Hole sie als große Seite nach: Rufe `list_events` mit `before_id` = der ID
+    eines Ereignisses auf, das etwa 80 Ereignisse nach dem Anfang liegt. Die Seite reicht dann
+    bis zum ersten Ereignis und wird als Datei gespeichert.
+  - Eine Sitzung mit weniger als etwa 50 Ereignissen passt ganz in eine direkt gelieferte Seite.
+    Dafür gibt es keinen Weg über Dateien. Frage Oliver, ob sie einen eigenen Import wert ist,
+    oder nimm eine Export-Datei.
   - Rückmeldungen von Sub-Agenten („Another Claude session sent a message“) und Task-Hinweise sehen
     aus wie Nachrichten eines Menschen. Das Skript erkennt sie an `origin`, `isSynthetic` und der
     fehlenden `client_platform`.
