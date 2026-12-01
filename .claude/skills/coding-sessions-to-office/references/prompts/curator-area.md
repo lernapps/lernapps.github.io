@@ -14,7 +14,7 @@ Mandanten `lernapps`. Niemand kann dir antworten: Entscheide selbst.
 ## Regeln für diesen Lauf
 
 - Quellen: die FREIGEGEBENEN Notizen, Protokolle und Entscheidungen der Sitzungen `<Sitzungen>`.
-  Finde sie im Klon `<Klon>` mit `grep -l "<Sitzung>" notes/*.md minutes/*.yaml decisions/*.md`
+  Finde sie im Klon `<Klon>` mit `grep -l "<Sitzung>" notes/*.md minutes/*.yaml decisions/*.yaml`
   (die Dateien nennen die Sitzung im Kopf) und lies sie. Überspringe Platzhalter (Dateien, die
   sagen, dass sie auf eine Freigabe warten). Führe im Klon nie Git und nie `office sync` aus.
 - Ausgabe: Seiten unter `documents/<Bereich>/` und EINE Übersicht `documents/<Bereich>/README.md`,
@@ -27,7 +27,9 @@ Mandanten `lernapps`. Niemand kann dir antworten: Entscheide selbst.
   Ändere sie nie.
 - Zusammenführen, nie verdoppeln: Mehrere Notizen zu einer Idee werden eine Seite. Eine Quelle
   steht in `sources` der Seiten, die sie stützt, und als Link neben der Aussage
-  (`[Notiz 12](../../notes/000012.md)`).
+  (`[Notiz 12](../../notes/000012.md)`). Notizen liegen als `notes/NNNNNN.md`, Protokolle als
+  `minutes/NNNNNN.yaml`, Entscheidungen als `decisions/NNNNNN.yaml`. Prüfe die Pfade mit
+  `office-web document list notes` (und `minutes`, `decisions`).
 - Sage, was nur Claude behauptet hat: Die Quellen kennzeichnen Aussagen, die kein Mensch bestätigt
   hat. Behalte diese Kennzeichnung. Lass Widersprüche zwischen Quellen sichtbar und löse sie mit
   der späteren oder verlässlicheren Quelle auf; sage das dazu.
