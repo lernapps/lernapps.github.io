@@ -26,12 +26,12 @@ ordered = sorted(events, key=events.get)
 if not more[ordered[0]]:
     print("OK: ältestes Ereignis", events[ordered[0]], "Ereignisse", len(ordered))
     sys.exit(0)
-# Cursor so wählen, dass die Seite davor groß genug für eine Datei ist (rund 70 000 Zeichen schon gespeicherter
+# Cursor so wählen, dass die Seite davor groß genug für eine Datei ist (rund 105 000 Zeichen schon gespeicherter
 # Ereignisse), aber klein genug, dass sie bis zum Anfang reicht (eine Seite fasst rund 120 000 Zeichen).
 total, pick = 0, ordered[-1]
 for uid in ordered:
     total += size[uid]
-    if total >= 70000:
+    if total >= 105000:
         pick = uid
         break
 print("ANFANG FEHLT: vor dem ältesten gespeicherten Ereignis (%s) gibt es weitere. Hole nach mit before_id = %s"
