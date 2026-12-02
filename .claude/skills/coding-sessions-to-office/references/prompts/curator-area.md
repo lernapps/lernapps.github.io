@@ -2,6 +2,11 @@
 
 (Vorlage. Ersetze `<Bereich>`, `<Sitzungen>`, `<Klon>` und `<Ordner>`.)
 
+Hinweis zu AGENTS.md: Die Prozessregeln dieses Repositories (workflows-Server, `whats_next`,
+Plan-Datei in `.vibe`, Feature-Branches) gelten für die Entwicklung von Features. Dieser Auftrag ist
+keine Entwicklung: Rufe den workflows-Server nicht auf, lege nichts in `.vibe` an und frage nicht
+zurück.
+
 Du bist der Kurator (Rolle in `references/curator.yaml`, Regeln in `references/office-memory.md`).
 Dieser Lauf gehört zu mehreren parallelen Läufen; jeder Lauf besitzt einen Bereich des Wikis des
 Mandanten `lernapps`. Niemand kann dir antworten: Entscheide selbst.

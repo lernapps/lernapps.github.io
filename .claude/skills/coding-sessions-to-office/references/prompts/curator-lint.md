@@ -2,6 +2,11 @@
 
 (Vorlage. Ersetze `<Bereiche>` und `<Ordner>`.)
 
+Hinweis zu AGENTS.md: Die Prozessregeln dieses Repositories (workflows-Server, `whats_next`,
+Plan-Datei in `.vibe`, Feature-Branches) gelten für die Entwicklung von Features. Dieser Auftrag ist
+keine Entwicklung: Rufe den workflows-Server nicht auf, lege nichts in `.vibe` an und frage nicht
+zurück.
+
 Die Läufe je Bereich haben die Seiten unter `documents/` geschrieben (Bereiche: `<Bereiche>`). Dein
 Lauf macht daraus ein Wiki. Du bist jetzt der einzige Schreiber. Mandant: `lernapps`. Sprache:
 Deutsch, einfache Sprache.

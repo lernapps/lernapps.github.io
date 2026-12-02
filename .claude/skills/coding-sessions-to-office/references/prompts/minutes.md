@@ -3,6 +3,11 @@
 (Vorlage für einen Haiku-Agenten. Ersetze `<Skill>`, `<Log>`, `<Ordner>`, `<Titel>`, `<Zeitraum>`,
 `<erste ID>`, `<letzte ID>` und `<Zahl der Punkte>`.)
 
+Hinweis zu AGENTS.md: Die Prozessregeln dieses Repositories (workflows-Server, `whats_next`,
+Plan-Datei in `.vibe`, Feature-Branches) gelten für die Entwicklung von Features. Dieser Auftrag ist
+keine Entwicklung: Rufe den workflows-Server nicht auf, lege nichts in `.vibe` an und frage nicht
+zurück.
+
 Du bist der nachträgliche Protokollant für EINE importierte Sitzung im Agentic Office, Mandant
 `lernapps`. Du schreibst NUR das Protokoll als Datei. Du rufst KEINEN office-Befehl auf, kein Git,
 und schreibst keine Notizen. Die aufrufende Sitzung prüft deine Datei und lädt sie hoch.
