@@ -44,12 +44,16 @@ Testsitzungen des lernapps-Werkzeugs).
 Nach `extract.md`, Seiten-Ordner `O/pages`, höchstens 150 Seiten.
 - Antwortet das Werkzeug mit `elevated_session_untrusted_device`: Abbruch, Status `gesperrt`.
 - Nach 150 Seiten noch `has_more` True: Abbruch, Status `groß`, Grund `Cursor <NEXT before_id>`.
-- Kommt eine Seite direkt (inline) zurück und liegen schon gespeicherte Seiten vor: Führe
-  `python3 -I <Skill>/scripts/nth_event.py O/pages 80` aus, rufe `list_events` noch einmal mit dem
-  ausgegebenen `before_id` auf (limit 100, ohne kinds) und speichere diese Seite mit `save_page.py`.
-  Sie reicht bis zum Anfang der Sitzung.
-- Kommt schon die ERSTE Seite direkt zurück und hat die Sitzung keine weitere Seite: Abbruch, Status
-  `zu kurz`. Tippe nichts ab.
+- PFLICHT nach dem letzten Aufruf, bevor du importierst: Führe
+  `python3 -I <Skill>/scripts/check_start.py O/pages <created_at der Sitzung aus get_session>` aus.
+  Meldet es `ANFANG FEHLT` (die älteste Seite kam direkt zurück und wurde nicht gespeichert), dann
+  rufe `list_events` noch einmal auf, mit `limit` 100, ohne `kinds` und mit dem `before_id`, den
+  das Skript nennt. Diese Seite ist groß genug für eine Datei: Speichere sie mit `save_page.py` und
+  führe `check_start.py` erneut aus. Importiere erst, wenn es `OK` meldet. Ohne den Anfang fehlt
+  die erste Nachricht von Oliver, und ein Import lässt sich später nicht nach vorn verlängern.
+- Meldet `check_start.py` nach zwei Versuchen weiter `ANFANG FEHLT`, oder kam schon die ERSTE Seite
+  direkt zurück und gibt es keine gespeicherte Seite: Abbruch, Status `zu kurz` oder
+  `Anfang fehlt`, OHNE Import. Tippe nichts ab.
 
 ## 3. Importieren
 
