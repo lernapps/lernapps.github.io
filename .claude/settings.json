@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/.claude/skills/coding-sessions-to-office/scripts/sync.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
