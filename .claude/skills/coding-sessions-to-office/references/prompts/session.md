@@ -45,7 +45,7 @@ Nach `extract.md`, Seiten-Ordner `O/pages`, höchstens 150 Seiten.
 - Antwortet das Werkzeug mit `elevated_session_untrusted_device`: Abbruch, Status `gesperrt`.
 - Nach 150 Seiten noch `has_more` True: Abbruch, Status `groß`, Grund `Cursor <NEXT before_id>`.
 - PFLICHT nach dem letzten Aufruf, bevor du importierst: Führe
-  `python3 -I <Skill>/scripts/check_start.py O/pages <created_at der Sitzung aus get_session>` aus.
+  `python3 -I <Skill>/scripts/check_start.py O/pages` aus.
   Meldet es `ANFANG FEHLT` (die älteste Seite kam direkt zurück und wurde nicht gespeichert), dann
   rufe `list_events` noch einmal auf, mit `limit` 100, ohne `kinds` und mit dem `before_id`, den
   das Skript nennt. Diese Seite ist groß genug für eine Datei: Speichere sie mit `save_page.py` und
