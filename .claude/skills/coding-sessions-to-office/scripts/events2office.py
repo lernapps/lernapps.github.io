@@ -21,6 +21,7 @@ SECRET = re.compile(
     r"|\bsk-[A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}"
     r"|\b(?:opl|ost|osc|cshk)_[A-Za-z0-9_-]{16,}|Bearer\s+[A-Za-z0-9._-]{16,}"
     r"|https?://claude\.ai/(?:share|artifact|public)\S*"
+    r"|https?://[^\s/]+/(?:share|s)/[A-Za-z0-9_-]{8,}\S*"
     r"|https?://\S*[?&](?:token|code|sig|signature|key)=\S+"
     r"|[?&](?:token|code)=[A-Za-z0-9_-]{12,}"
     r"|(?i:(?:token|secret|password|passwort|api[_-]?key)\s*[=:]\s*)\S+)", re.S)
