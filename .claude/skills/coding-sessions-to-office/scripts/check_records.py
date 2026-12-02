@@ -39,13 +39,17 @@ else:
     if limit and len(text) > limit:
         errors.append("Protokoll hat %d Zeichen, erlaubt sind %d" % (len(text), limit))
     for no, line in enumerate(text.splitlines(), 1):
+        if line.startswith("- - "):
+            errors.append("Zeile %d: doppelter Spiegelstrich" % no)
         if line.startswith("- ") and not re.match(r"- [^:]{1,30}: .*\[[\d,\s]+\]$", line):
             errors.append("Zeile %d: Punkt ohne Sprecher am Anfang oder ohne IDs am Ende" % no)
     for missing in sorted(cited(text) - ids):
         errors.append("ID %d steht nicht im Log" % missing)
     unused = sorted(ids - cited(text))
-    if unused:
-        errors.append("nicht zitierte Äußerungen: %s" % unused)
+    print("nicht zitierte Äußerungen:", len(unused), "von", len(ids))
+    for no, line in enumerate(text.splitlines(), 1):
+        if line.startswith("- ") and len(cited(line)) > 12:
+            errors.append("Zeile %d: mehr als 12 IDs an einem Punkt; nenne nur die Äußerungen, die ihn tragen" % no)
     if BAD.search(text) or "http" in text:
         errors.append("Link, Geheimnis oder [redacted] im Protokoll")
     print("Zeichen", len(text), "Punkte", sum(1 for l in text.splitlines() if l.startswith("- ")))

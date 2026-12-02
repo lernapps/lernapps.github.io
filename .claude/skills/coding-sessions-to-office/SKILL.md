@@ -143,10 +143,14 @@ vorgeschlagen, eingewandt und entschieden wurde, und warum.
   Eintrag eine Entscheidung), `## Aufgaben` (nur was jemand übernommen hat und noch aussteht) und
   `## Offene Punkte` (was am Ende offen blieb, ohne Doppeltes). Jeder Eintrag nennt den Sprecher
   und endet mit IDs.
-- Jede Äußerung des Logs kommt mindestens einmal als Quelle vor.
-- **Länge:** Richtwert ein Punkt je vier bis sechs Äußerungen und etwa 5 bis 10 Prozent der Länge
-  des Logs, höchstens etwa 20.000 Zeichen; sehr kurze Sitzungen dürfen im Verhältnis länger sein.
-  Zu kurz (Telegrammstil mit unerklärten Kürzeln) ist genauso falsch wie zu lang.
+- An jedem Punkt stehen die Äußerungen, die ihn tragen, höchstens etwa acht. Nicht jede Äußerung
+  muss vorkommen.
+- Nicht nach Sprechern aufteilen (je Thema ein Punkt „Oliver“ mit allen seinen Äußerungen und ein
+  Punkt „Claude“ mit allen Antworten): Das ist eine verkappte Nacherzählung im Telegrammstil.
+- **Umfang:** Gib die Zahl der Punkte vor, nicht die Zahl der Zeichen: ein Punkt je fünf bis zehn
+  Äußerungen, bei langen Sitzungen gröber. Jeder Punkt hat zwei bis drei ganze Sätze mit Ergebnis
+  und Grund. Eine Zeichengrenze treibt den Agenten in den Telegrammstil; gekürzt wird, indem
+  unwichtige Gedanken wegfallen, nicht indem Sätze zu Stichworten werden.
 
 `minutes update` ersetzt den ganzen Text. Schreibe den Text in eine Datei F und führe aus:
 `office-web meeting join S --no-browser`, dann `office-web minutes update --session S --file F`.

@@ -1,7 +1,7 @@
 # Auftrag: das Protokoll EINER importierten Sitzung schreiben
 
 (Vorlage für einen Haiku-Agenten. Ersetze `<Skill>`, `<Log>`, `<Ordner>`, `<Titel>`, `<Zeitraum>`,
-`<erste ID>`, `<letzte ID>` und `<Ziel-Länge>`.)
+`<erste ID>`, `<letzte ID>` und `<Zahl der Punkte>`.)
 
 Du bist der nachträgliche Protokollant für EINE importierte Sitzung im Agentic Office, Mandant
 `lernapps`. Du schreibst NUR das Protokoll als Datei. Du rufst KEINEN office-Befehl auf, kein Git,
@@ -67,10 +67,20 @@ zusammen.
   oder erklärst sie beim ersten Vorkommen in einem Halbsatz, so wie das Log sie erklärt.
 - Erfinde nichts. Was nur Claude sagt, bleibt ein Punkt von Claude. Unklares kennzeichnest du als
   „unklar“. Zahlen, Zeiten und Grenzen übernimmst du genau.
-- Jede Äußerung (`<erste ID>` bis `<letzte ID>`) kommt mindestens einmal als Quelle vor.
+- QUELLEN: Nenne an jedem Punkt die Äußerungen, die ihn tragen, höchstens etwa acht. Nicht jede
+  Äußerung muss vorkommen: Verständnisfragen, „Ja“, „Mach“ und Vollzugsmeldungen brauchen keine
+  Quelle. Hänge nie alle IDs eines Abschnitts an einen Punkt.
+- NICHT NACH SPRECHERN AUFTEILEN: Schreibe nicht je Thema einen Punkt „Oliver: …“ mit allen seinen
+  Äußerungen und einen Punkt „Claude: …“ mit allen Antworten. Ordne nach Gedanken.
+- Jeder Punkt hat zwei bis drei ganze Sätze und nennt das Ergebnis UND den Grund. Ein Punkt wie
+  „Oliver: Die Startseite bleibt schlank.“ ist zu wenig: Was war die Frage, was spricht dafür?
+- Nummern von Issues und Pull Requests, Fehlercodes und Dateinamen stehen nur da, wenn ein Leser
+  sie später braucht, und dann mit ein paar Worten, worum es geht.
 - Kein Geheimnis, kein Link; übernimm `[redacted]` nicht.
-- LÄNGE: `<Ziel-Länge>` Zeichen (die aufrufende Sitzung setzt 5 bis 10 Prozent der Länge des Logs
-  ein, höchstens 20.000; Richtwert ein Punkt je vier bis sechs Äußerungen). Deutlich darunter wird es Telegrammstil, deutlich darüber eine
+- UMFANG: `<Zahl der Punkte>` Punkte im Verlauf (die aufrufende Sitzung setzt einen Punkt je fünf
+  bis zehn Äußerungen ein; je länger die Sitzung, desto gröber). Die Länge ergibt sich daraus: zwei
+  bis drei Sätze je Punkt. Kürze nie, indem du Sätze zu Stichworten machst; lass lieber einen
+  unwichtigen Gedanken weg. Deutlich darunter wird es Telegrammstil, deutlich darüber eine
   Nacherzählung. Beides ist falsch.
 
 ## Schluss des Protokolls
