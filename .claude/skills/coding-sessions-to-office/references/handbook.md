@@ -35,6 +35,11 @@ Flags wie `--tenant` stehen hinter dem Befehl: `office-web session list --tenant
   [prompts/extract.md](prompts/extract.md). Er ruft `list_events` mit `limit: 100` und **ohne
   `kinds`** auf. Dann ist jede Seite so groß, dass der Harness sie als Datei speichert, und
   `scripts/save_page.py` legt sie ab und nennt den Cursor für die nächste Seite.
+- **Staffel bei großen Sitzungen:** `list_events` kann nur ein Modell aufrufen, kein Skript. Jeder
+  Aufruf lässt etwa tausend Token im Kontext des Agenten zurück, auch wenn er die Seite nicht
+  liest; nach rund 400 Seiten ist ein Haiku-Kontext voll. Gib jedem Agenten höchstens 150 Seiten
+  und starte den nächsten mit dem letzten Cursor und demselben Seiten-Ordner. Die größte Sitzung
+  bisher hatte 765 Seiten (37.577 Ereignisse, 906 Äußerungen).
 - **Import-Datei bauen:**
   `python3 -I <Skill>/scripts/events2office.py <Seiten-Ordner> <Sitzungs-ID> "<Titel>" > conversation.json`.
   Das Skript nennt auf stderr die Zahl der Äußerungen je Sprecher, die Zahl der maskierten Stellen
@@ -84,6 +89,12 @@ Wenn sich eine Sitzung nicht direkt lesen lässt:
   Dateien und trägt sie mit `note add` ein.
 - **Protokoll:** ein zweiter Haiku-Agent mit [prompts/minutes.md](prompts/minutes.md). Er schreibt
   nur die Datei. Beide Agenten laufen parallel, jeder in eigenem Worktree und eigenem Ordner.
+- **Sehr lange Sitzungen:** Passt das Log nicht in den Kontext eines Haiku-Agenten (mehr als etwa
+  250.000 Zeichen), teile es an Tagesgrenzen in Teile von etwa 150.000 Zeichen. Je Teil schreibt
+  ein Agent fünf bis sechs Notizen und einen Protokoll-Abschnitt ohne Kopf, mit eigenen
+  Abschnitten für Entscheidungen, Aufgaben und offene Punkte. Du fügst die Abschnitte zusammen,
+  schreibst den Kopf und führst die drei Schlussabschnitte zusammen: Was ein späterer Teil
+  erledigt hat, ist nicht mehr offen.
 - **Prüfen, bevor etwas als fertig gilt:**
   1. `python3 -I <Skill>/scripts/check_records.py notes <Log> <Notizen…>` und
      `python3 -I <Skill>/scripts/check_records.py minutes <Log> <Protokoll> <Obergrenze>`.
