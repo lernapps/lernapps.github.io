@@ -74,8 +74,10 @@ Wenn sich eine Sitzung nicht direkt lesen lässt:
 
 ## 2. Importieren
 
-- `office-web session import conversation.json --session ccr-<erste 8 Zeichen der ID nach "session_">`
-  (Beispiel: `session_01EyV1Hd…` wird `ccr-01EyV1Hd`).
+- `office-web session import conversation.json --session ccr-<erste 12 Zeichen der ID nach "session_">`
+  (Beispiel: `session_01XH9va3kk4VfE1qaUNPraF2` wird `ccr-01XH9va3kk4V`). Acht Zeichen reichen
+  nicht: Die Sitzungen ab November 2026 beginnen alle mit `016Nmpw`. Die ersten vier Sitzungen
+  tragen noch Namen mit acht Zeichen.
 - Hole dann das Log mit Ereignis-IDs:
   `python3 <Skill>/scripts/log2md.py ccr-<ID> <Arbeit>/log-<ID>.md <Arbeit>/events-<ID>.json`.
   Die IDs der Äußerungen gehören in die `Source:`-Zeilen der Notizen und an die Punkte des
@@ -113,6 +115,15 @@ Wenn sich eine Sitzung nicht direkt lesen lässt:
   - Ein Agent liest seine Notizen nach dem Schreiben nicht zurück: Prüfe sie selbst.
   - Der Stop-Hook der Umgebung meldet den Ordner `.claude/worktrees/` als ungetrackte Datei.
     Schließe ihn lokal in `.git/info/exclude` aus; committe ihn nicht.
+
+### Viele Sitzungen ohne Rückfrage
+
+Wenn Oliver viele Sitzungen am Stück abarbeiten lässt, verarbeitet je ein Haiku-Agent eine Sitzung
+von Anfang bis Ende mit [prompts/session.md](prompts/session.md): prüfen, ob sie zu lernapps
+gehört, holen, importieren, schreiben, in die Vorstufe laden. Er schreibt eine Zeile nach
+`results.tsv` und Vorschläge für Leitlinien in eine Datei. Starte etwa sechs Agenten zugleich, nach
+Alter. Du liest nicht mehr jedes Ergebnis: Prüfe Stichproben und sage Oliver, was ungeprüft ist.
+Nichts wird beendet, freigegeben oder als Entscheidung eingetragen, bevor er es sagt.
 
 ## 4. Freigeben
 

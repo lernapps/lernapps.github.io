@@ -199,6 +199,8 @@ Einträge mit `note change`, `decision change` und den `remove`-Befehlen.
   ab und nennt den Cursor für die nächste Seite.
 - `scripts/events2office.py`: baut aus den Seiten die Import-Datei und maskiert Geheimnisse und
   private Links.
+- `scripts/nth_event.py`: nennt den Cursor, mit dem eine kleine älteste Seite als große Seite
+  nachgeholt wird.
 - `scripts/log2md.py`: holt das Log einer importierten Sitzung mit Ereignis-IDs als lesbare Datei.
 - `scripts/check_records.py`: prüft Notizen und Protokoll gegen das Log (Form, IDs, Länge).
 - `scripts/export2office.py`: wandelt eine Export-Datei in das Import-Format.
