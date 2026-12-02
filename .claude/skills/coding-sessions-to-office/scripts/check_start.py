@@ -9,7 +9,7 @@ mit 1. Die erste Nachricht des Menschen steht fast immer in diesen ersten Ereign
 """
 import glob, json, os, sys
 
-events, more = {}, {}
+events, more, size = {}, {}, {}
 for path in glob.glob(os.path.join(sys.argv[1], "page-*.json")):
     page = json.load(open(path, encoding="utf-8"))
     for e in page.get("data", []):
@@ -17,6 +17,7 @@ for path in glob.glob(os.path.join(sys.argv[1], "page-*.json")):
         if isinstance(body, dict) and body.get("uuid"):
             uid = body["uuid"]
             events[uid] = e["created_at"]
+            size[uid] = len(json.dumps(e))
             more[uid] = more.get(uid, True) and bool(page.get("has_more"))
 if not events:
     print("ANFANG FEHLT: keine gespeicherten Seiten")
@@ -25,6 +26,15 @@ ordered = sorted(events, key=events.get)
 if not more[ordered[0]]:
     print("OK: ältestes Ereignis", events[ordered[0]], "Ereignisse", len(ordered))
     sys.exit(0)
+# Cursor so wählen, dass die Seite davor groß genug für eine Datei ist (rund 70 000 Zeichen schon gespeicherter
+# Ereignisse), aber klein genug, dass sie bis zum Anfang reicht (eine Seite fasst rund 120 000 Zeichen).
+total, pick = 0, ordered[-1]
+for uid in ordered:
+    total += size[uid]
+    if total >= 70000:
+        pick = uid
+        break
 print("ANFANG FEHLT: vor dem ältesten gespeicherten Ereignis (%s) gibt es weitere. Hole nach mit before_id = %s"
-      % (events[ordered[0]], ordered[min(80, len(ordered) - 1)]))
+      % (events[ordered[0]], pick))
+print("Kommt diese Seite als Datei, speichere sie mit save_page.py und prüfe erneut; das darf mehrmals nötig sein.")
 sys.exit(1)

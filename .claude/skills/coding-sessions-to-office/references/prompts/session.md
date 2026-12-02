@@ -51,7 +51,7 @@ Nach `extract.md`, Seiten-Ordner `O/pages`, höchstens 150 Seiten.
   das Skript nennt. Diese Seite ist groß genug für eine Datei: Speichere sie mit `save_page.py` und
   führe `check_start.py` erneut aus. Importiere erst, wenn es `OK` meldet. Ohne den Anfang fehlt
   die erste Nachricht von Oliver, und ein Import lässt sich später nicht nach vorn verlängern.
-- Meldet `check_start.py` nach zwei Versuchen weiter `ANFANG FEHLT`, oder kam schon die ERSTE Seite
+- Meldet `check_start.py` nach fünf Versuchen weiter (es nennt jedes Mal einen neuen Cursor) `ANFANG FEHLT`, oder kam schon die ERSTE Seite
   direkt zurück und gibt es keine gespeicherte Seite: Abbruch, Status `zu kurz` oder
   `Anfang fehlt`, OHNE Import. Tippe nichts ab.
 
