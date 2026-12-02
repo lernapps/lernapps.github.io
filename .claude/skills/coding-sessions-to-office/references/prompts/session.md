@@ -28,10 +28,16 @@ Bei jedem Abbruch unten: Schreibe eine Zeile `K<TAB><Status><TAB><Grund><TAB><Ti
 ## 1. Gehört die Sitzung dazu?
 
 Rufe `mcp__claude-code-remote__get_session` für die Sitzung auf (Schema bei Bedarf mit ToolSearch
-laden). Merke dir den Titel und die Repositories (`session_context.sources`). Mach weiter, wenn
-mindestens ein Repository `github.com/lernapps/…` ist oder der Titel klar eine Lern-App oder das
-lernapps-Werkzeug betrifft. Sonst Abbruch mit Status `übersprungen`, Grund `kein lernapps-Repository:
-<Repos>`.
+laden). Merke dir den Titel und die Repositories (`session_context.sources`).
+
+Abbruch mit Status `übersprungen`, Grund `anderes Projekt: <Repos>` NUR, wenn ALLE Repositories zu
+einem anderen Projekt gehören: `agentic-office`, `homelab`, `homelab-apps`, `local-ai`, `pdt42`,
+`biz42`, `cli42`, `arc42-language`, `renovate-config`, `opencode…`, `workflows`, `skills-coding`.
+
+In allen anderen Fällen mach weiter: Repositories unter `lernapps/…`, einzelne Lern-Apps unter
+`mrsimpson/…` (zum Beispiel `kniffel-trainer`, `textcheck`, `typonaut`, `heureka`; sie sind mit dem
+lernapps-Werkzeug gebaut), und Sitzungen ohne Repository (zum Beispiel Eval-Läufe und
+Testsitzungen des lernapps-Werkzeugs).
 
 ## 2. Seiten holen
 
