@@ -54,6 +54,13 @@ def main(pages, session, title):
             if text:
                 last = {"speaker": "claude", "text": text, "time": time}
             continue
+        if isinstance(content, list):
+            # Nachricht mit Anhang: Text behalten, jedes Bild als Hinweis nennen. Werkzeug-Ergebnisse sind keine Äußerung.
+            parts = [b for b in content if isinstance(b, dict)]
+            if any(b.get("type") == "tool_result" for b in parts):
+                continue
+            content = "\n".join(["[Bild angehängt]" if b.get("type") == "image" else b.get("text", "")
+                                 for b in parts if b.get("type") in ("image", "text")])
         if not isinstance(content, str) or c.get("isSynthetic") or c.get("parent_tool_use_id") or "origin" in c:
             continue
         platform = c.get("client_platform")
