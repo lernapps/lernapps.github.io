@@ -126,39 +126,13 @@ Duplikate. Bis zur Freigabe änderst du eine Notiz mit `note change <ID> --sessi
 (die Tags ersetzen die alten).
 
 **Protokoll** (`minutes update`). Es ist die verdichtete Niederschrift der Sitzung, **keine
-Nacherzählung**. Oliver: „Eine Nacherzählung kann niemand brauchen.“ Es hält fest, was besprochen,
-vorgeschlagen, eingewandt und entschieden wurde, und warum.
-
-- **Ein Punkt je Gedanke, nicht je Nachricht.** Ein Gedanke überspannt oft mehrere Nachrichten:
-  eine Frage, die Antwort, eine Rückfrage, die Zustimmung. Das ist EIN Punkt, der sagt, was am
-  Ende feststand, und alle beteiligten Ereignis-IDs nennt. Oliver: „Gedanken können mehrere
-  Nachrichten überspannen.“ Wer jede Nachricht einzeln wiedergibt, schreibt eine Nacherzählung.
-- Der Punkt gehört dem Sprecher, von dem der Gedanke stammt (`- Oliver: …` oder `- Claude: …`).
-  Was der andere dazu beigetragen hat, steht als Halbsatz darin („Claude hatte X vorgeschlagen“),
-  wenn es das Ergebnis geprägt hat; sonst fällt es weg. Lege nie Worte in den Mund eines Sprechers,
-  die der andere gesagt hat.
-- Reine Verständnisfragen, ihre Antworten, „Ja“, „Mach“ und Vollzugsmeldungen („gespeichert,
-  hochgeladen, geprüft“) sind keine eigenen Punkte. Ihre IDs stehen am Punkt des Gedankens, zu dem
-  sie gehören.
-- **Olivers Gedanken haben Vorrang.** Seine Wünsche, Einwände und Entscheidungen bleiben
-  inhaltlich erhalten, mit dem Grund.
-- **Von Claude bleibt der Kern:** der Vorschlag mit seinem Grund, die Warnung, das Ergebnis, und
-  was Claude nicht geprüft hat. Tabellen, Aufzählungen von Details und Zwischenschritte fallen weg.
-- Ganze kurze Sätze, am Ende die Ereignis-IDs. Kein Telegrammstil.
-- Eine Überschrift je Thema, die das Ergebnis nennt, in Alltagssprache und in der Reihenfolge des
-  Gesprächs. Bei mehrtägigen Sitzungen mit Datum. Richtwert: zwei bis vier Punkte je Thema.
-- Am Ende `## Entscheidungen` (nur was Oliver entschieden oder ausdrücklich bestätigt hat, je
-  Eintrag eine Entscheidung), `## Aufgaben` (nur was jemand übernommen hat und noch aussteht) und
-  `## Offene Punkte` (was am Ende offen blieb, ohne Doppeltes). Jeder Eintrag nennt den Sprecher
-  und endet mit IDs.
-- An jedem Punkt stehen die Äußerungen, die ihn tragen, höchstens etwa acht. Nicht jede Äußerung
-  muss vorkommen.
-- Nicht nach Sprechern aufteilen (je Thema ein Punkt „Oliver“ mit allen seinen Äußerungen und ein
-  Punkt „Claude“ mit allen Antworten): Das ist eine verkappte Nacherzählung im Telegrammstil.
-- **Umfang:** Gib die Zahl der Punkte vor, nicht die Zahl der Zeichen: ein Punkt je fünf bis zehn
-  Äußerungen, bei langen Sitzungen gröber. Jeder Punkt hat zwei bis drei ganze Sätze mit Ergebnis
-  und Grund. Eine Zeichengrenze treibt den Agenten in den Telegrammstil; gekürzt wird, indem
-  unwichtige Gedanken wegfallen, nicht indem Sätze zu Stichworten werden.
+Nacherzählung**. Oliver: „Eine Nacherzählung kann niemand brauchen.“ Wie verdichtet wird, sagt die
+Rolle des Protokollanten im Abschnitt `<end>` (`python3 -I scripts/role.py note-taker end`): ein
+Punkt je Gedanke samt Ausgang, über Sprecher hinweg. Folge ihr und wiederhole sie nicht. Eine
+importierte Sitzung hat keinen laufenden Mitschrieb; du schreibst gleich die verdichtete Form.
+Eigen für diesen Skill ist: Kopf und Überschriften auf Deutsch, Entscheidungen nur von Oliver, und
+die aufrufende Sitzung gibt die Zahl der Punkte vor, nie eine Zahl von Zeichen (Einzelheiten und die
+Übergangsregeln in [references/prompts/minutes.md](references/prompts/minutes.md)).
 
 `minutes update` ersetzt den ganzen Text. Schreibe den Text in eine Datei F und führe aus:
 `office-web meeting join S --no-browser`, dann `office-web minutes update --session S --file F`.
@@ -242,7 +216,8 @@ Einträge mit `note change`, `decision change` und den `remove`-Befehlen.
 | Sprache | Englisch | Deutsch, Fachwörter erklärt |
 | Tags | stage, portal, hub … | eigene deutsche Liste |
 | Seiten holen | ein Agent liest mit `kinds`-Filter und tippt nichts ab | ohne Filter, jede Seite landet als Datei, ein Skript baut die Import-Datei |
-| Protokoll | ein Punkt je abgeschlossenem Gedanken, höchstens etwa 16.000 Zeichen | ein Punkt je Gedanke über mehrere Nachrichten hinweg, 5 bis 10 Prozent des Logs |
+| Notizen und Protokoll | nach der Rolle des Protokollanten (`<notes>`, `<end>`) | dieselbe Rolle, aus dem Hub gelesen; hier nur Ergänzungen für lernapps |
+| Rollen und `office-memory` | Verweise auf die Vorlagen des Hubs | keine Kopie, `scripts/role.py` liest sie aus dem Hub |
 | Modelle | Haiku oder Sonnet holen, Fable schreibt | Haiku holt und schreibt, die ausführende Sitzung prüft |
 | `meeting leave` | Teil des Ablaufs | nur auf Olivers Anweisung |
 | Entscheidungen | nach dem Schreiben melden | erst vorschlagen, nach Olivers Ja eintragen |

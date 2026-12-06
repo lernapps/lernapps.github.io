@@ -23,8 +23,10 @@ Sitzung verdichtet am Ende genauso.
 ## Lies zuerst
 
 1. `<Skill>/SKILL.md`: die Abschnitte „Sprache“ und „Protokoll“.
-2. Die Rolle des Protokollanten aus dem Hub, Abschnitte `<minutes>` und `<example>`:
-   `python3 -I <Skill>/scripts/role.py note-taker minutes` und `… note-taker example`.
+2. Die Rolle des Protokollanten aus dem Hub: `python3 -I <Skill>/scripts/role.py note-taker`.
+   Für dich gelten der Abschnitt `<end>` (so wird verdichtet), der Aufbau aus `<minutes>`
+   (Überschriften je Thema, Listen am Ende) und das `<example>`. Sie sind englisch und gelten
+   vollständig.
 3. Das Log `<Log>`. Lies es GANZ, in Abschnitten. Jede Äußerung beginnt mit
    `## [Ereignis-ID] Sprecher, Zeit`. Es gibt die IDs `<erste ID>` bis `<letzte ID>`.
 
@@ -35,69 +37,51 @@ Ausgabe: `<Ordner>/minutes.md`. Arbeite abschnittsweise: Lies einen Teil des Log
 eine Teildatei (`part-01.md` …), dann den nächsten Teil. Füge am Ende alles mit einem Skript
 zusammen.
 
-## Form
+## Regeln
 
-- `# Protokoll: <Titel>`, dann `Teilnehmende: Oliver, Claude`, dann
-  `Zeitraum: <Zeitraum> (importierte Sitzung aus Claude Code)`.
-- Wenn die Sitzung ein Werkzeug oder eine Methode durchgehend nutzt: ein Satz, der sie erklärt.
-- Eine Überschrift `## …` je Thema, in Alltagssprache und mit Datum, in der Reihenfolge des
-  Gesprächs (zum Beispiel „## 5. Oktober: Dank, Datenschutz und Cookies“, NICHT „E1 bis E5“).
-  Richtwert: ein Thema je zusammenhängendem Gesprächsabschnitt, nicht je Äußerung.
-- EIN PUNKT JE GEDANKE, NICHT JE NACHRICHT: `- Oliver: …` oder `- Claude: …`, ein bis drei ganze
-  Sätze, am Ende alle Ereignis-IDs, die zu dem Gedanken gehören, `[8, 9, 10, 11, 12]`.
-  Richtwert: zwei bis vier Punkte je Thema.
+Eine importierte Sitzung hat keinen laufenden Mitschrieb: Niemand hat ihr live zugesehen. Du
+schreibst das Protokoll deshalb gleich in der verdichteten Form, die der Abschnitt `<end>` der
+Rolle beschreibt: ein Punkt je Gedanke samt Ausgang, über Sprecher hinweg. Diese Vorlage wiederholt
+die Regeln der Rolle nicht. Sie ergänzt nur, was für lernapps und für eine importierte Sitzung
+eigen ist:
 
-## Verdichten
+- **Sprache:** Deutsch, einfache Sprache, ganze Sätze. Zitate bleiben im Wortlaut.
+- **Kopf:** `# Protokoll: <Titel>`, dann `Teilnehmende: Oliver, Claude`, dann
+  `Zeitraum: <Zeitraum> (importierte Sitzung aus Claude Code)`. Nutzt die Sitzung ein Werkzeug
+  oder eine Methode durchgehend: ein Satz, der sie erklärt.
+- **Überschriften** `## …` je Thema in Alltagssprache, bei mehrtägigen Sitzungen mit Datum (zum
+  Beispiel „## 5. Oktober: Dank, Datenschutz und Cookies“, nicht „E1 bis E5“).
+- **Listen am Ende** heißen `## Entscheidungen`, `## Aufgaben` und `## Offene Punkte`.
+  Entscheidungen: nur was Oliver entschieden oder ausdrücklich bestätigt hat, je Eintrag eine, in
+  einem ganzen Satz. Was du aus einer Präzisierung ableitest, gehört nicht hierher.
+- **Jeder Punkt nennt die Sprecher** (Oliver, Claude, Orchestrator) und endet mit den
+  Ereignis-IDs in eckigen Klammern.
+- **Umfang:** `<Zahl der Punkte>` Punkte im Verlauf. Die aufrufende Sitzung setzt die Zahl nach dem
+  Richtwert der Rolle ein, bei langen Sitzungen gröber.
+- **Fachwörter:** Schreibe in Alltagssprache. Kürzel einer Methode oder eines Werkzeugs lässt du
+  weg oder erklärst sie beim ersten Vorkommen in einem Halbsatz, so wie das Log sie erklärt.
+- Nummern von Issues und Pull Requests, Fehlercodes, Dateinamen und Commit-Nummern stehen nur da,
+  wenn ein Leser sie später braucht, und dann mit ein paar Worten, worum es geht.
+- Erfinde nichts. Unklares kennzeichnest du als „unklar“. Zahlen, Zeiten und Grenzen übernimmst
+  du genau. Kein Geheimnis, kein Link; übernimm `[redacted]` nicht.
+- Du schreibst mit `minutes update`, nicht mit `minutes_change`: Die Sitzung ist nicht beendet.
 
-- Ein Gedanke überspannt oft mehrere Nachrichten: Frage, Antwort, Rückfrage, Zustimmung. Schreibe
-  dafür EINEN Punkt, der sagt, was am Ende feststand und warum. Gib nicht jede Nachricht einzeln
-  wieder: Das wäre eine Nacherzählung.
-  Beispiel. Log: Oliver fragt „Wieso chrome?“ [8]; Claude erklärt den Begriff und nennt ihn selbst
-  Insider-Sprache [9]; Oliver: „Frame finde ich einfacher verständlich“ [10]; Claude kündigt die
-  Umbenennung an [11]; Oliver: „Also Site-Frame“ [12]. Protokoll, EIN Punkt:
-  `- Oliver: Der gemeinsame Rahmen heißt „Site-Frame“ statt „chrome“. Claude hatte „chrome“ gewählt
-  und selbst als Insider-Sprache eingeräumt; „Frame“ ist für Oliver leichter zu verstehen.
-  [8, 9, 10, 11, 12]`
-- Der Punkt gehört dem Sprecher, von dem der Gedanke stammt. Was der andere beigetragen hat, steht
-  als Halbsatz darin, wenn es das Ergebnis geprägt hat; sonst fällt es weg. Lege nie einem Sprecher
-  Worte in den Mund, die der andere gesagt hat.
-- Keine eigenen Punkte sind: reine Verständnisfragen und ihre Antworten, „Ja“, „Mach“,
-  Vollzugsmeldungen („gespeichert, hochgeladen, geprüft“). Ihre IDs stehen am Punkt des Gedankens,
-  zu dem sie gehören.
-- OLIVERS Gedanken haben Vorrang: Seine Wünsche, Einwände und Entscheidungen bleiben inhaltlich
-  erhalten, mit dem Grund.
-- Von CLAUDE bleibt der Kern: der Vorschlag mit seinem Grund, die Warnung, das Ergebnis, und was
-  Claude nicht geprüft hat. Tabellen, Aufzählungen von Details und Zwischenschritte fallen weg.
-  Keine Commit-Nummern, keine Dateipfade, wenn sie nicht nötig sind.
-- FACHWÖRTER: Schreibe in Alltagssprache. Kürzel einer Methode oder eines Werkzeugs lässt du weg
-  oder erklärst sie beim ersten Vorkommen in einem Halbsatz, so wie das Log sie erklärt.
-- Erfinde nichts. Was nur Claude sagt, bleibt ein Punkt von Claude. Unklares kennzeichnest du als
-  „unklar“. Zahlen, Zeiten und Grenzen übernimmst du genau.
-- QUELLEN: Nenne an jedem Punkt die Äußerungen, die ihn tragen, höchstens etwa acht. Nicht jede
-  Äußerung muss vorkommen: Verständnisfragen, „Ja“, „Mach“ und Vollzugsmeldungen brauchen keine
-  Quelle. Hänge nie alle IDs eines Abschnitts an einen Punkt.
-- NICHT NACH SPRECHERN AUFTEILEN: Schreibe nicht je Thema einen Punkt „Oliver: …“ mit allen seinen
-  Äußerungen und einen Punkt „Claude: …“ mit allen Antworten. Ordne nach Gedanken.
-- Jeder Punkt hat zwei bis drei ganze Sätze und nennt das Ergebnis UND den Grund. Ein Punkt wie
-  „Oliver: Die Startseite bleibt schlank.“ ist zu wenig: Was war die Frage, was spricht dafür?
-- Nummern von Issues und Pull Requests, Fehlercodes und Dateinamen stehen nur da, wenn ein Leser
-  sie später braucht, und dann mit ein paar Worten, worum es geht.
-- Kein Geheimnis, kein Link; übernimm `[redacted]` nicht.
-- UMFANG: `<Zahl der Punkte>` Punkte im Verlauf (die aufrufende Sitzung setzt einen Punkt je fünf
-  bis zehn Äußerungen ein; je länger die Sitzung, desto gröber). Die Länge ergibt sich daraus: zwei
-  bis drei Sätze je Punkt. Kürze nie, indem du Sätze zu Stichworten machst; lass lieber einen
-  unwichtigen Gedanken weg. Deutlich darunter wird es Telegrammstil, deutlich darüber eine
-  Nacherzählung. Beides ist falsch.
+**Übergang:** Hat die Rolle aus Schritt 2 noch keinen Abschnitt `<end>`, dann liefert der Hub sie
+noch in der alten Fassung aus (Änderung: mrsimpson/agentic-office, Issue 435). Halte dich dann an
+diese Regeln; sie entfallen hier, sobald der Hub sie selbst ausliefert:
 
-## Schluss des Protokolls
-
-- `## Entscheidungen`: nur was Oliver entschieden oder ausdrücklich bestätigt hat. Je Eintrag EINE
-  Entscheidung in einem ganzen Satz, beginnt mit „Oliver:“. Was du aus einer Präzisierung ableitest,
-  gehört nicht hierher.
-- `## Aufgaben`: nur was jemand übernommen hat und am Ende noch aussteht. Beginnt mit dem Namen.
-  Erfinde keinen Verantwortlichen.
-- `## Offene Punkte`: was am Ende offen blieb, ohne Doppeltes, in ganzen Sätzen.
-- Jeder Eintrag endet mit IDs.
+1. Ein Punkt je Gedanke samt Ausgang, über Sprecher hinweg: worum es ging, was geantwortet wurde
+   und wie es ausging. Nenne jeden Sprecher im Satz. Nicht ein Punkt je Nachricht.
+2. Jeder Punkt nennt das Ergebnis und den Grund, in ein bis drei ganzen Sätzen. Richtwert: ein
+   Punkt je fünf bis zehn Äußerungen. Kürze, indem du einen unwichtigen Gedanken weglässt, nie
+   indem du Sätze zu Stichworten machst.
+3. Was die Menschen wollten, einwandten und entschieden, bleibt mit dem Grund erhalten. Von einem
+   Agenten bleiben der Vorschlag mit seinem Grund, die Warnung, das Ergebnis und was er nicht
+   geprüft hat.
+4. Ein Widerspruch bleibt ein eigener Punkt mit seinem Sprecher. Führe niemanden als zustimmend,
+   der nicht zugestimmt hat.
+5. Eine reine Verständnisfrage entfällt; ihre Antwort bleibt im Punkt.
+6. Nenne die Ereignisse, die den Punkt tragen, nicht alle Ereignisse des Themas.
 
 ## Prüfen
 

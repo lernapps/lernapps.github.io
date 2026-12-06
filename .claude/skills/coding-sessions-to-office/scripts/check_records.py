@@ -41,8 +41,10 @@ else:
     for no, line in enumerate(text.splitlines(), 1):
         if line.startswith("- - "):
             errors.append("Zeile %d: doppelter Spiegelstrich" % no)
-        if line.startswith("- ") and not re.match(r"- [^:]{1,30}: .*\[[\d,\s]+\]$", line):
-            errors.append("Zeile %d: Punkt ohne Sprecher am Anfang oder ohne IDs am Ende" % no)
+        if line.startswith("- ") and not re.search(r"\[[\d,\s]+\]$", line):
+            errors.append("Zeile %d: Punkt ohne IDs am Ende" % no)
+        elif line.startswith("- ") and not re.search(r"\b(Oliver|Claude|Orchestrator)\b", line):
+            errors.append("Zeile %d: Punkt nennt keinen Sprecher" % no)
     for missing in sorted(cited(text) - ids):
         errors.append("ID %d steht nicht im Log" % missing)
     unused = sorted(ids - cited(text))

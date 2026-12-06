@@ -77,8 +77,8 @@ Nach `notes.md` und `minutes.md`, Log `O/log.md`, Dateien in O (`n01.md` …, `m
   weiter gelten, als Aussagen von Agenten gekennzeichnet, oft keine Notiz; das
   Protokoll nennt „Teilnehmende: Orchestrator, Claude“ und im Abschnitt Entscheidungen den Satz
   „Keine. In dieser Sitzung hat kein Mensch gesprochen.“ (ohne Spiegelstrich).
-- Protokoll: EIN PUNKT JE GEDANKE, NICHT JE NACHRICHT. Zahl der Punkte im Verlauf: ein Punkt je
-  fünf bis zehn Äußerungen (mindestens 2, höchstens 60), jeder mit zwei bis drei ganzen Sätzen.
+- Protokoll: in der verdichteten Form der Rolle (Abschnitt `<end>`, siehe `minutes.md`). Zahl der
+  Punkte im Verlauf nach dem Richtwert der Rolle, mindestens 2, höchstens 60.
 - Prüfe mit `check_records.py notes O/log.md O/n*.md` und
   `check_records.py minutes O/log.md O/minutes.md`, bis beide `ok` melden.
 - Lies danach jede Notiz noch einmal gegen ihre Quellstellen im Log: Stimmen Zahlen, Zeiten, wer
