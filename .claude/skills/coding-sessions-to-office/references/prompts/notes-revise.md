@@ -24,6 +24,10 @@ Oliver findet die Notizen inhaltlich in Ordnung, aber zu chronikhaft. Viele halt
 - Deine Arbeitsdateien: B/rev/<Sitzung>/ (anlegen).
 - Prüfskript: `<Skill>/scripts/check_records.py`
 
+Maßstab ist die Rolle des Protokollanten im Abschnitt `<notes>`, so wie der Hub sie ausliefert
+(`python3 -I <Skill>/scripts/role.py note-taker notes`), mit den Ergänzungen aus `notes.md`. Die
+folgenden Regeln wenden diesen Maßstab auf bestehende Notizen an.
+
 ## Je Notiz eine von drei Entscheidungen
 
 **ENTFERNEN**, wenn die Notiz nur festhält, was in der Sitzung geschah, und nichts davon später noch gilt:

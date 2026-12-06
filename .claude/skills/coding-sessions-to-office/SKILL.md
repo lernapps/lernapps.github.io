@@ -15,9 +15,17 @@ angepasst an den Mandanten `lernapps`. Was hier anders ist, steht unter
 
 Du schreibst mit `office-web` in den Mandanten `lernapps`. Setze dafür einmal
 `export OFFICE_WEB_TENANT=lernapps`; sonst schreibt `office-web` in den Mandanten
-`claude-web-office`. Gib bei jedem Eintrag `--session` an. Lies vorher
-[references/office-memory.md](references/office-memory.md): Dort stehen die Regeln für Quellen und
+`claude-web-office`. Gib bei jedem Eintrag `--session` an. Lies vorher den
+Skill `office-memory` des Office ([Quelle](https://github.com/mrsimpson/agentic-office/blob/main/skills/office-memory/SKILL.md)): Dort stehen die Regeln für Quellen und
 Wiki-Seiten.
+
+**Die Rollen und Regeln des Office stehen nur im Office.** Dieser Skill hält keine Kopie davon. Die
+Rollen des Protokollanten und des Kurators liefert der Hub so aus, wie er sie gerade einsetzt:
+`python3 -I scripts/role.py note-taker` und `python3 -I scripts/role.py curator` (mit einem
+Abschnitt, zum Beispiel `notes`, `minutes` oder `ingest`, nur diesen Teil). Soll eine Regel für
+Notizen, Protokolle oder Wiki-Seiten sich ändern, ändere sie dort (`hub/tenant/templates` in
+`mrsimpson/agentic-office`), nicht hier. Hier stehen nur die Dinge, die für lernapps und für den
+Import aus Claude Code eigen sind.
 
 ## Sprache
 
@@ -34,8 +42,8 @@ Wiki-Seiten. Schreibe einfache Sprache: kurze, ganze Sätze, ein Gedanke je Satz
   zwischen App-Erstellern und Erwachsenen.“
 - Zitate aus dem Log bleiben im Wortlaut. Namen und Namen von Werkzeugen bleiben.
 - Die letzte Zeile einer Notiz heißt wörtlich `Source: [IDs]`. Das Prüfskript sucht sie.
-- Die Rollen des Hubs (`note-taker.yaml`, `curator.yaml`) und `office-memory.md` sind englisch und
-  bleiben unverändert. Ihre Regeln gelten; nur die Sprache deiner Texte ist Deutsch.
+- Die Rollen des Hubs und der Skill `office-memory` sind englisch. Ihre Regeln gelten; nur die
+  Sprache deiner Texte ist Deutsch.
 
 Schreibe nichts, was Oliver „off the record“ nennt. Schreibe kein Geheimnis, keinen Schlüssel und
 keinen Login-Link. Freigegebene Notizen ändern sich nie. Um eine zu berichtigen, schreibe eine neue
@@ -91,8 +99,8 @@ Vorschau und frage, ob du weitermachen sollst.
 ## Deine Rolle: der Protokollant im Nachhinein
 
 Du bist der Protokollant (note-taker) des Office, nur später: Du schreibst die Quellen einer Sitzung
-aus ihrem Log, nicht live. Die Regeln stehen in der Vorlage des Hubs:
-[references/note-taker.yaml](references/note-taker.yaml). Lies sie, bevor du schreibst.
+aus ihrem Log, nicht live. Die Regeln stehen in der Rolle des Hubs:
+`python3 -I scripts/role.py note-taker`. Lies sie, bevor du schreibst.
 
 Was für dich anders ist als für den Protokollanten in einer laufenden Sitzung:
 
@@ -102,21 +110,17 @@ Was für dich anders ist als für den Protokollanten in einer laufenden Sitzung:
 - Du schreibst Entscheidungen nur als Leitlinien (nächster Abschnitt), nicht jede Entscheidung.
 - Das Protokoll verdichtest du so, wie der Protokollant es am Ende einer Sitzung tut (siehe unten).
 
-Nach dir arbeitet der Kurator: [references/curator.yaml](references/curator.yaml). Du schreibst
-keine Seiten.
+Nach dir arbeitet der Kurator (`python3 -I scripts/role.py curator`). Du schreibst keine Seiten.
 
 ## Drei Arten von Einträgen
 
 **Notiz** (`office-web note add --session S --tag T --file F`). Das ist der Normalfall. Eine Notiz
-ist eine Quelle für den Kurator, der daraus Wiki-Seiten macht. Sie hält fest, was über die Sitzung
-hinaus gilt: eine Regel mit ihrem Grund, einen Befund über Plattform, Werkzeug oder App, eine
-Haltung von Oliver, eine verworfene Alternative oder eine offene Frage. Sie ist atomar und ohne die
-Sitzung verständlich. Die Überschrift nennt die Aussage als ganzen Satz im Präsens, ohne Datum, ohne
-„Oliver sagte“ und ohne Nummer eines Pull Requests. Der Text nennt zuerst Aussage und Grund, danach
-wer das wann vertreten hat, und endet mit `Source: [IDs]`. Stände und Abläufe („Pull Request
-gemergt“, „Tests liefen“) sind keine Notiz: Die stehen im Protokoll und in den Commits. Was nur
-Claude gesagt hat und Oliver nicht bestätigt hat, kennzeichnest du als Aussage von Claude. Es gibt
-keine Mindestzahl: Eine Sitzung darf null Notizen haben; eine sehr lange hat höchstens 20 bis 30.
+ist eine Quelle für den Kurator, der daraus Wiki-Seiten macht. Was eine Notiz wert ist und wie
+Titel und Text gebaut sind, sagt die Rolle des Protokollanten im Abschnitt `<notes>`
+(`python3 -I scripts/role.py note-taker notes`): Folge ihr und wiederhole sie nicht. Eigen für
+diesen Skill ist: Die Notiz endet mit `Source: [IDs]`; was aus dem Auftrag einer steuernden Sitzung
+stammt, heißt „Vorgabe des Orchestrators“; eine Sitzung ohne Mensch bekommt oft keine Notiz
+(Einzelheiten und die Übergangsregeln in [references/prompts/notes.md](references/prompts/notes.md)).
 Führe vorher `note list` aus: keine
 Duplikate. Bis zur Freigabe änderst du eine Notiz mit `note change <ID> --session S --tag T --file F`
 (die Tags ersetzen die alten).
@@ -209,6 +213,8 @@ Einträge mit `note change`, `decision change` und den `remove`-Befehlen.
   private Links.
 - `scripts/nth_event.py`: nennt den Cursor, mit dem eine kleine älteste Seite als große Seite
   nachgeholt wird.
+- `scripts/role.py`: gibt eine Rolle des Office (`note-taker`, `curator`) oder einen Abschnitt
+  daraus aus, so wie der Hub sie ausliefert.
 - `scripts/log2md.py`: holt das Log einer importierten Sitzung mit Ereignis-IDs als lesbare Datei.
 - `scripts/check_records.py`: prüft Notizen und Protokoll gegen das Log (Form, IDs, Länge).
 - `scripts/export2office.py`: wandelt eine Export-Datei in das Import-Format.

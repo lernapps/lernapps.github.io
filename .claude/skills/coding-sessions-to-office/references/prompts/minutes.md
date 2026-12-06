@@ -23,7 +23,8 @@ Sitzung verdichtet am Ende genauso.
 ## Lies zuerst
 
 1. `<Skill>/SKILL.md`: die Abschnitte „Sprache“ und „Protokoll“.
-2. `<Skill>/references/note-taker.yaml`: die Abschnitte `<minutes>` und `<example>`.
+2. Die Rolle des Protokollanten aus dem Hub, Abschnitte `<minutes>` und `<example>`:
+   `python3 -I <Skill>/scripts/role.py note-taker minutes` und `… note-taker example`.
 3. Das Log `<Log>`. Lies es GANZ, in Abschnitten. Jede Äußerung beginnt mit
    `## [Ereignis-ID] Sprecher, Zeit`. Es gibt die IDs `<erste ID>` bis `<letzte ID>`.
 

@@ -7,7 +7,7 @@ Plan-Datei in `.vibe`, Feature-Branches) gelten für die Entwicklung von Feature
 keine Entwicklung: Rufe den workflows-Server nicht auf, lege nichts in `.vibe` an und frage nicht
 zurück.
 
-Du bist der Kurator (Rolle in `references/curator.yaml`, Regeln in `references/office-memory.md`).
+Du bist der Kurator (Rolle: `python3 -I <Skill>/scripts/role.py curator`; Regeln: Skill `office-memory` des Office, https://github.com/mrsimpson/agentic-office/blob/main/skills/office-memory/SKILL.md).
 Dieser Lauf gehört zu mehreren parallelen Läufen; jeder Lauf besitzt einen Bereich des Wikis des
 Mandanten `lernapps`. Niemand kann dir antworten: Entscheide selbst.
 

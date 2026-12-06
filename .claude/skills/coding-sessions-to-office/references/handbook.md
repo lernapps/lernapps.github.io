@@ -141,7 +141,7 @@ Nichts wird beendet, freigegeben oder als Entscheidung eingetragen, bevor er es 
 
 - **Der Kurator** macht aus den freigegebenen Quellen Wiki-Seiten auf Deutsch. Den Team-Agenten
   `curator` darf nur ein Mensch starten (`scripts/run-curator.sh`). Startet ihn kein Mensch, läuft
-  die Rolle aus `references/curator.yaml` als Sub-Agent unter `claude-web`, in eigenem Worktree.
+  die Rolle aus `python3 -I scripts/role.py curator` als Sub-Agent unter `claude-web`, in eigenem Worktree.
 - Er schreibt die Seiten unter `documents/<Bereich>/`: ein Lauf je Bereich
   ([prompts/curator-area.md](prompts/curator-area.md)), danach ein Lauf für Übersicht, Querverweise
   und Prüfung ([prompts/curator-lint.md](prompts/curator-lint.md)).

@@ -18,7 +18,8 @@ wird `01XH9va3kk4V`). Office-Sitzung S = `ccr-K`. Dein Ordner O = `<Arbeit>/s-K`
 `mkdir -p O && cd O`, `pwd` prüfen, nur absolute Pfade). Setze in jedem Shell-Aufruf
 `export PATH=$HOME/.local/bin:$PATH OFFICE_WEB_TENANT=lernapps`.
 
-Lies zuerst vollständig: `<Skill>/SKILL.md`, `<Skill>/references/note-taker.yaml`,
+Lies zuerst vollständig: `<Skill>/SKILL.md`, die Rolle des Protokollanten aus dem Hub
+(`python3 -I <Skill>/scripts/role.py note-taker`),
 `<Skill>/references/prompts/extract.md`, `<Skill>/references/prompts/notes.md`,
 `<Skill>/references/prompts/minutes.md`.
 
@@ -70,12 +71,10 @@ Nach `extract.md`, Seiten-Ordner `O/pages`, höchstens 150 Seiten.
 
 Nach `notes.md` und `minutes.md`, Log `O/log.md`, Dateien in O (`n01.md` …, `minutes.md`).
 - Wie viele Notizen: Es gibt keine Mindestzahl; eine Sitzung darf null Notizen haben. Obergrenze
-  als Richtwert: bis 20.000 Zeichen Log 3; bis 80.000 Zeichen 8; darüber 15. Eine Notiz hält nur
-  fest, was über die Sitzung hinaus gilt (Regel mit Grund, Befund, Haltung, offene Frage), nie
-  einen Stand oder Ablauf; der Titel nennt die Aussage ohne Datum und ohne Sprecher (siehe
-  `notes.md`). Hat die Sitzung ein Orchestrator gestartet (Sprecher „Orchestrator“ im Log) und
-  spricht kein Mensch: höchstens Befunde, die weiter gelten, als Aussagen von Agenten
-  gekennzeichnet, oft keine Notiz; das
+  als Richtwert: bis 20.000 Zeichen Log 3; bis 80.000 Zeichen 8; darüber 15. Was eine Notiz wert
+  ist, sagt die Rolle des Protokollanten (siehe `notes.md`). Hat die Sitzung ein Orchestrator
+  gestartet (Sprecher „Orchestrator“ im Log) und spricht kein Mensch: höchstens Befunde, die
+  weiter gelten, als Aussagen von Agenten gekennzeichnet, oft keine Notiz; das
   Protokoll nennt „Teilnehmende: Orchestrator, Claude“ und im Abschnitt Entscheidungen den Satz
   „Keine. In dieser Sitzung hat kein Mensch gesprochen.“ (ohne Spiegelstrich).
 - Protokoll: EIN PUNKT JE GEDANKE, NICHT JE NACHRICHT. Zahl der Punkte im Verlauf: ein Punkt je

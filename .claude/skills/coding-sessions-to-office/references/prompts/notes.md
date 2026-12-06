@@ -16,7 +16,8 @@ SPRACHE: Alles auf DEUTSCH, in einfacher Sprache mit kurzen, ganzen Sätzen. Nam
 ## Lies zuerst vollständig
 
 1. `<Skill>/SKILL.md`: die Abschnitte „Sprache“, „Drei Arten von Einträgen“ (Notiz) und „Nie“.
-2. `<Skill>/references/note-taker.yaml`: der Abschnitt `<notes>`.
+2. Die Regeln für Notizen aus der Rolle des Protokollanten, so wie der Hub sie ausliefert:
+   `python3 -I <Skill>/scripts/role.py note-taker notes`. Sie sind englisch und gelten vollständig.
 3. Das Log `<Log>`. Lies es GANZ, in Abschnitten (Read mit offset und limit). Jede Äußerung beginnt
    mit `## [Ereignis-ID] Sprecher, Zeit`. Zitiere nur diese IDs.
 
@@ -30,40 +31,22 @@ Pfade). Du läufst in einem eigenen Git-Worktree; schreibe nur in deinen Ordner.
 
 ## Regeln für die Notizen
 
-Eine Notiz ist eine Quelle für den Kurator, der daraus später Wiki-Seiten macht: eine Idee je
-Seite, der Titel nennt die Aussage. Schreibe deshalb nur, was über die Sitzung hinaus gilt.
+Was eine Notiz wert ist und wie Titel und Text gebaut sind, steht in der Rolle des Protokollanten
+(Abschnitt `<notes>`, Schritt 2 oben). Diese Vorlage wiederholt das nicht. Sie ergänzt nur, was für
+lernapps und für eine importierte Sitzung eigen ist:
 
-- **Was eine Notiz wert ist.** Etwas, das jemand in einem halben Jahr im Wiki suchen würde:
-  - eine Regel oder Festlegung mit ihrem Grund („X muss Y sein, weil Z“);
-  - eine Grenze oder ein Befund über die Plattform, ein Werkzeug oder eine App (Ursache eines
-    Fehlers, was nicht geht, was sich bewährt hat);
-  - eine Absicht oder Haltung von Oliver zu Produkt, Didaktik, Zielgruppe, Recht oder Betrieb;
-  - eine verworfene Alternative mit ihrem Grund;
-  - eine offene Frage, die jemand später klären muss;
-  - ein Vorschlag von Claude, den Oliver nicht bestätigt hat, wenn er inhaltlich trägt.
-- **Was keine Notiz ist.** Stände und Abläufe: Ein Pull Request wurde angelegt oder gemergt, Tests
-  liefen, ein Befehl war gesperrt, eine Vorschau lief, die Sitzung kam nicht weiter, Claude hat
-  etwas gebaut oder gemeldet. Das steht im Protokoll und in den Commits.
-- **Keine Mindestzahl.** Eine Sitzung darf null Notizen haben. Erfinde keine Bedeutung, um eine
-  Notiz zu füllen. Richtwert für die Obergrenze: 20 bis 30 für eine sehr lange Sitzung, eine bis
-  drei für eine kurze. Verteile sie über den ganzen Zeitraum, nicht nur über den Anfang. In einer
-  Sitzung, in der kein Mensch spricht, bleibt nur ein Befund, der weiter gilt.
-- **Atomar:** eine Idee je Notiz. Gehören zwei Befunde nicht zusammen, schreibe zwei Notizen.
-- **Titel** (erste Zeile, `# …`): die Aussage als ganzer Satz im Präsens, in Alltagssprache. Kein
-  Datum, kein „Oliver sagte/bestätigte/wollte“, keine Nummer eines Pull Requests oder Issues, kein
-  „In dieser Sitzung“. Nicht: „Am 22. November 2026 wurde entschieden, dass der Schalter für den
-  Feedback-Modus in den Inhalt der App gehört“. Sondern: „Der Schalter für den Feedback-Modus
-  gehört in den Inhalt der App, nicht in die Fußzeile der Plattform“.
-- **Text:** zuerst die Aussage und ihr Grund. Danach in ein bis zwei Sätzen, wer das wann
-  vertreten hat und ob Oliver es entschieden, bestätigt oder nur erwogen hat. Datum und Sprecher
-  stehen also im Text, nicht im Titel. Lass Ablauf-Details weg (Nummern von Pull Requests, Commits,
-  Testläufe), wenn sie für die Aussage nichts tragen.
-- **Wer hat es gesagt?** Was nur Claude gesagt hat und Oliver nicht bestätigt hat, kennzeichnest
-  du als Aussage oder Vorschlag von Claude. Was aus dem Auftrag einer steuernden Sitzung stammt,
-  kennzeichnest du als Vorgabe des Orchestrators. Was Oliver sagte oder ausdrücklich bestätigte,
-  ist eine Aussage oder Entscheidung von Oliver. Erfinde nichts und verallgemeinere nichts, was
-  das Log nicht hergibt. Unklares schreibst du als „unklar“, auch Tippfehler, die du deutest.
-- **Aus sich heraus verständlich:** Löse Pronomen auf.
+- **Sprache:** Deutsch, einfache Sprache. Zitate bleiben im Wortlaut.
+- **Wer hat es gesagt?** Was aus dem Auftrag einer steuernden Sitzung stammt (Sprecher
+  „Orchestrator“ im Log), kennzeichnest du als Vorgabe des Orchestrators. Was nur Claude gesagt hat
+  und Oliver nicht bestätigt hat, ist ein Vorschlag oder eine Aussage von Claude. Erfinde nichts
+  und verallgemeinere nichts, was das Log nicht hergibt. Unklares schreibst du als „unklar“, auch
+  Tippfehler, die du deutest.
+- **Sitzungen ohne Mensch:** Spricht in der Sitzung kein Mensch, bleibt nur ein Befund, der
+  weiter gilt. Oft bekommt eine solche Sitzung keine Notiz.
+- **Obergrenze** als Richtwert: 20 bis 30 Notizen für eine sehr lange Sitzung, eine bis drei für
+  eine kurze. Verteile sie über den ganzen Zeitraum, nicht nur über den Anfang.
+- **Keine Ablauf-Details:** Lass Nummern von Pull Requests, Issues und Commits und einzelne
+  Testläufe weg, wenn sie für die Aussage nichts tragen.
 - **Fachwörter:** Kürzel und Begriffe einer Methode oder eines Werkzeugs (zum Beispiel E7, PP2,
   H102, „Brief“, „Arena“, „Moat“, „Preset“) schreibst du in Alltagssprache um oder erklärst sie
   beim ersten Vorkommen in einem Halbsatz, so wie das Log sie erklärt. Erklärt das Log ein Wort
@@ -76,6 +59,20 @@ Seite, der Titel nennt die Aussage. Schreibe deshalb nur, was über die Sitzung 
   `[redacted]` nicht.
 - 1 bis 3 Tags je Notiz aus der Liste in SKILL.md. Die Tags gibst du nur beim Eintragen mit
   `--tag` an; schreibe keine Zeile „Tags:“ in den Text.
+
+**Übergang:** Enthält die Ausgabe aus Schritt 2 den Satz „Note only what holds beyond the meeting“
+noch nicht, dann liefert der Hub die Rolle noch in der alten Fassung aus (Änderung:
+mrsimpson/agentic-office, Issue 435). Halte dich dann zusätzlich an diese vier Regeln; sie
+entfallen hier, sobald der Hub sie selbst ausliefert:
+
+1. Notiere nur, was über die Sitzung hinaus gilt: eine Regel oder Entscheidung mit ihrem Grund,
+   einen Befund, eine Grenze, eine Haltung, eine verworfene Alternative, eine offene Frage. Ein
+   Stand oder ein Arbeitsschritt („der Pull Request ist gemergt“) ist keine Notiz. Lieber keine
+   Notiz als eine schwache; es gibt keine Mindestzahl.
+2. Der Titel nennt die Aussage als ganzen Satz im Präsens, ohne Datum und ohne „Oliver sagte“.
+3. Der Text beginnt mit der Aussage und ihrem Grund. Danach steht, wer das wann vertreten hat und
+   ob ein Mensch es entschieden, bestätigt oder nur erwogen hat.
+4. Was nur ein Agent gesagt hat, ist als Aussage dieses Agenten gekennzeichnet.
 
 ## Schreiben
 
