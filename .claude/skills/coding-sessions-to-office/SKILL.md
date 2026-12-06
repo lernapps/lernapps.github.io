@@ -108,12 +108,16 @@ keine Seiten.
 ## Drei Arten von Einträgen
 
 **Notiz** (`office-web note add --session S --tag T --file F`). Das ist der Normalfall. Eine Notiz
-ist atomar: Die Überschrift nennt die Aussage als ganzen Satz, die Notiz ist ohne die Sitzung
-verständlich, sie nennt das Datum, und sie endet mit `Source: [IDs]`. Sie hält eine Tatsache, einen
-Grund, eine verworfene Alternative, eine Einschränkung, eine Lehre oder eine offene Frage fest.
-Keine einzelnen Features und keine Fortschrittsmeldungen: Die stehen in den Commits. Was nur Claude
-gesagt hat und Oliver nicht bestätigt hat, kennzeichnest du als Aussage von Claude. Eine lange
-Sitzung bekommt 20 bis 30 Notizen, eine kurze eine oder zwei. Führe vorher `note list` aus: keine
+ist eine Quelle für den Kurator, der daraus Wiki-Seiten macht. Sie hält fest, was über die Sitzung
+hinaus gilt: eine Regel mit ihrem Grund, einen Befund über Plattform, Werkzeug oder App, eine
+Haltung von Oliver, eine verworfene Alternative oder eine offene Frage. Sie ist atomar und ohne die
+Sitzung verständlich. Die Überschrift nennt die Aussage als ganzen Satz im Präsens, ohne Datum, ohne
+„Oliver sagte“ und ohne Nummer eines Pull Requests. Der Text nennt zuerst Aussage und Grund, danach
+wer das wann vertreten hat, und endet mit `Source: [IDs]`. Stände und Abläufe („Pull Request
+gemergt“, „Tests liefen“) sind keine Notiz: Die stehen im Protokoll und in den Commits. Was nur
+Claude gesagt hat und Oliver nicht bestätigt hat, kennzeichnest du als Aussage von Claude. Es gibt
+keine Mindestzahl: Eine Sitzung darf null Notizen haben; eine sehr lange hat höchstens 20 bis 30.
+Führe vorher `note list` aus: keine
 Duplikate. Bis zur Freigabe änderst du eine Notiz mit `note change <ID> --session S --tag T --file F`
 (die Tags ersetzen die alten).
 

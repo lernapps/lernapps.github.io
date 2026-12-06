@@ -69,9 +69,13 @@ Nach `extract.md`, Seiten-Ordner `O/pages`, höchstens 150 Seiten.
 ## 4. Notizen und Protokoll schreiben
 
 Nach `notes.md` und `minutes.md`, Log `O/log.md`, Dateien in O (`n01.md` …, `minutes.md`).
-- Wie viele Notizen: bis 20.000 Zeichen Log 1 bis 3; bis 80.000 Zeichen 3 bis 8; darüber 8 bis 15.
-  Lieber wenige gute. Hat die Sitzung ein Orchestrator gestartet (Sprecher „Orchestrator“ im Log)
-  und spricht kein Mensch: 1 bis 3 Notizen, alles als Aussagen von Agenten gekennzeichnet; das
+- Wie viele Notizen: Es gibt keine Mindestzahl; eine Sitzung darf null Notizen haben. Obergrenze
+  als Richtwert: bis 20.000 Zeichen Log 3; bis 80.000 Zeichen 8; darüber 15. Eine Notiz hält nur
+  fest, was über die Sitzung hinaus gilt (Regel mit Grund, Befund, Haltung, offene Frage), nie
+  einen Stand oder Ablauf; der Titel nennt die Aussage ohne Datum und ohne Sprecher (siehe
+  `notes.md`). Hat die Sitzung ein Orchestrator gestartet (Sprecher „Orchestrator“ im Log) und
+  spricht kein Mensch: höchstens Befunde, die weiter gelten, als Aussagen von Agenten
+  gekennzeichnet, oft keine Notiz; das
   Protokoll nennt „Teilnehmende: Orchestrator, Claude“ und im Abschnitt Entscheidungen den Satz
   „Keine. In dieser Sitzung hat kein Mensch gesprochen.“ (ohne Spiegelstrich).
 - Protokoll: EIN PUNKT JE GEDANKE, NICHT JE NACHRICHT. Zahl der Punkte im Verlauf: ein Punkt je

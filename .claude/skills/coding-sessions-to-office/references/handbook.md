@@ -161,6 +161,8 @@ Nichts wird beendet, freigegeben oder als Entscheidung eingetragen, bevor er es 
 | `list_events` mit `kinds`-Filter | Seiten landen im Kontext, nicht als Datei | ohne Filter laden, `save_page.py` |
 | Rückmeldungen von Sub-Agenten als Text | falsche Nachrichten „von Oliver“ | `events2office.py` filtert nach Herkunft |
 | Fachwörter aus dem Log übernommen | Notiz ohne Sitzung unverständlich | erklären oder umschreiben, selbst gegenlesen |
+| Notizen als Chronik („Am 17. Oktober bestätigte Oliver …, PR #2 gemergt“) | der Kurator kann daraus keine Seite machen; 45 Prozent der Titel nannten ein Datum, einen Pull Request oder einen Merge | Titel = Aussage ohne Datum und Sprecher; Stände sind keine Notiz; keine Mindestzahl ([prompts/notes.md](prompts/notes.md)); Bestand überarbeiten mit [prompts/notes-revise.md](prompts/notes-revise.md) |
+| Nachricht mit angehängtem Bild fehlt im Import | erste Äußerung stammt von Claude statt von Oliver | `events2office.py` behält sie seit Dezember 2026; ältere Importe brauchen einen zweiten Import |
 | Harte Zeichengrenze für das Protokoll | Telegrammstil | Spanne statt Grenze, verdichten statt abkürzen |
 | Keine Vorgabe zur Länge | Nacherzählung | Vorrang für Olivers Aussagen, Claude auf den Kern |
 | Sitzung ohne Menschen beenden | sofortige Freigabe | nur auf Anweisung, vorher Protokoll schreiben |
