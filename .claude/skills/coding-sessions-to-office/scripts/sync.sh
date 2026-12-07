@@ -9,6 +9,8 @@ transcript="$(printf '%s' "$input" | jq -r '.transcript_path // empty')"
 sid="$(printf '%s' "$input" | jq -r '.session_id // empty')"
 [ -n "$transcript" ] && [ -f "$transcript" ] && [ -n "$sid" ] || exit 0
 export OFFICE_WEB_TENANT="${OFFICE_WEB_TENANT:-lernapps}"
+# The repository of the session, for the source line of the imported session.
+export OFFICE_SYNC_REPO="${OFFICE_SYNC_REPO:-$(basename "${CLAUDE_PROJECT_DIR:-$PWD}")}"
 command -v office-web >/dev/null || exit 0
 log="${TMPDIR:-/tmp}/coding-sessions.log"
 state="${TMPDIR:-/tmp}/coding-sessions-${sid}.name"

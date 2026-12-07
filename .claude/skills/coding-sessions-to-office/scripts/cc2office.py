@@ -6,15 +6,19 @@ Rule (the same as for the sessions fetched from the remote interface):
 - for each of them, keep the last text of the assistant before it (the text after the last human message
   only with --final: while the turn goes on it still changes, and an import must keep earlier lines);
 - drop tool calls, tool results, thinking, hooks, task notifications and messages of other sessions.
-Secrets are masked. Usage: cc2office.py <transcript.jsonl> [--final] > conversation.json
+Secrets are masked. The environment variable OFFICE_SYNC_REPO names the repository of the session; it goes
+into the source. Usage: cc2office.py <transcript.jsonl> [--final] > conversation.json
 """
-import json, re, sys
+import json, os, re, sys
 
 SECRET = re.compile(
     r"(-----BEGIN [A-Z ]*PRIVATE KEY-----.*?-----END [A-Z ]*PRIVATE KEY-----"
     r"|\bsk-[A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}"
     r"|\b(?:opl|ost)_[A-Za-z0-9_-]{16,}|[?&](?:token|code)=[A-Za-z0-9_-]{12,}"
     r"|(?i:(?:token|secret|password|api[_-]?key)\s*[=:]\s*)\S+)", re.S)
+
+
+REPO = os.environ.get("OFFICE_SYNC_REPO", "")
 
 
 def clean(text):
@@ -50,7 +54,7 @@ def main(path, final=False):
     if last and final:
         utts.append(last)
     json.dump({
-        "source": "Claude Code session " + (session or path),
+        "source": "Claude Code session " + (session or path) + (" in " + REPO if REPO else ""),
         "title": title or "Coding session",
         "participants": [{"id": "oliver", "name": "Oliver", "kind": "human"},
                          {"id": "claude", "name": "Claude", "kind": "agent"}],
