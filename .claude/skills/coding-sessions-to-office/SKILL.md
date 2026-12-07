@@ -84,6 +84,11 @@ Vorschau und frage, ob du weitermachen sollst.
 - Ein Mensch kann eine Sitzung freigeben.
 - Das Ende einer importierten Sitzung ohne menschliches Mitglied gibt sie sofort frei.
 - Freigegebene Notizen und Protokolle ändern sich nie. Schreibe neue.
+- **Zeit:** Der Hub zeichnet eine importierte Sitzung beim Import auf. Beginn, Ende und `time`
+  ihrer Einträge sind deshalb die Zeit des Imports. Die Zeit des Gesprächs steht woanders (ab
+  Office v0.4.14): `session list` nennt den ursprünglichen Zeitraum (`originalStartedAt`,
+  `originalEndedAt`), und jede Notiz, jedes Protokoll und jede Entscheidung der Sitzung trägt
+  `originalTime`. Ordne immer danach, nie nach `time` oder nach der Nummer.
 - Der Hub begrenzt die Länge des Protokolls nicht bei 16.000 Zeichen (ein Protokoll mit 161.000
   Zeichen wurde angenommen). Die Länge bestimmst du nach der Regel unten.
 - Erprobt am 1. Dezember 2026 mit `ccr-01EyV1Hd`: `meeting end` als `claude-web` hat die Sitzung
@@ -191,6 +196,8 @@ Einträge mit `note change`, `decision change` und den `remove`-Befehlen.
   daraus aus, so wie der Hub sie ausliefert.
 - `scripts/log2md.py`: holt das Log einer importierten Sitzung mit Ereignis-IDs als lesbare Datei.
 - `scripts/check_records.py`: prüft Notizen und Protokoll gegen das Log (Form, IDs, Länge).
+- `scripts/original_time.py`: trägt bei vorgemerkten Notizen, die ein älterer Hub schrieb, die
+  ursprüngliche Zeit nach.
 - `scripts/export2office.py`: wandelt eine Export-Datei in das Import-Format.
 - `scripts/cc2office.py` und `scripts/sync.sh`: Stop-Hook, der eine laufende Claude-Code-Sitzung
   selbst in das Office bringt (`cc2-<ID>`). Er ist in `.claude/settings.json` eingetragen und

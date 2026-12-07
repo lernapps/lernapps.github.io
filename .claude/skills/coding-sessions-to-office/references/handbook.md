@@ -84,6 +84,9 @@ Wenn sich eine Sitzung nicht direkt lesen lässt:
   `python3 <Skill>/scripts/log2md.py ccr-<ID> <Arbeit>/log-<ID>.md <Arbeit>/events-<ID>.json`.
   Die IDs der Äußerungen gehören in die `Source:`-Zeilen der Notizen und an die Punkte des
   Protokolls.
+- Die Import-Datei nennt zu jeder Äußerung ihre `time`. Daraus leitet der Hub den ursprünglichen
+  Zeitraum der Sitzung und das Feld `originalTime` ihrer Einträge ab. Die Skripte hier setzen
+  `time` immer.
 - **Falle:** Wenn der Hub das Schema der Sitzungen ändert, setzt er alte Sitzungen nicht fort.
   Baue `office-web` dann neu aus `main`.
 
@@ -136,6 +139,12 @@ Nichts wird beendet, freigegeben oder als Entscheidung eingetragen, bevor er es 
   `office-web meeting end --session S`. Oder Oliver führt `scripts/release-all.sh` mit seinem
   Schlüssel aus.
 - **Falle:** Wer eine Sitzung beendet, gibt auch frei, was in ihr noch in der Vorstufe liegt.
+- Gib in der Reihenfolge der Gespräche frei, das älteste zuerst. `scripts/release-all.sh` ordnet
+  selbst nach `originalStartedAt`.
+- Vor der Freigabe muss jede Notiz `originalTime` tragen; danach lässt sie sich nicht mehr ändern.
+  Prüfe mit `office-web note list --session S --json`. Fehlt das Feld (die Notiz stammt von einem
+  Hub vor v0.4.14), trage es nach: `python3 -I scripts/original_time.py S`. Das Protokoll bekommt
+  das Feld, wenn der Hub es beim Ende der Sitzung speichert.
 
 ## 5. Pflegen
 
@@ -151,6 +160,9 @@ Nichts wird beendet, freigegeben oder als Entscheidung eingetragen, bevor er es 
   Sitzung nach jedem Zug in das Office (`cc2-<ID>`). Ist die Sitzung beendet oder lässt sie sich
   nicht fortsetzen, beginnt er `-2`, dann `-3`. Er wirkt nur, wenn die Umgebung `office-web`
   bereitstellt (Schritt 0).
+- Der Kurator ordnet Quellen aus importierten Sitzungen nach `original_time` (so heißt
+  `originalTime` in den Dateien). Widersprechen sich zwei Quellen, gilt die mit der späteren
+  ursprünglichen Zeit. So steht es auch in der Rolle des Hubs.
 - Quellen findet der Kurator in einem Klon des Mandanten (`office sync init`) oder über
   `note list`, `minutes list` und `decision list`.
 
@@ -171,3 +183,4 @@ Nichts wird beendet, freigegeben oder als Entscheidung eingetragen, bevor er es 
 | Team-Agenten starten oder ändern | `permission_denied` | ein Mensch startet und ändert ihn |
 | Gesperrte Sitzung | `elevated_session_untrusted_device` | Oliver öffnet oder exportiert sie |
 | Flag vor dem Befehl (`office-web --tenant X …`) | `unknown command` | Flags hinter den Befehl, oder `OFFICE_WEB_TENANT` |
+| Nach `time` oder Nummer geordnet | Reihenfolge des Imports statt der Gespräche | nach `originalTime` und `originalStartedAt` ordnen; fehlt das Feld, `scripts/original_time.py` |
