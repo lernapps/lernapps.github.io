@@ -141,10 +141,12 @@ Nichts wird beendet, freigegeben oder als Entscheidung eingetragen, bevor er es 
 - **Falle:** Wer eine Sitzung beendet, gibt auch frei, was in ihr noch in der Vorstufe liegt.
 - Gib in der Reihenfolge der Gespräche frei, das älteste zuerst. `scripts/release-all.sh` ordnet
   selbst nach `originalStartedAt`.
-- Vor der Freigabe muss jede Notiz `originalTime` tragen; danach lässt sie sich nicht mehr ändern.
-  Prüfe mit `office-web note list --session S --json`. Fehlt das Feld (die Notiz stammt von einem
-  Hub vor v0.4.14), trage es nach: `python3 -I scripts/original_time.py S`. Das Protokoll bekommt
-  das Feld, wenn der Hub es beim Ende der Sitzung speichert.
+- Vor der Freigabe muss jede Notiz die richtige `originalTime` tragen; danach lässt sie sich nicht
+  mehr ändern. Der Hub setzt von sich aus das Ende der Sitzung, und lange Sitzungen laufen über
+  Tage. Datiere die Notizen deshalb auf ihre Zitate: `python3 -I scripts/original_time.py S`
+  (`--dry-run` zeigt nur, was sich ändern würde). Das Skript nutzt
+  `note change --original-time` (ab Office v0.4.15). Das Protokoll bekommt das Ende der Sitzung,
+  wenn der Hub es beim Ende speichert.
 
 ## 5. Pflegen
 

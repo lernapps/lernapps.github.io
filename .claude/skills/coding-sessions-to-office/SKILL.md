@@ -196,8 +196,8 @@ Einträge mit `note change`, `decision change` und den `remove`-Befehlen.
   daraus aus, so wie der Hub sie ausliefert.
 - `scripts/log2md.py`: holt das Log einer importierten Sitzung mit Ereignis-IDs als lesbare Datei.
 - `scripts/check_records.py`: prüft Notizen und Protokoll gegen das Log (Form, IDs, Länge).
-- `scripts/original_time.py`: trägt bei vorgemerkten Notizen, die ein älterer Hub schrieb, die
-  ursprüngliche Zeit nach.
+- `scripts/original_time.py`: datiert jede vorgemerkte Notiz auf die späteste Äußerung, die sie in
+  `Source: [IDs]` zitiert (braucht Office v0.4.15).
 - `scripts/export2office.py`: wandelt eine Export-Datei in das Import-Format.
 - `scripts/cc2office.py` und `scripts/sync.sh`: Stop-Hook, der eine laufende Claude-Code-Sitzung
   selbst in das Office bringt (`cc2-<ID>`). Er ist in `.claude/settings.json` eingetragen und
