@@ -10,7 +10,9 @@ sid="$(printf '%s' "$input" | jq -r '.session_id // empty')"
 [ -n "$transcript" ] && [ -f "$transcript" ] && [ -n "$sid" ] || exit 0
 export OFFICE_WEB_TENANT="${OFFICE_WEB_TENANT:-lernapps}"
 # The repository of the session, for the source line of the imported session.
-export OFFICE_SYNC_REPO="${OFFICE_SYNC_REPO:-$(basename "${CLAUDE_PROJECT_DIR:-$PWD}")}"
+cwd="$(printf '%s' "$input" | jq -r '.cwd // empty')"
+top="$(git -C "${cwd:-$PWD}" rev-parse --show-toplevel 2>/dev/null || echo "${CLAUDE_PROJECT_DIR:-$PWD}")"
+export OFFICE_SYNC_REPO="${OFFICE_SYNC_REPO:-$(basename "$top")}"
 # The setup of the environment puts office-web into the bin directory of the user.
 PATH="$HOME/.local/bin:$PATH"
 command -v office-web >/dev/null || exit 0
@@ -20,6 +22,8 @@ base="cc2-${sid%%-*}"
 name="$(cat "$state" 2>/dev/null || echo "$base")"
 tmp="$(mktemp)"; trap 'rm -f "$tmp"' EXIT
 python3 -I "$dir/cc2office.py" "$transcript" > "$tmp" || exit 0
+# A session without a message of the human has nothing to import.
+jq -e '.utterances | length > 0' "$tmp" >/dev/null || exit 0
 for n in 2 3 4 5 6; do
   if out="$(office-web session import "$tmp" --session "$name" 2>&1)"; then
     echo "$name" > "$state"; printf '%s\n' "$out" >> "$log"; exit 0
