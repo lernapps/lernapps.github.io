@@ -1,12 +1,10 @@
 {
-  "seconds": 79,
+  "seconds": 102,
   "chapters": {
-    "finden": 9,
-    "einsetzen": 22,
-    "selbst-tun": 29,
-    "ohne-daten": 34,
-    "haende-frei": 43,
-    "serie": 51,
-    "eigene-uebung": 63
+    "finden": 10,
+    "klasse": 19,
+    "bauen": 42,
+    "deine-app": 64,
+    "mitmachen": 81
   }
 }
