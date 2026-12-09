@@ -16,7 +16,7 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { load, paths, argName, launchOptions, CAMERAS, LAYOUTS, REPO } from './lib/screenplay.mjs';
-import { CPS } from './lib/schedule.mjs';
+import { CPS, CHAT_CPS } from './lib/schedule.mjs';
 import { clipOf, complete } from './lib/voice.mjs';
 
 const name = argName();
@@ -56,10 +56,37 @@ async function site() {
   return { base: `http://127.0.0.1:${server.address().port}`, close: () => server.close() };
 }
 
+// The places of a screenplay besides the site: a folder of the repository that the shoot serves, with the address the
+// film shows for it. places: { chat: { dir: 'scripts/promo-video/stage', label: 'KI-Assistent' } }; a beat browses
+// "chat:/chat.html".
+const placeServers = {};
+async function place(id) {
+  if (placeServers[id]) return placeServers[id];
+  const root = path.join(REPO, sp.places[id].dir);
+  if (!fs.existsSync(root)) fail(`the folder ${sp.places[id].dir} of the place "${id}" is missing`);
+  const server = http.createServer((req, res) => {
+    let file = path.join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+    if (!file.startsWith(root)) return res.writeHead(403).end();
+    if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+    if (!fs.existsSync(file)) return res.writeHead(404).end('not found');
+    res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream' });
+    fs.createReadStream(file).pipe(res);
+  });
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  return (placeServers[id] = { base: `http://127.0.0.1:${server.address().port}`, label: sp.places[id].label, server });
+}
+// The address of a browse beat and what the film shows as its address.
+async function address(browse) {
+  const m = /^([a-z]+):(.*)$/.exec(browse);
+  if (!m) return { url: S.base + browse, label: null };
+  const p = await place(m[1]);
+  return { url: p.base + m[2], label: p.label };
+}
+
 fs.rmSync(P.footage, { recursive: true, force: true });
 fs.mkdirSync(P.footage, { recursive: true });
 const footage = {
-  base: null, stills: false, scenes: [], narration: [], clicks: [], urls: [],
+  base: null, stills: false, scenes: [], narration: [], clicks: [], urls: [], loads: [],
   cameras: Object.fromEntries(Object.entries(CAMERAS).map(([cam, c]) => [cam, { width: c.width, height: c.height, frames: [] }])),
   duration: 0,
 };
@@ -142,10 +169,15 @@ async function camera(cam) {
 }
 // A screenshot that is under way when the page changes never ends. So a camera stops for the
 // moment in which its page may load another one.
+// The film shows a page that loads for longer than a blink as loading (footage.loads).
 async function loading(cam, act) {
   paused[cam] = true;
   await shot[cam];
-  try { return await act(); } finally { paused[cam] = false; }
+  const from = now();
+  try { return await act(); } finally {
+    paused[cam] = false;
+    if (now() - from > 0.25) footage.loads.push({ cam, t0: Number(from.toFixed(3)), t1: Number((now() + 0.15).toFixed(3)) });
+  }
 }
 const shown = url => url.replace(/^https?:\/\//, '').replace(/^127\.0\.0\.1:\d+/, 'lernapps.net').replace(/[?#].*$/, '');
 
@@ -166,6 +198,7 @@ async function find(page, what) {
 console.log(`shoot: ${name} against ${S.base}, ${sp.takeSeconds} seconds; ${complete(sp) ? 'with speech clips' : 'without speech clips, so the times of the speech are guesses'}`);
 let layout = null;
 let late = 0;
+const labels = {}; // the address the film shows for a camera that is at a place of the screenplay
 t0 = Date.now();
 const cams = Object.keys(pages).map(camera);
 for (const b of sp.take) {
@@ -181,8 +214,10 @@ for (const b of sp.take) {
       layout = b.layout;
       footage.scenes.push({ t: Number(now().toFixed(3)), id: b.scene, layout });
     } else if (b.browse) {
-      await loading(cam, () => page.goto(S.base + b.browse, { waitUntil: 'load', timeout: 20000 }));
-      footage.urls.push({ t: now(), cam, url: shown(page.url()) });
+      const to = await address(b.browse);
+      await loading(cam, () => page.goto(to.url, { waitUntil: 'load', timeout: 20000 }));
+      footage.urls.push({ t: now(), cam, url: to.label || shown(page.url()) });
+      labels[cam] = to.label;
     } else if (b.click) {
       const target = await find(page, b.click);
       await target.scrollIntoViewIfNeeded({ timeout: 8000 });
@@ -194,7 +229,15 @@ for (const b of sp.take) {
         await target.click({ timeout: 8000 });
         await page.waitForLoadState('load', { timeout: 20000 }).catch(() => {});
       });
-      footage.urls.push({ t: now(), cam, url: shown(page.url()) });
+      footage.urls.push({ t: now(), cam, url: labels[cam] || shown(page.url()) });
+    } else if (b.chat === 'you') {
+      // The creator types a message into the chat and sends it.
+      await page.locator('#prompt').click();
+      await page.keyboard.type(b.text, { delay: 1000 / CHAT_CPS });
+      await sleep(350);
+      await page.keyboard.press('Enter');
+    } else if (b.chat) {
+      await page.evaluate(([fn, text]) => window.stage[fn](text), [b.chat, b.text]);
     } else if (b.fill) {
       const field = await find(page, b.fill);
       const box = await field.boundingBox();
@@ -220,6 +263,7 @@ await Promise.all(cams);
 footage.duration = Number(now().toFixed(3));
 await browser.close();
 S.close();
+for (const p of Object.values(placeServers)) p.server.close();
 narrate();
 for (const cam of Object.values(footage.cameras)) cam.frames.sort((a, b) => a.t - b.t);
 for (const [cam, n] of Object.entries(missed)) if (n > 20) console.log(`shoot: the camera ${cam} missed ${n} pictures`);

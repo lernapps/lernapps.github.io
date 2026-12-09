@@ -67,3 +67,7 @@ body.player #controls { display: flex; position: fixed; left: 0; right: 0; botto
 body.poster #caption, body.poster #progress, body.poster #board { display: none; }
 /* A film without subtitles in the picture: the page that shows it gives them as a track the viewer can switch off. */
 body.nocaption #caption { display: none; }
+
+/* A page that loads: a white sheet with a bar that runs, over the page the window leaves. */
+.window .loading { position: absolute; background: #fff; opacity: 0; overflow: hidden; }
+.window .loading i { position: absolute; left: 0; top: 0; height: 5px; width: 100%; background: linear-gradient(90deg, transparent, #2563eb 40%, #60a5fa 60%, transparent); }

@@ -15,9 +15,11 @@ export const CAMERAS = {
   phone: { width: 390, height: 780, scale: 2 },
 };
 // Which cameras a layout shows. The first one is the camera of a beat that names none.
-export const LAYOUTS = { desktop: ['desktop'], phone: ['phone'], both: ['desktop', 'phone'] };
+// "class" is a classroom: the desktop as the projector and the phone three times, as the learners' devices.
+export const LAYOUTS = { desktop: ['desktop'], phone: ['phone'], both: ['desktop', 'phone'], class: ['desktop', 'phone'] };
 
-const ACTIONS = ['browse', 'click', 'fill', 'scroll', 'press'];
+// chat: what happens in the chat with an assistant (stage/chat.html): { chat: 'you' | 'agent' | 'step' | 'attach', text }.
+const ACTIONS = ['browse', 'click', 'fill', 'scroll', 'press', 'chat'];
 
 // The names of all screenplays.
 export function names() {
@@ -45,6 +47,8 @@ export function problems(sp) {
     }
     if (b.on && !(LAYOUTS[layout] || []).includes(b.on)) out.push(`${where}: the camera "${b.on}" is not in the layout "${layout}"`);
     if (b.fill && typeof b.text !== 'string') out.push(`${where}: fill needs a text`);
+    if (b.chat && (!['you', 'agent', 'step', 'attach'].includes(b.chat) || typeof b.text !== 'string')) out.push(`${where}: chat is you, agent, step or attach, with a text`);
+    if (typeof b.browse === 'string' && /^[a-z]+:/.test(b.browse) && !(sp.places || {})[b.browse.split(':')[0]]) out.push(`${where}: the place "${b.browse.split(':')[0]}" is not in places`);
   });
   const film = sp.film || {};
   if (!film.intro || !Array.isArray(film.intro.hook)) out.push('film.intro.hook is missing');

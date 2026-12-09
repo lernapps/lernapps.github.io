@@ -21,7 +21,7 @@ test('a role names one chapter of its film per situation, in both languages', ()
   for (const [role, place] of Object.entries(places.roles)) {
     const ids = films[place.film].chapters.map(c => c.id);
     for (const t of [de, en]) assert.equal(place.chapters.length, t.roles[role].use.items.length, `${role}: one chapter per situation`);
-    for (const id of place.chapters) assert.ok(ids.includes(id), `${role}: chapter "${id}" is in the film ${place.film}`);
+    for (const id of place.chapters.filter(Boolean)) assert.ok(ids.includes(id), `${role}: chapter "${id}" is in the film ${place.film}`);
   }
 });
 

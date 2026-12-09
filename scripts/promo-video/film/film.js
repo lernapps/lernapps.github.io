@@ -13,8 +13,12 @@
     desktop: { desktop: { x: 370, y: 222, w: 1180 } },
     phone: { phone: { x: 772, y: 216, w: 376 } },
     both: { desktop: { x: 72, y: 222, w: 1180 }, phone: { x: 1400, y: 232, w: 376 } },
+    // A classroom: the desktop is the projector, and three learners hold a phone.
+    class: { desktop: { x: 48, y: 250, w: 800 }, phone: { x: 890, y: 262, w: 312 }, phone2: { x: 1232, y: 226, w: 312 }, phone3: { x: 1574, y: 276, w: 312 } },
   };
-  const ORDER = ['desktop', 'phone'];
+  const ORDER = ['desktop', 'phone', 'phone2', 'phone3'];
+  // The second and third phone show what the phone camera filmed, a moment later: not everyone is equally fast.
+  const COPIES = { phone2: { of: 'phone', delay: 0.7 }, phone3: { of: 'phone', delay: 1.5 } };
   const MOVE = 0.9; // seconds that the windows take to move to a new layout
 
   const $ = id => document.getElementById(id);
@@ -55,15 +59,17 @@
     ];
 
     for (const name of ORDER) {
-      const cam = D.footage.cameras[name];
-      if (!cam) continue;
+      const copy = COPIES[name];
+      const kind = copy ? copy.of : name;
+      const cam = D.footage.cameras[kind];
+      if (!cam || (copy && !D.footage.scenes.some(s => LAYOUTS[s.layout] && LAYOUTS[s.layout][name]))) continue;
       const el = document.createElement('div');
-      el.className = `window ${name}`;
-      const edge = name === 'phone' ? EDGE : 0;
+      el.className = `window ${kind}`;
+      const edge = kind === 'phone' ? EDGE : 0;
       el.style.width = `${cam.width + 2 * edge}px`;
-      el.innerHTML = `<div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="label"></span></div><img width="${cam.width}" height="${cam.height}" alt="">`;
+      el.innerHTML = `<div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="label"></span></div><img width="${cam.width}" height="${cam.height}" alt=""><div class="loading" style="top:${kind === 'phone' ? 0 : BAR}px;left:0;width:${cam.width}px;height:${cam.height}px"><i></i></div>`;
       $('windows').appendChild(el);
-      win[name] = { el, cam, img: el.querySelector('img'), label: el.querySelector('.label'), shown: '', top: name === 'phone' ? EDGE : BAR, left: edge, native: { w: cam.width + 2 * edge, h: cam.height + (name === 'phone' ? 2 * EDGE : BAR) } };
+      win[name] = { el, cam, kind, delay: copy ? copy.delay : 0, img: el.querySelector('img'), veil: el.querySelector('.loading'), label: el.querySelector('.label'), shown: '', top: kind === 'phone' ? EDGE : BAR, left: edge, native: { w: cam.width + 2 * edge, h: cam.height + (kind === 'phone' ? 2 * EDGE : BAR) } };
     }
 
     $('hook').innerHTML = D.film.intro.hook.map(l => `<div>${marked(l)}</div>`).join('');
@@ -111,13 +117,17 @@
       placed[name] = pl;
       w.el.style.opacity = pl.o * leave;
       w.el.style.transform = `translate(${pl.x}px, ${pl.y}px) scale(${pl.scale})`;
-      const frame = at(w.cam.frames, takeT);
+      const camT = Math.max(0, takeT - w.delay); // the time of this window's pictures
+      const frame = at(w.cam.frames, camT);
+      // While its page loads, a window shows that, instead of the page it leaves.
+      const load = (D.footage.loads || []).find(l => l.cam === w.kind && camT >= l.t0 - 0.15 && camT < l.t1 + 0.25);
+      w.veil.style.opacity = load ? span(camT, load.t0 - 0.15, load.t1 + 0.25, 0.2) : 0;
       if (frame && frame.f !== w.shown) {
         w.shown = frame.f;
         w.img.src = `${D.dir}/${frame.f}`;
         pending.push(w.img.decode().catch(() => {}));
       }
-      w.label.textContent = (at(D.footage.urls.filter(u => u.cam === name), takeT) || {}).url || 'lernapps.net';
+      w.label.textContent = (at(D.footage.urls.filter(u => u.cam === w.kind), camT) || {}).url || 'lernapps.net';
     }
 
     // The headline of the scene.
