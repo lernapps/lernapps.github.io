@@ -1,0 +1,64 @@
+/* The look of the films: the colours of lernapps.net (site-frame/tokens.css) on its dark ink. */
+:root {
+  --ink: #0f172a; --ink-soft: #1e293b; --accent: #60a5fa; --mark: #facc15; --text: #fff; --muted: #cbd5e1;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #060a14; }
+#film { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--ink); font-family: var(--sans); color: var(--text); }
+#grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(148,163,184,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.07) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+/* One soft light. A gradient, not a blur filter: a filter costs time in every picture. */
+#glow { position: absolute; width: 1800px; height: 1800px; border-radius: 50%; background: radial-gradient(closest-side, rgba(29,78,216,0.34), rgba(29,78,216,0.12) 50%, transparent 100%); }
+
+/* Windows: the picture of a camera, as a browser on a desktop or as a phone. */
+.window { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,0.12), 0 40px 90px rgba(0,0,0,0.55), 0 8px 24px rgba(0,0,0,0.4); }
+.window img { display: block; object-fit: cover; object-position: top left; }
+.window.desktop { border-radius: 14px; }
+.window .bar { height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: #e2e8f0; border-bottom: 1px solid #cbd5e1; white-space: nowrap; }
+.window .dot { width: 12px; height: 12px; border-radius: 50%; background: #94a3b8; flex: none; }
+.window .label { flex: 1; margin: 0 60px 0 18px; padding: 4px 14px; border-radius: 8px; background: #fff; font: 14px var(--sans); color: #475569; overflow: hidden; text-overflow: ellipsis; }
+.window.phone { border-radius: 44px; border: 10px solid #0b1220; box-shadow: 0 0 0 2px #475569, 0 40px 90px rgba(0,0,0,0.55); }
+.window.phone .bar { display: none; }
+
+#headline { position: absolute; left: 72px; top: 48px; width: 1500px; }
+#kicker { font: 700 18px var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--mark); }
+#title { margin-top: 8px; font: 700 50px/1.1 var(--sans); letter-spacing: -0.02em; }
+#sub { margin-top: 10px; font: 400 24px/1.3 var(--sans); color: var(--muted); }
+#board { position: absolute; right: 72px; top: 52px; padding: 8px 16px; border-radius: 999px; border: 2px dashed var(--mark); color: var(--mark); font: 700 18px var(--sans); letter-spacing: 0.12em; text-transform: uppercase; opacity: 0; }
+
+/* The subtitles: what the narrator says, while it is said. */
+#caption { position: absolute; left: 0; right: 0; bottom: 34px; display: flex; justify-content: center; padding: 0 200px; opacity: 0; }
+#caption-text { padding: 12px 24px; border-radius: 12px; background: rgba(2,6,23,0.9); font: 500 30px/1.35 var(--sans); text-align: center; box-shadow: 0 0 0 1px rgba(255,255,255,0.14); }
+
+#cursor { position: absolute; left: 0; top: 0; opacity: 0; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5)); }
+#ripple { position: absolute; left: -36px; top: -36px; width: 72px; height: 72px; border-radius: 50%; border: 5px solid var(--mark); background: rgba(250,204,21,0.25); opacity: 0; }
+
+/* Title cards. */
+.card { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: var(--ink); background-image: linear-gradient(rgba(148,163,184,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.07) 1px, transparent 1px); background-size: 64px 64px; }
+#hook, #claim { position: absolute; left: 160px; right: 160px; font: 700 76px/1.15 var(--sans); letter-spacing: -0.025em; }
+#hook div, #claim div { margin: 6px 0; }
+#hook mark, #claim mark, #title mark { background: var(--mark); color: var(--ink); padding: 0 0.12em; border-radius: 0.12em; }
+#claim { top: 250px; }
+#brand { position: absolute; left: 0; right: 0; }
+#brand-name { display: flex; align-items: center; justify-content: center; gap: 20px; font: 700 104px var(--sans); letter-spacing: -0.03em; }
+#brand-name b { color: var(--accent); font-weight: 700; }
+#tagline { margin-top: 22px; font: 400 36px var(--sans); color: var(--muted); }
+#cta { position: absolute; left: 0; right: 0; top: 640px; }
+#cta-label { font: 400 32px var(--sans); color: var(--muted); }
+#link { display: inline-block; margin-top: 22px; padding: 18px 36px; border-radius: 14px; background: #1d4ed8; font: 700 44px var(--sans); }
+#progress { position: absolute; left: 0; bottom: 0; height: 6px; background: var(--mark); }
+
+/* The player (render.mjs --web): the film fits the window, with controls under it. */
+#controls { display: none; }
+body.player { height: 100vh; overflow: hidden; }
+body.player #film { position: absolute; left: 50%; top: calc(50% - 26px); transform-origin: 0 0; }
+body.player #controls { display: flex; position: fixed; left: 0; right: 0; bottom: 0; height: 52px; align-items: center; gap: 14px; padding: 0 16px; background: #060a14; color: #cbd5e1; font: 14px var(--sans); }
+#controls button { width: 44px; height: 44px; border: 0; border-radius: 8px; background: #1d4ed8; color: #fff; font-size: 16px; cursor: pointer; }
+#controls input { flex: 1; min-width: 80px; accent-color: #facc15; }
+#chapters { display: flex; gap: 6px; overflow-x: auto; }
+#chapters a { padding: 6px 10px; border-radius: 999px; border: 1px solid #475569; cursor: pointer; white-space: nowrap; }
+#chapters a.on { background: #facc15; color: #0f172a; border-color: #facc15; }

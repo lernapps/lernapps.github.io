@@ -1,0 +1,76 @@
+# Development Plan: lernapps.github.io (claude/vigilant-ride-sg4x0i branch)
+
+*Generated on 2026-12-09 by Vibe Feature MCP*
+*Workflow: [epcc](https://codemcp.github.io/workflows/workflows/epcc)*
+
+## Goal
+Promotion-Filme für lernapps.net und Seiten mit weniger Text. Die Filme entstehen wie in agentic-office aus einem Drehbuch: ein Werkzeug spielt es gegen die echten Seiten, nimmt Bilder auf und schneidet daraus den Film. Die Startseite und die Seiten, die von ihr erreichbar sind (Rollen, Tutor, Features, Mitmachen), zeigen je einen Film und nur noch kurze Texte.
+
+Reihenfolge des Nutzers (2026-12-09), ein Commit je Schritt:
+1. Video-Infrastruktur
+2. Drehbücher
+3. je Film ein Standbild als Platzhalter
+4. die neuen Seiten
+
+Gefilmt wird erst, nachdem der Nutzer die Vorschau der Seiten gesehen hat.
+
+## Key Decisions
+- Das Werkzeug liegt in `scripts/promo-video/` und ist eine angepasste Kopie von `agentic-office/scripts/demo-video` (gleicher Eigentümer). Kein gemeinsames Paket: Der Dreh ist dort an Hub, Terminals und Mikrofon gebunden, hier braucht er nur Browser.
+- Übernommen: Drehbuch als Liste von Beats ohne Zeiten, die Uhr, Sprechclips mit ElevenLabs (Datei je Satz, im Repository), Filmseite als Funktion der Zeit, Render mit ffmpeg, Film auch als Webseite.
+- Neu: zwei Kameras (Desktop 1280 × 800, Handy 390 × 780), Untertitel im Bild und als WebVTT, Textfassung aus dem Drehbuch, Aussehen von lernapps.net (Tokens, Systemschrift).
+- Die Drehbücher sind ES-Module. So liest die Site (`src/_data/films.js`) Titel, Kapitel und Textfassung direkt aus dem Drehbuch: eine Quelle für Film und Seite.
+- Videos kommen nicht ins Repository. Sie liegen im Release `promo-videos`; der Build holt sie. Standbilder (`src/media/films/*.webp`) sind eingecheckt. Solange ein Video fehlt, zeigt die Seite das Standbild mit dem Hinweis „Film folgt“.
+- Ein Film lädt erst nach einem Klick (wie das Katzenvideo), hat Untertitel und eine Textfassung. Ohne JavaScript bleibt alles lesbar.
+- Entwurf der Seiten: Canvas „lernapps.net – Neugestaltung mit Videos“ mit den Kommentaren des Nutzers: Reiter für die Rollen bleiben im Kopf der Startseite, Text links, Film der Rolle rechts; Datenschutz positiv formuliert; Features: „Entworfen für den einfachen Einsatz“.
+- Annahmen (Nutzer hat noch nicht geantwortet): Filme mit Sprecher, zuerst nur Deutsch. Die englischen Seiten zeigen denselben Film mit dem Hinweis, dass er deutsch ist.
+- „Über uns“, Datenschutz und Impressum bleiben Text.
+
+## Notes
+- Plattform-Design: Die Filme dienen dem Einstieg der Nutzer (Lehrkräfte, Eltern, Lernende) und der Macher; sie ändern keine Rolle und keinen Ablauf der Plattform. Architektur: Entwicklungswerkzeug dieses Repositories, kein neuer Baustein der Plattform; die Regeln der Seiten bleiben (keine fremden Anfragen, lesbar ohne JavaScript, WCAG 2.1 AA, 360 px).
+- Aus dieser Cloud-Sitzung ist `lernapps.net` nicht erreichbar. Der Dreh gegen die echten Apps braucht eine Freigabe im Netz der Umgebung oder läuft auf einem anderen Rechner. Die Platzhalter entstehen aus der lokal gebauten Site und den vorhandenen Screenshots in `src/media/apps/`.
+- ElevenLabs: Der freie Plan wird aus einer Cloud-Sitzung abgelehnt; es braucht einen Schlüssel eines bezahlten Plans.
+- Der `workflows`-Server lief hier über die Shell (stdio), weil die MCP-Werkzeuge in der Sitzung fehlen.
+
+## Explore
+### Tasks
+
+### Completed
+- [x] Created development plan file
+- [x] `agentic-office/scripts/demo-video` gelesen (Uhr, Stimmen, Filmseite, Render, Dreh)
+- [x] Seiten dieser Site gebaut und angesehen; Texte je Seite gezählt (rund 4.500 Wörter deutsch)
+- [x] Mock-up mit dem Nutzer abgestimmt (vier Kommentare eingearbeitet)
+
+## Plan
+### Phase Entrance Criteria
+- [x] Das Vorbild ist verstanden, der Umfang ist mit dem Nutzer abgestimmt.
+
+### Tasks
+
+### Completed
+- [x] Aufbau des Werkzeugs, Ablage der Videos und Einbau in die Seiten entschieden (siehe Key Decisions)
+
+## Code
+### Phase Entrance Criteria
+- [x] Reihenfolge und Entscheidungen stehen im Plan.
+
+### Tasks
+- [ ] Schritt 2: Drehbücher (`lehrkraefte`, `eltern`, `schueler`, `tutor`, `app-bauen`)
+- [ ] Schritt 3: Standbilder je Film in `src/media/films/`
+- [ ] Schritt 4: neue Seiten (Startseite, Rollen, Tutor, Features, Mitmachen) in Deutsch und Englisch, Tests und README angepasst
+
+### Completed
+- [x] Schritt 1: `scripts/promo-video/` (Uhr, Stimmen, Dreh, Filmseite, Render, Veröffentlichen, README), Test der Uhr. Geprüft mit einem Probe-Drehbuch gegen die lokal gebaute Site: Dreh 13,5 s wie geplant, Film als MP4 und als Webseite, Untertitel als WebVTT.
+
+## Commit
+### Phase Entrance Criteria
+- [ ] Alle vier Schritte sind eingecheckt, `npm test`, `npm run build` und `npm run check` laufen.
+
+### Tasks
+- [ ] Branch pushen, dem Nutzer die Vorschau zeigen
+- [ ] Nach der Freigabe: filmen, Videos veröffentlichen
+
+### Completed
+*None yet*
+
+---
+*This plan is maintained by the LLM. Tool responses provide guidance on which section to focus on and what tasks to work on.*

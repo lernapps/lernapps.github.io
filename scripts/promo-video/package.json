@@ -1,0 +1,15 @@
+{
+  "name": "lernapps-promo-video",
+  "private": true,
+  "type": "module",
+  "description": "Films the promotion videos of lernapps.net from screenplays. Development tooling, not part of the site.",
+  "license": "MIT",
+  "scripts": {
+    "shoot": "node shoot.mjs",
+    "render": "node render.mjs",
+    "voices": "node voices.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}
