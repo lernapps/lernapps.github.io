@@ -38,6 +38,12 @@ export default {
     { say: 'Die App begleitet die Klasse, jedes Kind in seinem Tempo. Du hast die Hände frei für die Kinder, die dich gerade brauchen.' },
     { browse: '/apps/start/textcheck/', hold: 2 },
 
+    { scene: 'serie', layout: 'desktop', kicker: 'Serie', title: 'Ein Fach, [[Schritt für Schritt]].', sub: 'Du siehst, worauf eine App aufbaut und was danach passt.',
+      still: { desktop: 'scripts/promo-video/stills/serie-app-desktop.webp' }, url: 'lernapps.net/apps/englisch-saetze-bauen/' },
+    { say: 'Für Englisch, Mathe und Informatik gibt es Serien von Klasse 5 bis 10. Die Reihenfolge folgt dem Aufbau des Stoffs. Du siehst, was vorher sitzen sollte und was danach passt.' },
+    { browse: '/apps/englisch-saetze-bauen/', hold: 1.5 },
+    { click: 'Serie Millbrook', hold: 2 },
+
     { scene: 'eigene-uebung', layout: 'desktop', kicker: 'Eigene Übung', title: 'Fehlt eine Übung? [[Lass sie machen]].', sub: 'Aus deinem Material, genau zu deinem Stoff.',
       still: { desktop: 'scripts/promo-video/stills/ueben-desktop.webp' }, url: 'lernapps.net/practice/' },
     { say: 'Und wenn für deine Stunde nichts passt: Dein KI-Assistent macht aus deinem Material eine Übung, genau zu deinem Stoff.' },

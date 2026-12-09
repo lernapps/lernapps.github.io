@@ -155,6 +155,7 @@ export default {
           { title: "Your class should do something itself", text: "In the apps the children try things out, decide and practise. They see right away whether it is right, instead of only watching.", link: "Example: reading closely with Textcheck", href: "/apps/en/textcheck/" },
           { title: "Data protection is not an issue here", text: "The apps collect no data. That makes it easy for you to use them. One privacy notice covers all apps, and you can pass it on to your head teacher.", points: ["No account, no cookies, no tracking", "Nothing goes to third parties without a click; what an app loads is checked"], link: "Privacy notice for your school", href: "/en/privacy/" },
           { title: "Some children need you right now", text: "The app accompanies the class while it practises, each child at their own pace and with feedback. So your hands are free for the children who need particular attention." },
+          { title: "You plan a subject over several weeks", text: "A series bundles the apps of one subject from grade 5 to 10. Its order follows the way the content builds up: you see what should be in place before and what fits next.", link: "Example: the series Millbrook for English", href: "/apps/en/series/millbrook/" },
         ],
       },
       build: {
@@ -185,6 +186,7 @@ export default {
           { title: "A test is coming up", text: "Take photos of the worksheets. Your AI assistant turns them into a practice app for exactly that material, in a few minutes. The photos go to your assistant only.", link: "Practise for a test", href: "/practice/en/" },
           { title: "You wonder what the app does with your child", text: "All apps run under lernapps.net and follow the same rules. You don't have to judge a stranger's website.", points: ["No ads, no subscription, no in-app purchases", "No account; input stays on the device"], link: "Our rules", href: "/en/features/#principles" },
           { title: "Your child should get on alone", text: "Your child comes back as often as needed and finds the next app alone. A bookmark is enough." },
+          { title: "Your child should keep going", text: "A series accompanies your child through a whole subject, app by app. After each app it sees which one fits next.", link: "Example: the series Mathekarte", href: "/apps/en/series/mathekarte/" },
         ],
       },
       build: {
@@ -215,6 +217,7 @@ export default {
           { title: "You need someone who explains patiently", text: "In every explainer app you can hand the task to your AI assistant. It gives you hints instead of answers, also in the evening. lernapps.net learns nothing about it.", link: "How the tutor works", href: "/en/tutor/" },
           { title: "You want to practise without anyone watching", text: "No account, no grade. Nobody knows who you are. Mistakes are allowed; that is how you learn." },
           { title: "You like to play", text: "Some apps let you play and learn along the way, such as probability while playing Yahtzee.", link: "Kniffel trainer", href: "/apps/en/kniffel-trainer/" },
+          { title: "You are done and want to go on", text: "In a series the apps build on each other. Start at the beginning or pick your grade.", link: "Series Millbrook for English", href: "/apps/en/series/millbrook/" },
         ],
       },
       thanks: { heading: "Did it help? Say thanks.", text: "On each app's page in the catalog you say thanks with one click. So the people who made it learn that it helped you." },

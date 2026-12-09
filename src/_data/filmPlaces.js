@@ -3,9 +3,9 @@
 // or null. test/films.test.mjs checks that the lists fit the texts and the screenplays.
 export default {
   roles: {
-    teachers: { film: "lehrkraefte", build: "app-bauen", chapters: ["finden", "eigene-uebung", "selbst-tun", "ohne-daten", "haende-frei"] },
-    parents: { film: "eltern", build: "app-bauen", chapters: ["erklaeren", "arbeit", "vertrauen", "allein"] },
-    students: { film: "schueler", build: null, chapters: ["erklaeren", "arbeit", "tutor", "thema", "spielen"] },
+    teachers: { film: "lehrkraefte", build: "app-bauen", chapters: ["finden", "eigene-uebung", "selbst-tun", "ohne-daten", "haende-frei", "serie"] },
+    parents: { film: "eltern", build: "app-bauen", chapters: ["erklaeren", "arbeit", "vertrauen", "allein", "serie"] },
+    students: { film: "schueler", build: null, chapters: ["erklaeren", "arbeit", "tutor", "thema", "spielen", "serie"] },
   },
   tutor: "tutor",
   maker: "app-bauen",

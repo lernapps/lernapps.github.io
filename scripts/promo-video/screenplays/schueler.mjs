@@ -29,6 +29,12 @@ export default {
     { browse: '/tutor/' },
     { scroll: 'Hilfe genau bei deiner Aufgabe', hold: 2 },
 
+    { scene: 'serie', layout: 'both', kicker: 'Serie', title: 'Fertig? [[Weiter]] mit der nächsten App.', sub: 'Die Apps einer Serie bauen aufeinander auf.',
+      still: { desktop: 'scripts/promo-video/stills/serie-desktop.webp', phone: 'scripts/promo-video/stills/serie-phone.webp' }, url: 'lernapps.net/apps/series/millbrook/' },
+    { say: 'Du bist fertig und willst weitermachen? In einer Serie siehst du, welche App als Nächste passt. Fang vorne an oder such dir deine Klasse aus.' },
+    { browse: '/apps/series/millbrook/' },
+    { click: 'Klasse 7/8', hold: 2 },
+
     { scene: 'spielen', layout: 'both', kicker: 'Spielen', title: 'Lernen beim [[Kniffeln]].', sub: 'Manche Apps sind Spiele.',
       still: { desktop: 'src/media/apps/kniffel-trainer-desktop.webp', phone: 'src/media/apps/kniffel-trainer-phone.webp' }, url: 'lernapps.net/apps/start/kniffel-trainer/' },
     { say: 'Und manchmal lernst du nebenbei: zum Beispiel Wahrscheinlichkeit beim Kniffeln.' },

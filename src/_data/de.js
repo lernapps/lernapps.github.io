@@ -156,6 +156,7 @@ export default {
           { title: "Deine Klasse soll selbst etwas tun", text: "In den Apps probieren die Kinder aus, entscheiden und üben. Sie sehen sofort, ob es stimmt, statt nur zuzuschauen.", link: "Beispiel: aufmerksam lesen mit dem Textcheck", href: "/apps/textcheck/" },
           { title: "Datenschutz ist hier kein Thema", text: "Die Apps sammeln keine Daten. So fällt es dir leicht, sie einzusetzen. Für alle Apps gilt eine Datenschutzerklärung, die du deiner Schulleitung weitergeben kannst.", points: ["Kein Konto, keine Cookies, kein Tracking", "Nichts geht ohne Klick an Dritte; was eine App lädt, wird geprüft"], link: "Datenschutzerklärung für die Schule", href: "/privacy/" },
           { title: "Einige Kinder brauchen gerade dich", text: "Die App begleitet die Klasse beim Üben, jedes Kind in seinem Tempo und mit Rückmeldung. So hast du die Hände frei für die Kinder, die besondere Aufmerksamkeit brauchen." },
+          { title: "Du planst ein Fach über mehrere Wochen", text: "Eine Serie bündelt die Apps eines Fachs von Klasse 5 bis 10. Die Reihenfolge folgt dem Aufbau des Stoffs: Du siehst, was vorher sitzen sollte und was danach passt.", link: "Beispiel: die Serie Millbrook für Englisch", href: "/apps/series/millbrook/" },
         ],
       },
       build: {
@@ -186,6 +187,7 @@ export default {
           { title: "Bald ist die Arbeit", text: "Fotografiere die Arbeitsblätter. Dein KI-Assistent macht daraus eine Übungs-App genau zum Stoff, in wenigen Minuten. Die Fotos gehen nur an deinen Assistenten.", link: "Für eine Arbeit üben", href: "/practice/" },
           { title: "Du fragst dich, was die App mit deinem Kind macht", text: "Alle Apps laufen unter lernapps.net und folgen denselben Regeln. Du musst keine fremde Seite beurteilen.", points: ["Keine Werbung, kein Abo, keine Käufe in der App", "Kein Konto; Eingaben bleiben auf dem Gerät"], link: "Unsere Regeln", href: "/features/#prinzipien" },
           { title: "Dein Kind soll allein weiterkommen", text: "Dein Kind kommt wieder, so oft es braucht, und findet die nächste App selbst. Ein Lesezeichen genügt." },
+          { title: "Dein Kind soll dranbleiben", text: "Eine Serie begleitet dein Kind durch ein ganzes Fach, App für App. Nach jeder App sieht es, welche als Nächste passt.", link: "Beispiel: die Serie Mathekarte", href: "/apps/series/mathekarte/" },
         ],
       },
       build: {
@@ -216,6 +218,7 @@ export default {
           { title: "Du brauchst jemanden, der geduldig erklärt", text: "In jeder Erklär-App kannst du die Aufgabe an deinen KI-Assistenten geben. Er gibt dir Hinweise statt Lösungen, auch abends. lernapps.net erfährt nichts davon.", link: "So funktioniert der Tutor", href: "/tutor/" },
           { title: "Du willst üben, ohne dass jemand zuschaut", text: "Kein Konto, keine Note. Niemand weiß, wer du bist. Fehler sind erlaubt, so lernst du." },
           { title: "Du spielst gern", text: "Bei manchen Apps spielst du und lernst nebenbei, zum Beispiel Wahrscheinlichkeit beim Kniffeln.", link: "Kniffel-Trainer", href: "/apps/kniffel-trainer/" },
+          { title: "Du bist fertig und willst weitermachen", text: "In einer Serie bauen die Apps aufeinander auf. Fang vorne an oder such dir deine Klasse aus.", link: "Serie Millbrook für Englisch", href: "/apps/series/millbrook/" },
         ],
       },
       thanks: { heading: "Hat es geholfen? Sag Danke.", text: "Auf der Seite jeder App im Katalog sagst du mit einem Klick Danke. So erfahren die, die sie gemacht haben, dass sie dir geholfen hat." },

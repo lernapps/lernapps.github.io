@@ -63,6 +63,7 @@ Gefilmt wird erst, nachdem der Nutzer die Vorschau der Seiten gesehen hat.
 
 ## Commit
 ### Phase Entrance Criteria
+- [x] Schritt 5 (Nachtrag): Serien des Katalogs. Je eine Szene `serie` in den Filmen für Lehrkräfte, Eltern und Schüler und je eine Karte auf den Rollenseiten. Standbilder von der Live-Site (`/apps/series/millbrook/`, `/apps/englisch-saetze-bauen/`). Geprüft am 9.12.: Die Katalogseite der App zeigt Serie, „Baut auf“ und „Danach passt“; die App selbst (auch die Kopie unter `/apps/start/`) liest `/apps/next/<id>.json` noch nicht. Darum zeigen die Szenen den Katalog, nicht den Übergang in der App. `lernapps.net` ist aus dieser Sitzung jetzt erreichbar.
 - [x] Alle vier Schritte sind eingecheckt, `npm test`, `npm run build` und `npm run check` laufen.
 
 ### Tasks

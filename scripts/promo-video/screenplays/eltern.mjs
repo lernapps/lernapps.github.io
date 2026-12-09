@@ -33,6 +33,12 @@ export default {
     { browse: '/features/', hold: 1 },
     { scroll: 'Die Prinzipien', hold: 1.5 },
 
+    { scene: 'serie', layout: 'desktop', kicker: 'Serie', title: 'Ein Fach, [[von Klasse 5 bis 10]].', sub: 'App für App, eine baut auf der anderen auf.',
+      still: { desktop: 'scripts/promo-video/stills/serie-app-desktop.webp' }, url: 'lernapps.net/apps/englisch-saetze-bauen/' },
+    { say: 'Manche Apps gehören zu einer Serie. Sie begleitet dein Kind durch ein ganzes Fach. Nach jeder App sieht es, welche als Nächste passt.' },
+    { browse: '/apps/englisch-saetze-bauen/', hold: 1.5 },
+    { click: 'Serie Millbrook', hold: 2 },
+
     { scene: 'allein', layout: 'phone', kicker: 'Allein weiter', title: 'Ein [[Lesezeichen]] genügt.', sub: 'Dein Kind kommt wieder, so oft es braucht.',
       still: { phone: 'scripts/promo-video/stills/katalog-phone.webp' }, url: 'lernapps.net/apps/' },
     { say: 'Dein Kind kommt wieder, so oft es braucht, und findet die nächste App selbst.' },
