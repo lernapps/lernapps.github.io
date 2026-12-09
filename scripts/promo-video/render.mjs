@@ -14,7 +14,7 @@ import path from 'node:path';
 import { spawn, execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
-import { load, paths, argName, launchOptions, TOOL } from './lib/screenplay.mjs';
+import { load, paths, argName, launchOptions, chapters, TOOL } from './lib/screenplay.mjs';
 import * as voice from './lib/voice.mjs';
 
 const name = argName();
@@ -104,6 +104,10 @@ if (has('--still')) {
     const copy = path.join(P.media, `${name}.mp4`);
     ff(['-i', P.video, '-vf', 'scale=1280:-2', '-c:v', 'libx264', '-preset', 'slow', '-crf', '27', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', copy]);
     fs.writeFileSync(path.join(P.media, `${name}.vtt`), voice.vtt(voice.spoken(sp, footage)));
+    // The real times of the film, for the pages: the build of the site then needs neither the clips nor ffprobe.
+    const seconds = Math.round(Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', copy]).toString()));
+    const real = { seconds, chapters: Object.fromEntries(chapters(sp).map(c => [c.id, c.t])) };
+    fs.writeFileSync(path.join(P.media, `${name}.json`), JSON.stringify(real, null, 2) + '\n');
     console.log(`render: ${copy} (${(fs.statSync(copy).size / 1e6).toFixed(1)} MB) and its subtitles; "publish.sh" uploads the video`);
   } else {
     console.log(footage.stills ? 'render: the footage is a storyboard, so the site gets the still picture only' : `render: there is no ${P.video} yet, so the site gets the still picture only`);

@@ -31,7 +31,7 @@ export default {
     { say: 'Die Apps sammeln keine Daten. Es gibt kein Konto, keine Cookies und kein Tracking.' },
     { browse: '/privacy/' },
     { say: 'So fällt es dir leicht, sie einzusetzen.' },
-    { scroll: 360, hold: 1 },
+    { scroll: 'Keine Cookies, kein Tracking', hold: 1 },
 
     { scene: 'haende-frei', layout: 'both', kicker: 'Hände frei', title: 'Zeit für die Kinder, die [[dich]] brauchen.', sub: 'Die App begleitet die Klasse beim Üben.',
       still: { desktop: 'src/media/apps/textcheck-desktop.webp', phone: 'src/media/apps/textcheck-phone.webp' }, url: 'lernapps.net/apps/start/textcheck/' },

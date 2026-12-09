@@ -42,7 +42,10 @@ export const guess = text => Math.max(1.2, 0.5 + 0.075 * text.length);
 export function clipOf(sp, text) {
   if (sp.voices && sp.voices.narrator) {
     const file = fileOf(sp, text);
-    if (fs.existsSync(file)) return { file, seconds: seconds(file), real: true };
+    if (fs.existsSync(file)) {
+      const s = seconds(file);
+      return { file, seconds: s ?? guess(text), real: s !== null };
+    }
   }
   return { file: null, seconds: guess(text), real: false };
 }

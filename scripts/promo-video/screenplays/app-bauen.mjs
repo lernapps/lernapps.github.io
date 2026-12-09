@@ -37,7 +37,7 @@ export default {
     { say: 'Dein Assistent schlägt die App für den Katalog vor. Wir sehen sie uns an, und dann finden andere sie.' },
     { browse: '/apps/' },
     { say: 'Sie liegt weiter bei dir, unter deiner Lizenz. Und wer sie nutzt, kann dir Danke sagen.' },
-    { click: 'Details, Eignung & QR-Code', hold: 2 },
+    { browse: '/apps/textcheck/', hold: 2 },
   ],
   film: {
     posterAt: 16,

@@ -18,7 +18,8 @@ export default {
       still: { desktop: 'src/media/apps/mathe-arithmetik-desktop.webp', phone: 'src/media/apps/mathe-arithmetik-phone.webp' }, url: 'lernapps.net/apps/start/mathe-stochastik/' },
     { say: 'Dann nimmst du deinen KI-Assistenten. Den, den du schon hast, mit deinem Konto.' },
     { say: 'Ein Klick kopiert dein Ergebnis und den Auftrag an ihn. Du kannst vorher lesen, was er bekommt.' },
-    { scroll: 'Text kopieren', hold: 2 },
+    { browse: '/apps/start/mathe-stochastik/', on: 'phone' },
+    { scroll: 'Mit einem KI-Tutor lernen', hold: 2 },
 
     { scene: 'fuehren', layout: 'desktop', kicker: 'Führen lassen', title: 'Er schickt dich zur [[richtigen Seite]].', sub: 'Du musst nicht selbst suchen.',
       still: { desktop: 'scripts/promo-video/stills/tutor-gespraech-desktop.webp' }, url: 'lernapps.net/tutor/' },
