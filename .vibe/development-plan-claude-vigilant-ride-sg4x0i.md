@@ -54,12 +54,12 @@ Gefilmt wird erst, nachdem der Nutzer die Vorschau der Seiten gesehen hat.
 - [x] Reihenfolge und Entscheidungen stehen im Plan.
 
 ### Tasks
-- [ ] Schritt 2: Drehbücher (`lehrkraefte`, `eltern`, `schueler`, `tutor`, `app-bauen`)
 - [ ] Schritt 3: Standbilder je Film in `src/media/films/`
 - [ ] Schritt 4: neue Seiten (Startseite, Rollen, Tutor, Features, Mitmachen) in Deutsch und Englisch, Tests und README angepasst
 
 ### Completed
 - [x] Schritt 1: `scripts/promo-video/` (Uhr, Stimmen, Dreh, Filmseite, Render, Veröffentlichen, README), Test der Uhr. Geprüft mit einem Probe-Drehbuch gegen die lokal gebaute Site: Dreh 13,5 s wie geplant, Film als MP4 und als Webseite, Untertitel als WebVTT.
+- [x] Schritt 2: Drehbücher `lehrkraefte` (85 s), `eltern` (78 s), `schueler` (63 s), `tutor` (102 s), `app-bauen` (84 s); Längen mit geschätzten Sprechzeiten. Die Klicks in Katalog und Apps sind nach den Quelltexten geschrieben und erst beim Dreh geprüft. Der Tutor-Film zeigt das Beispielgespräch der Seite `/tutor/`, kein echtes Chatfenster; der Film zum Bauen zeigt die Seiten, die den Assistenten führen, nicht seine Arbeit.
 
 ## Commit
 ### Phase Entrance Criteria
