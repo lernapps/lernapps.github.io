@@ -54,7 +54,7 @@ Gefilmt wird erst, nachdem der Nutzer die Vorschau der Seiten gesehen hat.
 - [x] Reihenfolge und Entscheidungen stehen im Plan.
 
 ### Tasks
-- [ ] Schritt 3: Standbilder je Film in `src/media/films/`
+- [x] Schritt 3: Jede Szene nennt ein Standbild (`still`): Screenshots der lokal gebauten Sites (Startseite, Katalog aus `lernapps/apps`, Üben aus `lernapps/practice`) in `scripts/promo-video/stills/` und die vorhandenen App-Screenshots. `shoot.mjs --stills` macht daraus ein Storyboard, `render.mjs --site` das Standbild je Film in `src/media/films/`. Beim Aufnehmen fiel auf: Im Katalog heißt der Link „Loslegen“, nicht der Name der App; die Drehbücher sind angepasst.
 - [ ] Schritt 4: neue Seiten (Startseite, Rollen, Tutor, Features, Mitmachen) in Deutsch und Englisch, Tests und README angepasst
 
 ### Completed

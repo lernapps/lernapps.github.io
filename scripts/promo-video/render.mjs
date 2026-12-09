@@ -48,9 +48,11 @@ async function openFilm(browser) {
 }
 const chromium = () => createRequire(import.meta.url)('playwright').chromium.launch(launchOptions());
 
-async function stills(times) {
+// poster: without subtitles, progress and the mark of a storyboard, for the still picture of the site.
+async function stills(times, poster = false) {
   const browser = await chromium();
   const { page } = await openFilm(browser);
+  if (poster) await page.evaluate(() => document.body.classList.add('poster'));
   const files = [];
   for (const t of times) {
     await page.evaluate(x => window.film.seek(x), Number(t));
@@ -94,7 +96,7 @@ if (has('--still')) {
 } else if (has('--site')) {
   // The still picture of the film is committed, so the site shows it before the film exists.
   fs.mkdirSync(P.media, { recursive: true });
-  const [png] = await stills([sp.film.intro.seconds + (sp.film.posterAt ?? 3)]);
+  const [png] = await stills([sp.film.intro.seconds + (sp.film.posterAt ?? 3)], true);
   ff(['-i', png, '-vf', 'scale=1280:-2', '-c:v', 'libwebp', '-quality', '80', path.join(P.media, `${name}.webp`)]);
   fs.rmSync(png);
   console.log(`render: ${path.join(P.media, `${name}.webp`)}`);

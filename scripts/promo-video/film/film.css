@@ -62,3 +62,6 @@ body.player #controls { display: flex; position: fixed; left: 0; right: 0; botto
 #chapters { display: flex; gap: 6px; overflow-x: auto; }
 #chapters a { padding: 6px 10px; border-radius: 999px; border: 1px solid #475569; cursor: pointer; white-space: nowrap; }
 #chapters a.on { background: #facc15; color: #0f172a; border-color: #facc15; }
+
+/* The still picture of the site (render.mjs --site): the scene only. */
+body.poster #caption, body.poster #progress, body.poster #board { display: none; }
