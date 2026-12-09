@@ -154,7 +154,7 @@ export default {
           { title: "Du übernimmst kurzfristig eine Klasse, vielleicht fachfremd", text: "Wähle Fach, Thema und Klasse. Die Apps erklären selbst, was zu tun ist, auch wenn es nicht dein Fach ist.", points: ["Per Link, QR-Code oder Beamer in die Klasse", "Läuft auf Tablet, Laptop und Handy"], link: "Katalog durchsuchen", href: "/apps/" },
           { title: "Für die nächste Stunde fehlt eine passende Übung", text: "Dein KI-Assistent macht aus deinem Material eine Übungs-App, genau zu deinem Stoff. Sie läuft für eine Weile unter lernapps.net, ohne dass du etwas veröffentlichst.", link: "Eine Übung machen lassen", href: "/practice/" },
           { title: "Deine Klasse soll selbst etwas tun", text: "In den Apps probieren die Kinder aus, entscheiden und üben. Sie sehen sofort, ob es stimmt, statt nur zuzuschauen.", link: "Beispiel: aufmerksam lesen mit dem Textcheck", href: "/apps/textcheck/" },
-          { title: "Du trägst die Verantwortung für den Datenschutz", text: "Jede App läuft unter lernapps.net, mit einer Datenschutzerklärung für alle. Du kannst sie deiner Schulleitung weitergeben.", points: ["Kein Konto, keine Cookies, kein Tracking", "Nichts geht ohne Klick an Dritte; was eine App lädt, wird geprüft"], link: "Datenschutzerklärung für die Schule", href: "/privacy/" },
+          { title: "Datenschutz ist hier kein Thema", text: "Die Apps sammeln keine Daten. So fällt es dir leicht, sie einzusetzen. Für alle Apps gilt eine Datenschutzerklärung, die du deiner Schulleitung weitergeben kannst.", points: ["Kein Konto, keine Cookies, kein Tracking", "Nichts geht ohne Klick an Dritte; was eine App lädt, wird geprüft"], link: "Datenschutzerklärung für die Schule", href: "/privacy/" },
           { title: "Einige Kinder brauchen gerade dich", text: "Die App begleitet die Klasse beim Üben, jedes Kind in seinem Tempo und mit Rückmeldung. So hast du die Hände frei für die Kinder, die besondere Aufmerksamkeit brauchen." },
         ],
       },
@@ -345,7 +345,7 @@ export default {
     platform: {
       id: "plattform",
       kicker: "Was lernapps.net einzigartig macht",
-      heading: "Ohne Server. Ohne Firma. Ohne Datensammeln.",
+      heading: "Entworfen für den einfachen Einsatz",
       intro: "Die meisten Lernplattformen brauchen Server, Konten und ein Geschäftsmodell. lernapps.net ist anders gebaut. Darum kann es kostenlos bleiben.",
       unique: [
         { id: "kosten", icon: "git-branch", title: "GitHub als kostenloses Rückgrat", text: "Darum funktioniert es ohne Geld: Apps und Katalog sind statische Seiten auf GitHub Pages. Ein Eintrag ist ein Pull Request, die Prüfung läuft in GitHub Actions. Es gibt keinen eigenen Server, der Geld kostet." },
@@ -477,6 +477,19 @@ export default {
     },
   },
 
+
+  // ── FILMS: the texts around a film (_includes/film.njk). The films themselves: scripts/promo-video/screenplays/ ─
+  film: {
+    play: "Film abspielen",
+    soon: "Film folgt",
+    tag: "Film",
+    inLang: { de: "auf Deutsch", en: "auf Englisch" },
+    chapters: "Kapitel des Films",
+    from: "Im Film ab",
+    text: "Textfassung lesen",
+    captions: "Untertitel",
+    more: "Mehr dazu",
+  },
 
   // ── JOIN: one block per persona, each with a prompt for their AI assistant ─
   join: {

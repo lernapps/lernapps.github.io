@@ -35,6 +35,8 @@ permalink: "{{ l.root }}index.html"
   {%- include "counter.njk" %}
   <link rel="stylesheet" href="{{ '/uno.css' | own }}">
   <link rel="stylesheet" href="{{ '/home.css' | own }}">
+  <link rel="stylesheet" href="{{ '/film.css' | own }}">
+  <script src="{{ '/film.js' | own }}" defer></script>
 </head>
 <body>
   {% iconDefs %}
@@ -51,7 +53,7 @@ permalink: "{{ l.root }}index.html"
     {%- set H = L.hero %}
     <section class="relative overflow-hidden">
       <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px); background-size: 48px 48px;" aria-hidden="true"></div>
-      <div class="relative max-w-4xl mx-auto px-6 py-10 sm:py-24 w-full">
+      <div class="relative max-w-5xl mx-auto px-6 py-10 sm:py-20 w-full">
         <h1 class="font-extrabold leading-none tracking-tight text-white mb-4 sm:mb-6" style="font-size: clamp(2.25rem, 8vw, 4.5rem);">{{ H.headline | marked | safe }}</h1>
         <p class="text-slate-300 mb-6 sm:mb-8 max-w-2xl" style="font-size: clamp(1.125rem, 2.2vw, 1.375rem); line-height: 1.5;">{{ H.subtitle }}</p>
         <div class="roles" role="group" aria-label="{{ H.pick }}">
@@ -66,6 +68,8 @@ permalink: "{{ l.root }}index.html"
           <div class="roles-panels">
             {%- for r in H.roles %}
             <div class="roles-panel">
+              <div class="roles-cols">
+              <div>
               <p class="roles-value">{{ r.value }}</p>
               <ul class="roles-points">
                 {%- for pt in r.points %}
@@ -78,6 +82,10 @@ permalink: "{{ l.root }}index.html"
                 {%- endfor %}
               </div>
               <a href="{{ r.moreHref | own }}" class="roles-more">{{ r.more }} →</a>
+              </div>
+              {%- set filmName = filmPlaces.roles[r.id].film %}{% set filmSmall = true %}{% set filmChapters = false %}{% set filmText = false %}
+              {% include "film.njk" %}
+              </div>
             </div>
             {%- endfor %}
           </div>
@@ -127,19 +135,24 @@ permalink: "{{ l.root }}index.html"
     {# ══════ 4 AI — the learner's own tutor, in one sentence; details on /tutor/ ══════ #}
     {%- set K = L.ki %}
     <section id="{{ K.id }}" class="bg-white py-16 sm:py-20 scroll-mt-16" aria-labelledby="ki-heading">
-      <div class="max-w-5xl mx-auto px-6">
+      <div class="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 items-center text-slate-700">
+        {%- set filmName = filmPlaces.tutor %}{% set filmSmall = false %}{% set filmChapters = false %}{% set filmText = false %}
+        {% include "film.njk" %}
+        <div>
         <h2 id="ki-heading" class="font-extrabold tracking-tight text-slate-900 mb-4" style="font-size: clamp(1.75rem, 4.5vw, 2.5rem); line-height: 1.15;">{{ K.heading | marked | safe }}</h2>
         <p class="text-slate-600 leading-relaxed max-w-2xl mb-4" style="font-size: 1.0625rem;">{{ K.text }}</p>
         <a href="{{ K.ctaHref | own }}" class="font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-800">{{ K.cta }} →</a>
+        </div>
       </div>
     </section>
 
     {# ══════ 5 FOR MAKERS — joining and the foundation ══════ #}
     {%- set M = L.maker %}
     <section id="{{ M.id }}" class="bg-slate-50 py-16 sm:py-20 scroll-mt-16" aria-labelledby="maker-heading">
-      <div class="max-w-5xl mx-auto px-6">
+      <div class="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 items-center text-slate-700">
+        <div>
         <h2 id="maker-heading" class="font-extrabold tracking-tight text-slate-900 mb-8" style="font-size: clamp(1.75rem, 4.5vw, 2.5rem); line-height: 1.15;">{{ M.heading | marked | safe }}</h2>
-        <dl class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6 m-0 mb-6 max-w-3xl">
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 m-0 mb-6">
           {%- for col in [M.you, M.we] %}
           <div class="border-t-2 border-slate-300 pt-5"><dt class="font-bold text-slate-900 text-lg mb-1">{{ col.title }}</dt><dd class="m-0 text-slate-600 leading-relaxed">{{ col.text }}</dd></div>
           {%- endfor %}
@@ -149,6 +162,9 @@ permalink: "{{ l.root }}index.html"
           <a href="{{ M.ctaHref | own }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-500 text-slate-900 font-semibold hover:border-blue-500 hover:text-blue-700 transition-colors">{{ M.cta }} →</a>
           <a href="{{ M.linkHref | own }}" class="font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-800">{{ M.link }} →</a>
         </div>
+        </div>
+        {%- set filmName = filmPlaces.maker %}{% set filmSmall = false %}{% set filmChapters = false %}{% set filmText = false %}
+        {% include "film.njk" %}
       </div>
     </section>
 

@@ -13,6 +13,8 @@ export default function (eleventyConfig) {
     "src/llms.txt",
     "src/join.js", // copy buttons of the prompts on /join/
     "src/home.css", // gallery, highlighter and red ticks of the home page
+    "src/film.css", // the films on the pages (_includes/film.njk) and content that folds
+    "src/film.js", // plays a film in its place, with subtitles and chapters
     "src/media", // screenshots of the apps and the founder's photo
     "src/favicon.svg",
     "src/favicon.ico",

@@ -153,7 +153,7 @@ export default {
           { title: "You take over a class at short notice, perhaps outside your subject", text: "Pick subject, topic and grade. The apps explain themselves what to do, even if it isn't your subject.", points: ["Into class by link, QR code or projector", "Runs on tablet, laptop and phone"], link: "Search the catalog", href: "/apps/en/" },
           { title: "The next lesson lacks a fitting exercise", text: "Your AI assistant turns your material into a practice app for exactly your topic. It runs under lernapps.net for a while, without you publishing anything.", link: "Have an exercise made", href: "/practice/en/" },
           { title: "Your class should do something itself", text: "In the apps the children try things out, decide and practise. They see right away whether it is right, instead of only watching.", link: "Example: reading closely with Textcheck", href: "/apps/en/textcheck/" },
-          { title: "You are responsible for data protection", text: "Every app runs under lernapps.net, with one privacy notice for all. You can pass it on to your head teacher.", points: ["No account, no cookies, no tracking", "Nothing goes to third parties without a click; what an app loads is checked"], link: "Privacy notice for your school", href: "/en/privacy/" },
+          { title: "Data protection is not an issue here", text: "The apps collect no data. That makes it easy for you to use them. One privacy notice covers all apps, and you can pass it on to your head teacher.", points: ["No account, no cookies, no tracking", "Nothing goes to third parties without a click; what an app loads is checked"], link: "Privacy notice for your school", href: "/en/privacy/" },
           { title: "Some children need you right now", text: "The app accompanies the class while it practises, each child at their own pace and with feedback. So your hands are free for the children who need particular attention." },
         ],
       },
@@ -344,7 +344,7 @@ export default {
     platform: {
       id: "platform",
       kicker: "What makes lernapps.net unique",
-      heading: "No server. No company. No data collection.",
+      heading: "Designed to be easy to use",
       intro: "Most learning platforms need servers, accounts and a business model. lernapps.net is built differently. That is why it can stay free.",
       unique: [
         { id: "costs", icon: "git-branch", title: "GitHub as a free backbone", text: "This is why it works without money: the apps and the catalog are static pages on GitHub Pages. An entry is a pull request, the check runs in GitHub Actions. There is no server of our own that costs money." },
@@ -476,6 +476,19 @@ export default {
     },
   },
 
+
+  // ── FILMS: the texts around a film (_includes/film.njk). The films themselves: scripts/promo-video/screenplays/ ─
+  film: {
+    play: "Play film",
+    soon: "Film to follow",
+    tag: "Film",
+    inLang: { de: "in German", en: "in English" },
+    chapters: "Chapters of the film",
+    from: "In the film from",
+    text: "Read the text version",
+    captions: "Subtitles",
+    more: "More about this",
+  },
 
   // ── JOIN: one block per persona, each with a prompt for their AI assistant ─
   join: {

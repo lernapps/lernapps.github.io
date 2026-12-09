@@ -55,7 +55,7 @@ Gefilmt wird erst, nachdem der Nutzer die Vorschau der Seiten gesehen hat.
 
 ### Tasks
 - [x] Schritt 3: Jede Szene nennt ein Standbild (`still`): Screenshots der lokal gebauten Sites (Startseite, Katalog aus `lernapps/apps`, Üben aus `lernapps/practice`) in `scripts/promo-video/stills/` und die vorhandenen App-Screenshots. `shoot.mjs --stills` macht daraus ein Storyboard, `render.mjs --site` das Standbild je Film in `src/media/films/`. Beim Aufnehmen fiel auf: Im Katalog heißt der Link „Loslegen“, nicht der Name der App; die Drehbücher sind angepasst.
-- [ ] Schritt 4: neue Seiten (Startseite, Rollen, Tutor, Features, Mitmachen) in Deutsch und Englisch, Tests und README angepasst
+- [x] Schritt 4: neue Seiten in Deutsch und Englisch. Startseite: Rollen-Tabs bleiben oben, je Rolle Text links und Film rechts; Tutor- und Bauen-Film neben dem bisherigen Text. Rollenseiten: Film mit Kapiteln im Kopf, die Situationen als Karten mit Sprung ins Kapitel. Tutor, Features, Mitmachen: Film im Kopf oder im Abschnitt, Einzelheiten zum Aufklappen. Solange kein Video veröffentlicht ist, zeigt jeder Film sein Standbild und „Film folgt“. Tests (`test/films.test.mjs`) und README angepasst; geprüft bei 1280 und 360 Pixel Breite, kein Querscrollen.
 
 ### Completed
 - [x] Schritt 1: `scripts/promo-video/` (Uhr, Stimmen, Dreh, Filmseite, Render, Veröffentlichen, README), Test der Uhr. Geprüft mit einem Probe-Drehbuch gegen die lokal gebaute Site: Dreh 13,5 s wie geplant, Film als MP4 und als Webseite, Untertitel als WebVTT.
@@ -63,7 +63,7 @@ Gefilmt wird erst, nachdem der Nutzer die Vorschau der Seiten gesehen hat.
 
 ## Commit
 ### Phase Entrance Criteria
-- [ ] Alle vier Schritte sind eingecheckt, `npm test`, `npm run build` und `npm run check` laufen.
+- [x] Alle vier Schritte sind eingecheckt, `npm test`, `npm run build` und `npm run check` laufen.
 
 ### Tasks
 - [ ] Branch pushen, dem Nutzer die Vorschau zeigen

@@ -24,7 +24,15 @@ export function lines(sp) {
   return texts.map(text => ({ text, file: fileOf(sp, text) }));
 }
 
-export const seconds = file => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file]).toString().trim());
+// The length of a clip. Without ffprobe (the build of the site on a machine without ffmpeg) it is null, and the
+// caller takes a guess.
+export function seconds(file) {
+  try {
+    return Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file], { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim());
+  } catch {
+    return null;
+  }
+}
 
 // A guess for a sentence without a clip, on the long side, so that a plan made without clips
 // still holds with them.
