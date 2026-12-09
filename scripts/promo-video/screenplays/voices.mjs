@@ -6,6 +6,11 @@
 // lowers it further.
 export default {
   model: 'eleven_multilingual_v2',
-  narrator: { id: 'XrExE9yKIg1WjnnlVkGX', name: 'Matilda' },
+  // Provisional, until the owner has chosen from the samples: a young, playful voice.
+  narrator: { id: 'cgSgspJ2msm6clMCkdW9', name: 'Jessica' },
+  // Lively: less stable, more style.
+  settings: { stability: 0.3, similarity_boost: 0.75, style: 0.45, use_speaker_boost: true },
+  // How the voice gets a name that it would speak badly as written: [written, spoken].
+  say: [['lernapps.net', 'Lern-Äpps Punkt Net']],
   music: null,
 };

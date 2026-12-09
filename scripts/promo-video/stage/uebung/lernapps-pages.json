@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "strand": "mathematik/arithmetik",
+  "recapSkip": true,
+  "pages": [
+    {
+      "path": "prozent/prozentwert/",
+      "title": "Prozentwert berechnen",
+      "competencies": [
+        "prozent-prozentwert"
+      ]
+    },
+    {
+      "path": "prozent/prozentsatz/",
+      "title": "Prozentsatz berechnen",
+      "competencies": [
+        "prozent-prozentsatz"
+      ]
+    },
+    {
+      "path": "prozent/grundwert/",
+      "title": "Grundwert berechnen",
+      "competencies": [
+        "prozent-grundwert"
+      ]
+    },
+    {
+      "path": "prozent/rabatt/",
+      "title": "Sachaufgabe: der Preis nach dem Rabatt",
+      "competencies": [
+        "prozent-veraenderung"
+      ]
+    }
+  ]
+}

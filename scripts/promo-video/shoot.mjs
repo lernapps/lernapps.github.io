@@ -244,6 +244,7 @@ for (const b of sp.take) {
       if (!box) fail(`no field for "${b.fill}" on ${page.url()}`);
       footage.clicks.push({ t: Number((now() + 0.05).toFixed(3)), cam, x: box.x + 40, y: box.y + box.height / 2 });
       await field.click();
+      if (b.clear) await page.keyboard.press('Control+A'); // what is typed replaces what is there
       await page.keyboard.type(b.text, { delay: 1000 / CPS });
     } else if (b.scroll !== undefined) {
       // To a number of pixels from the top, or to the first element that a selector or a text finds.
