@@ -11,9 +11,15 @@ import { fileURLToPath } from 'node:url';
 const TOOL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const DIR = path.join(TOOL, 'voices');
 
+// What the voice gets for a sentence: the text with the spellings of voices.mjs ("say"), so that a name is spoken
+// as people say it. The film and its subtitles keep the text as written.
+export function spokenText(sp, text) {
+  return (sp.voices.say || []).reduce((t, [written, spoken]) => t.split(written).join(spoken), text);
+}
+
 function fileOf(sp, text) {
   const v = sp.voices.narrator;
-  const hash = crypto.createHash('sha1').update(`${sp.voices.model}\n${v.id}\n${text}`).digest('hex').slice(0, 12);
+  const hash = crypto.createHash('sha1').update(`${sp.voices.model}\n${v.id}\n${JSON.stringify(sp.voices.settings || null)}\n${spokenText(sp, text)}`).digest('hex').slice(0, 12);
   return path.join(DIR, `narrator-${hash}.mp3`);
 }
 

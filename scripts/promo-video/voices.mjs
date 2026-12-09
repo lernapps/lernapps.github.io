@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { load, names } from './lib/screenplay.mjs';
-import { DIR, lines, seconds } from './lib/voice.mjs';
+import { DIR, lines, seconds, spokenText } from './lib/voice.mjs';
 
 const asked = process.argv.slice(2).filter(a => !a.startsWith('-'));
 const listOnly = process.argv.includes('--list');
@@ -31,7 +31,7 @@ for (const film of asked.length ? asked : names()) {
       console.log(`${film}  missing  ${l.text}`);
       continue;
     }
-    const body = JSON.stringify({ text: l.text, model_id: sp.voices.model, voice_settings: { stability: 0.5, similarity_boost: 0.75 } });
+    const body = JSON.stringify({ text: spokenText(sp, l.text), model_id: sp.voices.model, voice_settings: sp.voices.settings || { stability: 0.5, similarity_boost: 0.75 } });
     const tmp = `${l.file}.part`;
     const code = execFileSync('curl', [
       '-sS', '-m', '120', '-o', tmp, '-w', '%{http_code}', '-X', 'POST',
