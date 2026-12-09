@@ -7,10 +7,11 @@ export default {
   lang: 'de',
   page: '/tutor/',
   take: [
-    { scene: 'stand', layout: 'desktop', kicker: 'Wo stehst du?', title: 'Finde heraus, [[wo du stehst]].', sub: 'Die Selbsteinschätzung der App.',
+    { scene: 'stand', layout: 'both', kicker: 'Wo stehst du?', title: 'Finde heraus, [[wo du stehst]].', sub: 'Die Selbsteinschätzung der App.',
       still: { desktop: 'src/media/apps/mathe-arithmetik-desktop.webp' }, url: 'lernapps.net/apps/start/mathe-stochastik/' },
     { say: 'Du lernst Wahrscheinlichkeit. Zuerst machst du die Selbsteinschätzung der App.' },
     { browse: '/apps/start/mathe-stochastik/' },
+    { browse: '/apps/start/mathe-stochastik/', on: 'phone' },
     { say: 'Danach weißt du für jede Seite, ob du sie schon kannst. Das Ergebnis bleibt auf deinem Gerät.' },
     { scroll: 400, hold: 1.5 },
 
@@ -18,7 +19,6 @@ export default {
       still: { desktop: 'src/media/apps/mathe-arithmetik-desktop.webp', phone: 'src/media/apps/mathe-arithmetik-phone.webp' }, url: 'lernapps.net/apps/start/mathe-stochastik/' },
     { say: 'Dann nimmst du deinen KI-Assistenten. Den, den du schon hast, mit deinem Konto.' },
     { say: 'Ein Klick kopiert dein Ergebnis und den Auftrag an ihn. Du kannst vorher lesen, was er bekommt.' },
-    { browse: '/apps/start/mathe-stochastik/', on: 'phone' },
     { scroll: 'Mit einem KI-Tutor lernen', hold: 2 },
 
     { scene: 'fuehren', layout: 'desktop', kicker: 'Führen lassen', title: 'Er schickt dich zur [[richtigen Seite]].', sub: 'Du musst nicht selbst suchen.',

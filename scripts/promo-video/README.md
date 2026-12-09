@@ -22,14 +22,14 @@ cd scripts/promo-video
 npm install && npx playwright install chromium   # once
 node shoot.mjs lehrkraefte                       # the shoot: plays the take against https://lernapps.net
 node render.mjs lehrkraefte                      # the film: _films/lehrkraefte.mp4 and its subtitles
-node render.mjs lehrkraefte --site               # what the site shows: src/media/films/lehrkraefte.{webp,mp4,vtt}
+node render.mjs lehrkraefte --site               # what the site shows: src/media/films/lehrkraefte.{webp,mp4,vtt,json}
 ./publish.sh                                     # uploads the videos to the release "promo-videos"
 ```
 
 A film of one minute takes about one minute to shoot and about two minutes to render. You need Node.js 22 or newer,
 `ffmpeg` and `curl`, and the font Inter for the intended look. Without it the film uses a font of your system.
 
-Commit the still picture (`.webp`) and the subtitles (`.vtt`). The videos are **not** in the repository: every version
+Commit the still picture (`.webp`), the subtitles (`.vtt`) and the real times (`.json`: length and chapters, which the pages show). The picture of a film carries no subtitles: the page gives them as a track; `--captions` draws them into the picture for other places. The videos are **not** in the repository: every version
 would stay in the git history. They live in the release `promo-videos`, a pre-release with a fixed tag. `npm run build`
 fetches them from there (`fetch.mjs`). A film that is not published yet shows its still picture on the site.
 

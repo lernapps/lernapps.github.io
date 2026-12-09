@@ -1,0 +1,11 @@
+{
+  "seconds": 64,
+  "chapters": {
+    "thema": 8,
+    "erklaeren": 16,
+    "arbeit": 22,
+    "tutor": 32,
+    "serie": 40,
+    "spielen": 50
+  }
+}

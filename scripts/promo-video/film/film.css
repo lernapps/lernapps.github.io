@@ -65,3 +65,5 @@ body.player #controls { display: flex; position: fixed; left: 0; right: 0; botto
 
 /* The still picture of the site (render.mjs --site): the scene only. */
 body.poster #caption, body.poster #progress, body.poster #board { display: none; }
+/* A film without subtitles in the picture: the page that shows it gives them as a track the viewer can switch off. */
+body.nocaption #caption { display: none; }

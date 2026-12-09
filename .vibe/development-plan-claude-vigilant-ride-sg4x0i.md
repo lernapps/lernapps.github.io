@@ -67,8 +67,9 @@ Gefilmt wird erst, nachdem der Nutzer die Vorschau der Seiten gesehen hat.
 - [x] Alle vier Schritte sind eingecheckt, `npm test`, `npm run build` und `npm run check` laufen.
 
 ### Tasks
-- [ ] Branch pushen, dem Nutzer die Vorschau zeigen
-- [ ] Nach der Freigabe: filmen, Videos veröffentlichen
+- [x] Branch pushen, dem Nutzer die Vorschau zeigen (Entwurfs-PR #154)
+- [x] Gefilmt am 9.12. gegen lernapps.net, mit Sprecherstimme (64 Clips). Längen: Lehrkräfte 1:19, Eltern, Schüler 1:04, Tutor, App bauen je rund eine Minute. Beim Dreh korrigiert: Handy in Szenen mit beiden Geräten, zwei Klicks, Datenschutz-Szene. Untertitel sind eine Spur des Players, nicht im Bild.
+- [ ] Videos veröffentlichen (Release `promo-videos`): wartet auf die Freigabe des Nutzers; bis dahin zeigt die PR-Vorschau „Film folgt“
 
 ### Completed
 *None yet*

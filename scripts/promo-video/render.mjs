@@ -2,6 +2,7 @@
 // with ffmpeg. Several browser pages draw parts of the film at the same time.
 //
 //   node render.mjs <screenplay>                 the whole film: _films/<name>.mp4 and <name>.vtt
+//   node render.mjs <screenplay> --captions      the film with the subtitles drawn into the picture
 //   node render.mjs <screenplay> --still 12,40   single pictures, as PNG files, to check the look
 //   node render.mjs <screenplay> --web           the film as a web page that plays in a browser
 //   node render.mjs <screenplay> --sound         a new mix of the sound for the video that is there
@@ -44,6 +45,9 @@ async function openFilm(browser) {
   await page.goto(pathToFileURL(path.join(TOOL, 'film', 'film.html')).href);
   const duration = await page.evaluate(d => window.film.init(d), data(pathToFileURL(P.footage).href));
   await page.evaluate(() => document.fonts.ready.then(() => true));
+  // Subtitles are a track of the player on the site (the .vtt file). --captions draws them into the picture too,
+  // for a film that is shown where no track can be given.
+  if (!has('--captions')) await page.evaluate(() => document.body.classList.add('nocaption'));
   return { page, duration };
 }
 const chromium = () => createRequire(import.meta.url)('playwright').chromium.launch(launchOptions());
