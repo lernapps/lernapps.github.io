@@ -16,7 +16,8 @@ export default {
   // voice of this file with by: '<key>'.
   parent: { id: 'cjVigY5qzO86Huf0OWal', name: 'Eric', settings: { stability: 0.15, similarity_boost: 0.75, style: 0.8, use_speaker_boost: true, speed: 1.12 } },
   // How the voice gets a name that it would speak badly as written: [written, spoken].
-  say: [['lernapps.net', 'Lern-Äpps Punkt Net']],
+  // Capitals stress a word: the voice gets "DICH", the picture keeps "dich".
+  say: [['lernapps.net', 'Lern-Äpps Punkt Net'], ['eine App für dich bleiben', 'eine App für DICH bleiben']],
   // One piece under all films: plucked guitar and marimba, made with ElevenLabs Music. The file is not in the
   // repository: it lies in the release "promo-videos" (publish.sh uploads it, fetch.mjs --music gets it).
   music: { file: 'music/bed.mp3', level: 0.3, fadeIn: 1.5, fadeOut: 3.5, duck: { threshold: 0.02, ratio: 8, attack: 60, release: 900 } },

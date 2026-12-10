@@ -76,6 +76,9 @@ account. Each film carries this message with its own aspect; none is a tour of t
   were "schlafmützig". The speed setting of ElevenLabs barely changes the length; the liveliness comes from
   stability and style.
 - The pace of the picture is brisk (`lib/schedule.mjs`: short pauses, a hold counts 70 %). A slower film was tiring.
+- A lively voice sometimes invents a filler ("äähm") or misses a stress. The owner names the place; make three or
+  four takes of that sentence, let him pick, and put the take in place of the clip (same file name). Capitals stress
+  a word for the voice: a pair in `say` of `voices.mjs` ("für dich" → "für DICH").
 - Choose a voice that is bright by itself. A darker one needed treble and pause marks, and both gave artefacts.
 - "lernapps.net" is given to the voice as "Lern-Äpps Punkt Net" (`say` in `voices.mjs`); picture and subtitles keep
   the written form.
