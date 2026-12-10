@@ -74,7 +74,9 @@ Gefilmt wird erst, nachdem der Nutzer die Vorschau der Seiten gesehen hat.
 - [x] Stimme entschieden: „Jessica“; die Aussprache „Lern-Äpps Punkt Net“ passt.
 - [x] Prinzipien für alle Filme mit dem Nutzer abgestimmt (10.12.), sie stehen im Drehbuch-Dokument: eine Figur erzählt in Ich-Form und entscheidet; Vielfalt zeigen; ein Mensch vom Fach hinter jeder App; positiv einladen; Anpassen als leichtester Einstieg (im Film „App bauen“, sonst als Hinweis); echter Unterricht (Tablets, Tafel); Nutzen für die Kinder aussprechen; der Agent hilft, die Plattform trägt; vom Eigenen zum Gemeinsamen; gesprochene Sprache.
 - [x] Zwei Stimmen: Jessica ist die Figur (`by: 'figure'`), Will der Erzähler von lernapps.net in allen Filmen. Eine Stimme je Szene. Für Eltern und Schüler braucht es je eine weitere Figurenstimme.
-- [ ] Offen: Der Nutzer nimmt die Vorschläge im Drehbuch-Dokument an (https://claude.ai/artifact/BgDdFoXrnL2qrETdDrYcSY). Erst nach seinem Okay: Lehrkräfte-Film neu drehen, dann die vier anderen Filme und die Seitentexte nach den Prinzipien umbauen
+- [x] Erzähler entschieden: Will, in einem Zug gesprochen, Tempo 0,92, ohne Nachbearbeitung (eine dunklere Stimme brauchte Höhenanhebung und Pausenmarken, beides gab Artefakte). Im Bild steht unten ein Hinweis: „Stimmen: KI · alles andere echt“; in der Chat-Szene „Chat nachgestellt nach einer echten Sitzung“.
+- [x] Lehrkräfte-Film nach dem Drehbuch des Nutzers neu gedreht (2:08, zwei Stimmen, Tablets, Kniffel-Trainer als Abwägung).
+- [ ] Offen: Rückmeldung des Nutzers zur dritten Fassung; dann die vier anderen Filme und die Seitentexte nach den Prinzipien umbauen; Videos veröffentlichen erst nach Freigabe
 - [ ] Videos veröffentlichen (Release `promo-videos`): wartet auf die Freigabe des Nutzers; bis dahin zeigt die PR-Vorschau „Film folgt“
 
 ### Completed

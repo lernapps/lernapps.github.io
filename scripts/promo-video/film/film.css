@@ -73,3 +73,7 @@ body.nocaption #caption { display: none; }
 /* A page that loads: a white sheet with a bar that runs, over the page the window leaves. */
 .window .loading { position: absolute; background: #fff; opacity: 0; overflow: hidden; }
 .window .loading i { position: absolute; left: 0; top: 0; height: 5px; width: 100%; background: linear-gradient(90deg, transparent, #2563eb 40%, #60a5fa 60%, transparent); }
+
+/* A quiet line at the bottom of the picture that says what is real: film.note, or the note of a scene. */
+#note { position: absolute; right: 40px; bottom: 26px; font: 500 19px var(--sans); letter-spacing: 0.02em; color: #cbd5e1; opacity: 0; padding: 6px 14px; border-radius: 999px; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(148, 163, 184, 0.35); }
+body.poster #note { display: none; }

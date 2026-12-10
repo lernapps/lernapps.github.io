@@ -31,7 +31,7 @@ for (const film of asked.length ? asked : names()) {
       console.log(`${film}  missing  ${l.text}`);
       continue;
     }
-    const body = JSON.stringify({ text: spokenText(sp, l.text), model_id: sp.voices.model, voice_settings: sp.voices.settings || { stability: 0.5, similarity_boost: 0.75 } });
+    const body = JSON.stringify({ text: spokenText(sp, l.text), model_id: sp.voices.model, voice_settings: voiceOf(sp, l.text).settings || { stability: 0.5, similarity_boost: 0.75 } });
     const tmp = `${l.file}.part`;
     const code = execFileSync('curl', [
       '-sS', '-m', '120', '-o', tmp, '-w', '%{http_code}', '-X', 'POST',

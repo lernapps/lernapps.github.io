@@ -151,6 +151,10 @@
     } else {
       head.style.opacity = 0;
     }
+    // The note: what is real in this picture. A scene can say its own.
+    const noteText = (si >= 0 && tt < takeLen && ({ ...scenes[si], ...(D.scenes || {})[scenes[si].id] }).note) || D.film.note || '';
+    if ($('note').textContent !== noteText) $('note').textContent = noteText;
+    $('note').style.opacity = noteText ? 0.85 * Math.min(ramp(t, 0.6, 1.4), 1 - ramp(t, film.duration - 1.2, film.duration - 0.4)) : 0;
     $('board').style.opacity = D.footage.stills && tt >= 0 && tt < takeLen ? 1 : 0;
 
     // The subtitles.

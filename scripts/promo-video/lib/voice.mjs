@@ -27,7 +27,7 @@ export function voiceOf(sp, text) {
 
 function fileOf(sp, text) {
   const v = voiceOf(sp, text);
-  const hash = crypto.createHash('sha1').update(`${sp.voices.model}\n${v.id}\n${JSON.stringify(sp.voices.settings || null)}\n${spokenText(sp, text)}`).digest('hex').slice(0, 12);
+  const hash = crypto.createHash('sha1').update(`${sp.voices.model}\n${v.id}\n${JSON.stringify(v.settings || null)}\n${spokenText(sp, text)}`).digest('hex').slice(0, 12);
   return path.join(DIR, `${v.name.toLowerCase()}-${hash}.mp3`);
 }
 

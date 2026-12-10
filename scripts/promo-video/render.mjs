@@ -35,7 +35,7 @@ const footage = JSON.parse(fs.readFileSync(path.join(P.footage, 'footage.json'),
 // a headline, render again; a new shoot is not needed.
 function data(dir, sound = null) {
   const scenes = {};
-  for (const b of sp.take) if (b.scene) scenes[b.scene] = { kicker: b.kicker, title: b.title, sub: b.sub };
+  for (const b of sp.take) if (b.scene) scenes[b.scene] = { kicker: b.kicker, title: b.title, sub: b.sub, note: b.note };
   return { title: sp.title, lang: sp.lang || 'de', film: sp.film, scenes, footage, dir, sound };
 }
 
