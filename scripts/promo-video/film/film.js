@@ -78,6 +78,8 @@
     $('claim').innerHTML = D.film.outro.claim.map(l => `<div>${marked(l)}</div>`).join('');
     $('cta-label').textContent = D.film.outro.label || '';
     $('link').textContent = D.film.outro.link || 'lernapps.net';
+    $('next-kicker').textContent = (D.film.outro.next || {}).kicker || '';
+    $('next-title').innerHTML = marked((D.film.outro.next || {}).title || '');
     return film.duration;
   }
 
@@ -219,6 +221,15 @@
     const cta = D.film.outro.ctaAt;
     $('cta').style.opacity = ramp(to, cta, cta + 0.7);
     $('cta').style.transform = `translateY(${(1 - easeOut(ramp(to, cta, cta + 0.8))) * 20}px)`;
+    // The outlook: the end of the film leaves, the card of the next film comes.
+    const nx = D.film.outro.nextAt;
+    if (nx !== undefined) {
+      const gone = 1 - ramp(to, nx - 0.6, nx);
+      $('claim').style.opacity = gone;
+      $('cta').style.opacity = Math.min(Number($('cta').style.opacity), gone);
+      $('next').style.opacity = ramp(to, nx, nx + 0.7);
+      $('next').style.transform = `translateY(${(1 - easeOut(ramp(to, nx, nx + 0.8))) * 20}px)`;
+    }
 
     $('progress').style.width = `${(clamp(tt / takeLen) * 100).toFixed(3)}%`;
     $('progress').style.opacity = tt > 0 && tt < takeLen ? 0.9 : 0;

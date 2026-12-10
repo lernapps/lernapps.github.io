@@ -14,5 +14,7 @@ export default {
   figure: { id: 'cgSgspJ2msm6clMCkdW9', name: 'Jessica', settings: { stability: 0.3, similarity_boost: 0.75, style: 0.45, use_speaker_boost: true } },
   // How the voice gets a name that it would speak badly as written: [written, spoken].
   say: [['lernapps.net', 'Lern-Äpps Punkt Net']],
-  music: null,
+  // One piece under all films: plucked guitar and marimba, made with ElevenLabs Music. The file is not in the
+  // repository: it lies in the release "promo-videos" (publish.sh uploads it, fetch.mjs --music gets it).
+  music: { file: 'music/bed.mp3', level: 0.3, fadeIn: 1.5, fadeOut: 3.5, duck: { threshold: 0.02, ratio: 8, attack: 60, release: 900 } },
 };

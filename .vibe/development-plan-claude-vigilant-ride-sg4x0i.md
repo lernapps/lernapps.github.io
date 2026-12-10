@@ -76,7 +76,9 @@ Gefilmt wird erst, nachdem der Nutzer die Vorschau der Seiten gesehen hat.
 - [x] Zwei Stimmen: Jessica ist die Figur (`by: 'figure'`), Will der Erzähler von lernapps.net in allen Filmen. Eine Stimme je Szene. Für Eltern und Schüler braucht es je eine weitere Figurenstimme.
 - [x] Erzähler entschieden: Will, in einem Zug gesprochen, Tempo 0,92, ohne Nachbearbeitung (eine dunklere Stimme brauchte Höhenanhebung und Pausenmarken, beides gab Artefakte). Im Bild steht unten ein Hinweis: „Stimmen: KI · alles andere echt“; in der Chat-Szene „Chat nachgestellt nach einer echten Sitzung“.
 - [x] Lehrkräfte-Film nach dem Drehbuch des Nutzers neu gedreht (2:08, zwei Stimmen, Tablets, Kniffel-Trainer als Abwägung).
-- [ ] Offen: Rückmeldung des Nutzers zur dritten Fassung; dann die vier anderen Filme und die Seitentexte nach den Prinzipien umbauen; Videos veröffentlichen erst nach Freigabe
+- [x] Schluss neu, wie mit dem Nutzer abgestimmt: Abschluss der Geschichte (Jessica), Einladung (Will), nach einer Pause der Ausblick auf den nächsten Film auf eigener Tafel (für den Endbildschirm auf YouTube).
+- [x] Musik: gezupfte Gitarre und Marimba (ElevenLabs Music), ein Stück für alle Filme, unter den Stimmen leiser. Die Datei liegt nicht im Repository, sondern kommt wie die Videos ins Release. Laut Nutzer braucht Musik keine KI-Kennzeichnung; der Hinweis im Bild heißt jetzt „Stimmen: KI · Apps und Abläufe echt“.
+- [ ] Offen: Rückmeldung des Nutzers zur vierten Fassung; dann die vier anderen Filme und die Seitentexte nach den Prinzipien umbauen; Videos veröffentlichen erst nach Freigabe
 - [ ] Videos veröffentlichen (Release `promo-videos`): wartet auf die Freigabe des Nutzers; bis dahin zeigt die PR-Vorschau „Film folgt“
 
 ### Completed

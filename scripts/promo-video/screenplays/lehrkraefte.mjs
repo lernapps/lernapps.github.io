@@ -79,17 +79,24 @@ export default {
   film: {
     posterAt: 24,
     // What is real in the picture, as a quiet line at the bottom of the whole film.
-    note: 'Stimmen: KI · alles andere echt',
+    note: 'Stimmen: KI · Apps und Abläufe echt',
     intro: {
       hook: ['Morgen Vertretung. 7b.', 'Prozentrechnung.', '[[Zehn Minuten]] Zeit.'],
       say: [{ text: 'Morgen Vertretung in der 7b. Mein Kollege sagte nur: „Wir machen gerade Prozentrechnung.“ Und ich habe doch nur noch zehn Minuten.', by: 'figure' }, { text: 'Aber das reicht.', by: 'figure' }],
       tagline: 'Zehn Minuten reichen.',
     },
+    // The end closes her story (the ten minutes of the beginning), then the narrator invites. After a pause comes
+    // the outlook on the next film, on a card of its own: on a video platform the end screen links it.
     outro: {
-      claim: ['Passt fast, aber nicht ganz?', '[[Lass sie anpassen]].', 'Und teil, was besser wurde.'],
-      say: [{ text: 'Eine App passt fast, aber nicht ganz? Lass sie anpassen. Wie das geht, zeigt dir der nächste Film.' }, { text: 'Kostenlos, ohne Konto. Probier’s einfach aus.' }],
+      claim: ['Finden.', 'Bauen lassen.', '[[Teilen]].'],
+      say: [
+        { text: 'Zehn Minuten. Die Stunde steht. Und beim nächsten Mal hat vielleicht schon eine Kollegin etwas davon.', by: 'figure' },
+        { text: 'Kostenlos, ohne Konto. Probier’s einfach aus.', cta: true },
+        { text: 'Übrigens: Eine App passt fast, aber nicht ganz? Lass sie anpassen. Wie das geht, zeigt der nächste Film.', next: true },
+      ],
       label: 'Fang an auf',
       link: 'lernapps.net',
+      next: { kicker: 'Nächster Film', title: 'Eine App [[anpassen]] lassen', hold: 5 },
     },
   },
 };

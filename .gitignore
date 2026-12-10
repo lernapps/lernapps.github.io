@@ -2,3 +2,4 @@ node_modules/
 _site/
 _films/
 src/media/films/*.mp4
+scripts/promo-video/music/*.mp3

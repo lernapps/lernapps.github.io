@@ -17,5 +17,8 @@ if ! gh release view "$tag" > /dev/null 2>&1; then
   gh release create "$tag" --prerelease --title "Promotion videos" --notes \
     "The films of lernapps.net. This is not a release of software: a new version of a film replaces its file here. How they are made: scripts/promo-video/README.md"
 fi
+# The music of the films is not in the repository either: it goes into the release with the videos.
+music=(scripts/promo-video/music/*.mp3)
+[ -f "${music[0]}" ] && files+=("${music[@]}")
 gh release upload "$tag" "${files[@]}" --clobber
 echo "publish: ${files[*]} are in the release $tag; build the site again to show them"

@@ -27,3 +27,21 @@ if (process.env.PROMO_VIDEO_FETCH !== '0') {
     }
   }
 }
+
+// "node fetch.mjs --music" also gets the music of the films, which a render needs and a build of the site does not.
+if (process.argv.includes('--music')) {
+  const { default: voices } = await import('./screenplays/voices.mjs');
+  const file = voices.music && path.join(REPO, 'scripts', 'promo-video', voices.music.file);
+  if (file && !fs.existsSync(file)) {
+    try {
+      const res = await fetch(`${RELEASE}/${path.basename(file)}`, { signal: AbortSignal.timeout(60000) });
+      if (res.ok) {
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()));
+        console.log(`films: fetched the music ${path.basename(file)}`);
+      } else console.log(`films: the music is not published yet (${res.status}); a render is then without music`);
+    } catch (e) {
+      console.log(`films: the release is not reachable (${e.cause?.code || e.name}); a render is then without music`);
+    }
+  }
+}

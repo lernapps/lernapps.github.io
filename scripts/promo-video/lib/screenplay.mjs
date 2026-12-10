@@ -93,14 +93,21 @@ export function time(sp) {
   intro.seconds = r(Math.max(t + 0.4, intro.brandAt + 2.2));
   const outro = sp.film.outro;
   t = 0.5;
+  // The sentence with ctaAt: true brings the call to action (without one: the second sentence). A sentence with
+  // next: true opens the outlook after the end of the film (outro.next: a card of its own, after a pause).
+  const cta = Math.max(1, (outro.say || []).findIndex(s => s.cta));
   (outro.say || []).forEach((s, i) => {
-    if (i === 1) outro.ctaAt = r(t - 0.3);
+    if (s.next) {
+      t += 1.3;
+      outro.nextAt = r(t - 0.5);
+    }
+    if (i === cta) outro.ctaAt = r(t - 0.3);
     s.at = r(t);
     s.dur = r(len(s.text));
     t += s.dur + 0.5;
   });
   outro.ctaAt = outro.ctaAt ?? 2.4;
-  outro.seconds = r(Math.max(t + 1.4, outro.ctaAt + 3));
+  outro.seconds = r(Math.max(t + 1.4, outro.ctaAt + 3) + (outro.nextAt !== undefined ? (outro.next?.hold ?? 4) : 0));
   sp.takeSeconds = schedule(sp.take, len);
   sp.seconds = r(intro.seconds + sp.takeSeconds + outro.seconds);
   return sp;
