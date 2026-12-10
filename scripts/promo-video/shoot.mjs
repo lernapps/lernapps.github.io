@@ -257,6 +257,17 @@ for (const b of sp.take) {
       // To a number of pixels from the top, or to the first element that a selector or a text finds.
       const top = typeof b.scroll === 'number' ? b.scroll : await (await find(page, b.scroll)).evaluate(el => el.getBoundingClientRect().top + scrollY - 90);
       await page.evaluate(y => scrollTo({ top: y, behavior: 'smooth' }), top);
+    } else if (b.list) {
+      // A native select does not show its options in a screenshot: give it a size, so that they stand as a list.
+      const sel = page.locator(b.list.replace(/^css=/, '')).first();
+      await sel.evaluate(el => { el.size = el.options.length; });
+    } else if (b.pick) {
+      // Picks an option (by its value or its label) of a select and closes the list that "list" opened.
+      const sel = page.locator(b.pick.replace(/^css=/, '')).first();
+      const box = await sel.boundingBox();
+      if (box) footage.clicks.push({ t: Number((now() + 0.05).toFixed(3)), cam, x: box.x + 60, y: box.y + 20 });
+      await sel.selectOption(b.value);
+      await sel.evaluate(el => { el.size = 0; el.removeAttribute('size'); });
     } else if (b.press) {
       await page.keyboard.press(b.press);
     }
