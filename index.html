@@ -34,6 +34,8 @@
   <script src="/lernapps-count.js" defer></script>
   <link rel="stylesheet" href="/uno.css">
   <link rel="stylesheet" href="/home.css">
+  <link rel="stylesheet" href="/film.css">
+  <script src="/film.js" defer></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
@@ -52,7 +54,7 @@
     
     <section class="relative overflow-hidden">
       <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px); background-size: 48px 48px;" aria-hidden="true"></div>
-      <div class="relative max-w-4xl mx-auto px-6 py-10 sm:py-24 w-full">
+      <div class="relative max-w-5xl mx-auto px-6 py-10 sm:py-20 w-full">
         <h1 class="font-extrabold leading-none tracking-tight text-white mb-4 sm:mb-6" style="font-size: clamp(2.25rem, 8vw, 4.5rem);">Sinnvolle Apps, die etwas bei<mark class="mark mark-join">bringen</mark>.</h1>
         <p class="text-slate-300 mb-6 sm:mb-8 max-w-2xl" style="font-size: clamp(1.125rem, 2.2vw, 1.375rem); line-height: 1.5;">Gemacht von Lehrkräften und Eltern, für alle. Kostenlos im Browser, ohne Konto.</p>
         <div class="roles" role="group" aria-label="Ich bin …">
@@ -66,6 +68,8 @@
           </div>
           <div class="roles-panels">
             <div class="roles-panel">
+              <div class="roles-cols">
+              <div>
               <p class="roles-value">Apps, mit denen deine Schüler selbst lernen.</p>
               <ul class="roles-points">
                 <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>Du findest in Minuten eine App zu Fach und Klassenstufe, auch für die Vertretung.</li>
@@ -76,8 +80,22 @@
                 <a href="/apps/" class="roles-btn">App-Katalog →</a>
               </div>
               <a href="/teachers/" class="roles-more">Mehr für Lehrkräfte →</a>
+              </div>
+              <figure class="film film-sm" data-film="lehrkraefte">
+  <div class="film-stage">
+    <img src="/media/films/lehrkraefte.webp" alt="" width="1280" height="720" loading="lazy">
+    <div class="film-play">
+      <span class="film-soon">Film folgt</span>
+      <span class="film-cap"><span class="film-tag">Film · 2:24</span><span class="film-title">Morgen Vertretung? Probier’s aus.</span></span>
+    </div>
+  </div>
+</figure>
+
+              </div>
             </div>
             <div class="roles-panel">
+              <div class="roles-cols">
+              <div>
               <p class="roles-value">Hilfe für dein Kind, wo du nicht weiterkommst.</p>
               <ul class="roles-points">
                 <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>Du findest eine App, die deinem Kind Schritt für Schritt erklärt, was es gerade lernt.</li>
@@ -89,8 +107,22 @@
                 <a href="/practice/" class="roles-btn">Für eine Arbeit üben →</a>
               </div>
               <a href="/parents/" class="roles-more">Mehr für Eltern →</a>
+              </div>
+              <figure class="film film-sm" data-film="eltern">
+  <div class="film-stage">
+    <img src="/media/films/eltern.webp" alt="" width="1280" height="720" loading="lazy">
+    <div class="film-play">
+      <span class="film-soon">Film folgt</span>
+      <span class="film-cap"><span class="film-tag">Film · 1:29</span><span class="film-title">Wenn dein Kind ein Thema nicht versteht</span></span>
+    </div>
+  </div>
+</figure>
+
+              </div>
             </div>
             <div class="roles-panel">
+              <div class="roles-cols">
+              <div>
               <p class="roles-value">Lern in deinem Tempo, bis es sitzt.</p>
               <ul class="roles-points">
                 <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>Such dein Thema und lass es dir Schritt für Schritt erklären.</li>
@@ -103,6 +135,18 @@
                 <a href="/practice/" class="roles-btn">Für eine Arbeit üben →</a>
               </div>
               <a href="/students/" class="roles-more">Mehr für Schüler →</a>
+              </div>
+              <figure class="film film-sm" data-film="schueler">
+  <div class="film-stage">
+    <img src="/media/films/schueler.webp" alt="" width="1280" height="720" loading="lazy">
+    <div class="film-play">
+      <span class="film-soon">Film folgt</span>
+      <span class="film-cap"><span class="film-tag">Film · 1:15</span><span class="film-title">Üben, ohne dass jemand zuschaut</span></span>
+    </div>
+  </div>
+</figure>
+
+              </div>
             </div>
           </div>
         </div>
@@ -173,18 +217,31 @@
 
     
     <section id="ki" class="bg-white py-16 sm:py-20 scroll-mt-16" aria-labelledby="ki-heading">
-      <div class="max-w-5xl mx-auto px-6">
+      <div class="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 items-center text-slate-700">
+        <figure class="film" data-film="tutor">
+  <div class="film-stage">
+    <img src="/media/films/tutor.webp" alt="" width="1280" height="720" loading="lazy">
+    <div class="film-play">
+      <span class="film-soon">Film folgt</span>
+      <span class="film-cap"><span class="film-tag">Film · 1:42</span><span class="film-title">So lernst du mit deinem Tutor</span></span>
+    </div>
+  </div>
+</figure>
+
+        <div>
         <h2 id="ki-heading" class="font-extrabold tracking-tight text-slate-900 mb-4" style="font-size: clamp(1.75rem, 4.5vw, 2.5rem); line-height: 1.15;">Dein eigener <mark class="mark">Tutor</mark>.</h2>
         <p class="text-slate-600 leading-relaxed max-w-2xl mb-4" style="font-size: 1.0625rem;">Jede Erklär-App gibt deinem KI-Assistenten die Aufgabe. Er begleitet dich geduldig, und lernapps.net erfährt nichts davon.</p>
         <a href="/tutor/" class="font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-800">So funktioniert der Tutor →</a>
+        </div>
       </div>
     </section>
 
     
     <section id="mitmachen" class="bg-slate-50 py-16 sm:py-20 scroll-mt-16" aria-labelledby="maker-heading">
-      <div class="max-w-5xl mx-auto px-6">
+      <div class="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 items-center text-slate-700">
+        <div>
         <h2 id="maker-heading" class="font-extrabold tracking-tight text-slate-900 mb-8" style="font-size: clamp(1.75rem, 4.5vw, 2.5rem); line-height: 1.15;">Du bringst die <mark class="mark">Idee</mark>. Wir bringen das Fundament.</h2>
-        <dl class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6 m-0 mb-6 max-w-3xl">
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 m-0 mb-6">
           <div class="border-t-2 border-slate-300 pt-5"><dt class="font-bold text-slate-900 text-lg mb-1">Du</dt><dd class="m-0 text-slate-600 leading-relaxed">Idee, Fachwissen, Erfahrung aus Klasse und Küchentisch.</dd></div>
           <div class="border-t-2 border-slate-300 pt-5"><dt class="font-bold text-slate-900 text-lg mb-1">Wir</dt><dd class="m-0 text-slate-600 leading-relaxed">Grundgerüste, Methodik, Werkzeuge zum Bauen, Prüfen und Eintragen.</dd></div>
         </dl>
@@ -193,6 +250,17 @@
           <a href="/apps/build/" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-500 text-slate-900 font-semibold hover:border-blue-500 hover:text-blue-700 transition-colors">Eine App bauen →</a>
           <a href="/features/#nutzer" class="font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-800">Was die Apps können →</a>
         </div>
+        </div>
+        <figure class="film" data-film="app-bauen">
+  <div class="film-stage">
+    <img src="/media/films/app-bauen.webp" alt="" width="1280" height="720" loading="lazy">
+    <div class="film-play">
+      <span class="film-soon">Film folgt</span>
+      <span class="film-cap"><span class="film-tag">Film · 1:24</span><span class="film-title">Vom Arbeitsblatt zur App</span></span>
+    </div>
+  </div>
+</figure>
+
       </div>
     </section>
 

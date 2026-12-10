@@ -33,6 +33,8 @@
 })();</script>
   <script src="/lernapps-count.js" defer></script>
   <link rel="stylesheet" href="/uno.css">
+  <link rel="stylesheet" href="/film.css">
+  <script src="/film.js" defer></script>
   <script src="/join.js" defer></script>
 </head>
 <body>
@@ -52,7 +54,8 @@
     
     <section class="relative overflow-hidden">
       <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px); background-size: 48px 48px;" aria-hidden="true"></div>
-      <div class="relative max-w-4xl mx-auto px-6 py-20 sm:py-24 w-full">
+      <div class="relative max-w-5xl mx-auto px-6 py-14 sm:py-20 w-full grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-8 items-center">
+        <div>
         <h1 class="font-extrabold leading-none tracking-tight text-white mb-6" style="font-size: clamp(2rem, 6vw, 3.5rem);">Get involved</h1>
         <p class="text-slate-300 mb-8 max-w-2xl" style="font-size: clamp(1.0625rem, 2vw, 1.25rem); line-height: 1.5;">lernapps.net lives on people who build apps, and on people who use them and say thanks. Pick where you stand.</p>
         <ul class="flex flex-wrap gap-2 list-none p-0 m-0">
@@ -62,6 +65,17 @@
           <li><a href="#makers" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium bg-slate-800 text-slate-200 border border-slate-700 hover:border-blue-500 hover:text-white transition-colors"><svg class="icon size-[18px] shrink-0" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g filter="url(#rough)"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></g></svg>If you want to build an app</a></li>
           <li><a href="#platform" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium bg-slate-800 text-slate-200 border border-slate-700 hover:border-blue-500 hover:text-white transition-colors"><svg class="icon size-[18px] shrink-0" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g filter="url(#rough)"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></g></svg>If you want to work on the platform</a></li>
         </ul>
+        </div>
+        <figure class="film" data-film="app-bauen">
+  <div class="film-stage">
+    <img src="/media/films/app-bauen.webp" alt="" width="1280" height="720" loading="lazy">
+    <div class="film-play">
+      <span class="film-soon">Film to follow</span>
+      <span class="film-cap"><span class="film-tag">Film · 1:24 · in German</span><span class="film-title" lang="de">Vom Arbeitsblatt zur App</span></span>
+    </div>
+  </div>
+</figure>
+
       </div>
     </section>
 
@@ -80,12 +94,12 @@
           <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href="/apps/en/" class="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-colors text-sm">Find apps →</a>
           </div>
-          <div class="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-5" data-ask>
-            <h3 class="text-sm font-semibold text-slate-900 mb-1"><span class="inline-flex align-text-bottom text-blue-600"><svg class="icon size-4" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g filter="url(#rough)"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/> <path d="M20 2v4"/> <path d="M22 4h-4"/> <circle cx="4" cy="20" r="2"/></g></svg></span> Ask your AI assistant</h3>
+          <details class="fold mt-8 text-slate-900" data-ask>
+            <summary><h3 class="inline text-sm font-semibold text-slate-900"><span class="inline-flex align-text-bottom text-blue-600"><svg class="icon size-4" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g filter="url(#rough)"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/> <path d="M20 2v4"/> <path d="M22 4h-4"/> <circle cx="4" cy="20" r="2"/></g></svg></span> Ask your AI assistant</h3></summary>
             <p class="text-sm text-slate-600 leading-relaxed mb-3">Copy this text into your AI assistant. It reads lernapps.net and explains what the platform does for you.</p>
             <pre class="m-0 whitespace-pre-wrap break-words rounded-lg bg-white border border-slate-200 p-4 text-sm text-slate-800 leading-relaxed" style="font-family: inherit;" data-ask-text>I teach and I am looking for digital learning material. Read https://lernapps.net/llms.txt and the pages it links to. Explain to me in plain words what lernapps.net is, what the platform offers me as a teacher and how it keeps things safe. Also have a look at the catalogue: https://lernapps.net/apps/en/. Be honest about the limits.</pre>
             <button type="button" hidden data-ask-copy data-copied="Copied" class="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:border-blue-400 hover:text-blue-700 transition-colors">Copy text</button>
-          </div>
+          </details>
         </section>
         <section id="parents" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 scroll-mt-16" aria-labelledby="parents-heading">
           <div class="flex items-center gap-4 mb-5">
@@ -99,12 +113,12 @@
           <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href="/apps/en/" class="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-colors text-sm">Find apps →</a>
           </div>
-          <div class="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-5" data-ask>
-            <h3 class="text-sm font-semibold text-slate-900 mb-1"><span class="inline-flex align-text-bottom text-blue-600"><svg class="icon size-4" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g filter="url(#rough)"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/> <path d="M20 2v4"/> <path d="M22 4h-4"/> <circle cx="4" cy="20" r="2"/></g></svg></span> Ask your AI assistant</h3>
+          <details class="fold mt-8 text-slate-900" data-ask>
+            <summary><h3 class="inline text-sm font-semibold text-slate-900"><span class="inline-flex align-text-bottom text-blue-600"><svg class="icon size-4" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g filter="url(#rough)"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/> <path d="M20 2v4"/> <path d="M22 4h-4"/> <circle cx="4" cy="20" r="2"/></g></svg></span> Ask your AI assistant</h3></summary>
             <p class="text-sm text-slate-600 leading-relaxed mb-3">Copy this text into your AI assistant. It reads lernapps.net and explains what the platform does for you.</p>
             <pre class="m-0 whitespace-pre-wrap break-words rounded-lg bg-white border border-slate-200 p-4 text-sm text-slate-800 leading-relaxed" style="font-family: inherit;" data-ask-text>I am a parent and I am looking for safe learning apps for my child. Read https://lernapps.net/llms.txt and the pages it links to. Explain to me in plain words what lernapps.net is, what the platform offers me as a parent and how it keeps things safe. Also have a look at the catalogue: https://lernapps.net/apps/en/. Be honest about the limits.</pre>
             <button type="button" hidden data-ask-copy data-copied="Copied" class="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:border-blue-400 hover:text-blue-700 transition-colors">Copy text</button>
-          </div>
+          </details>
         </section>
         <section id="learners" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 scroll-mt-16" aria-labelledby="learners-heading">
           <div class="flex items-center gap-4 mb-5">
@@ -118,12 +132,12 @@
           <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href="/apps/en/" class="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-colors text-sm">Find apps →</a>
           </div>
-          <div class="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-5" data-ask>
-            <h3 class="text-sm font-semibold text-slate-900 mb-1"><span class="inline-flex align-text-bottom text-blue-600"><svg class="icon size-4" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g filter="url(#rough)"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/> <path d="M20 2v4"/> <path d="M22 4h-4"/> <circle cx="4" cy="20" r="2"/></g></svg></span> Ask your AI assistant</h3>
+          <details class="fold mt-8 text-slate-900" data-ask>
+            <summary><h3 class="inline text-sm font-semibold text-slate-900"><span class="inline-flex align-text-bottom text-blue-600"><svg class="icon size-4" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g filter="url(#rough)"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/> <path d="M20 2v4"/> <path d="M22 4h-4"/> <circle cx="4" cy="20" r="2"/></g></svg></span> Ask your AI assistant</h3></summary>
             <p class="text-sm text-slate-600 leading-relaxed mb-3">Copy this text into your AI assistant. It reads lernapps.net and explains what the platform does for you.</p>
             <pre class="m-0 whitespace-pre-wrap break-words rounded-lg bg-white border border-slate-200 p-4 text-sm text-slate-800 leading-relaxed" style="font-family: inherit;" data-ask-text>I am learning something right now and I am looking for something to try out. Read https://lernapps.net/llms.txt and the pages it links to. Explain to me briefly what lernapps.net is, what it does for my learning and how it keeps things safe. Also have a look at the catalogue (https://lernapps.net/apps/en/): is there already something on my topic? If not: think with me about whether we can build a small app for it together.</pre>
             <button type="button" hidden data-ask-copy data-copied="Copied" class="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:border-blue-400 hover:text-blue-700 transition-colors">Copy text</button>
-          </div>
+          </details>
         </section>
         <section id="makers" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 scroll-mt-16" aria-labelledby="makers-heading">
           <div class="flex items-center gap-4 mb-5">
@@ -138,12 +152,12 @@
             <a href="/apps/en/build/" class="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-colors text-sm">Build an app →</a>
             <a href="/apps/en/build/#eintragen" class="font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-800 text-sm">Already have an app? List it in a few hours</a>
           </div>
-          <div class="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-5" data-ask>
-            <h3 class="text-sm font-semibold text-slate-900 mb-1"><span class="inline-flex align-text-bottom text-blue-600"><svg class="icon size-4" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g filter="url(#rough)"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/> <path d="M20 2v4"/> <path d="M22 4h-4"/> <circle cx="4" cy="20" r="2"/></g></svg></span> Ask your AI assistant</h3>
+          <details class="fold mt-8 text-slate-900" data-ask>
+            <summary><h3 class="inline text-sm font-semibold text-slate-900"><span class="inline-flex align-text-bottom text-blue-600"><svg class="icon size-4" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g filter="url(#rough)"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/> <path d="M20 2v4"/> <path d="M22 4h-4"/> <circle cx="4" cy="20" r="2"/></g></svg></span> Ask your AI assistant</h3></summary>
             <p class="text-sm text-slate-600 leading-relaxed mb-3">Copy this text into your AI assistant. It reads lernapps.net and explains what the platform does for you.</p>
             <pre class="m-0 whitespace-pre-wrap break-words rounded-lg bg-white border border-slate-200 p-4 text-sm text-slate-800 leading-relaxed" style="font-family: inherit;" data-ask-text>I like building small learning apps with AI help. Read https://lernapps.net/llms.txt and the pages it links to. Explain to me in plain words what lernapps.net is, what the platform offers people like me and what I get back when someone uses my app. Tell me honestly whether it is worth it for me.</pre>
             <button type="button" hidden data-ask-copy data-copied="Copied" class="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:border-blue-400 hover:text-blue-700 transition-colors">Copy text</button>
-          </div>
+          </details>
         </section>
         <section id="platform" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 scroll-mt-16" aria-labelledby="platform-heading">
           <div class="flex items-center gap-4 mb-5">
@@ -158,12 +172,12 @@
             <a href="https://github.com/lernapps/.github/blob/main/CONTRIBUTING.md" class="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-colors text-sm">How to contribute →</a>
             <a href="/docs/en/" class="font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-800 text-sm">How it is meant</a>
           </div>
-          <div class="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-5" data-ask>
-            <h3 class="text-sm font-semibold text-slate-900 mb-1"><span class="inline-flex align-text-bottom text-blue-600"><svg class="icon size-4" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g filter="url(#rough)"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/> <path d="M20 2v4"/> <path d="M22 4h-4"/> <circle cx="4" cy="20" r="2"/></g></svg></span> Ask your AI assistant</h3>
+          <details class="fold mt-8 text-slate-900" data-ask>
+            <summary><h3 class="inline text-sm font-semibold text-slate-900"><span class="inline-flex align-text-bottom text-blue-600"><svg class="icon size-4" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g filter="url(#rough)"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/> <path d="M20 2v4"/> <path d="M22 4h-4"/> <circle cx="4" cy="20" r="2"/></g></svg></span> Ask your AI assistant</h3></summary>
             <p class="text-sm text-slate-600 leading-relaxed mb-3">Copy this text into your AI assistant. It reads lernapps.net and explains what the platform does for you.</p>
             <pre class="m-0 whitespace-pre-wrap break-words rounded-lg bg-white border border-slate-200 p-4 text-sm text-slate-800 leading-relaxed" style="font-family: inherit;" data-ask-text>I would like to work on lernapps.net. Read https://lernapps.net/llms.txt, https://lernapps.net/docs/llms.txt and https://github.com/lernapps/.github/blob/main/CONTRIBUTING.md. Explain to me in plain words how the platform is built, which repositories there are and how I can make a first small contribution. Be honest about what is still missing.</pre>
             <button type="button" hidden data-ask-copy data-copied="Copied" class="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:border-blue-400 hover:text-blue-700 transition-colors">Copy text</button>
-          </div>
+          </details>
         </section>
       </div>
     </div>

@@ -33,6 +33,8 @@
 })();</script>
   <script src="/lernapps-count.js" defer></script>
   <link rel="stylesheet" href="/uno.css">
+  <link rel="stylesheet" href="/film.css">
+  <script src="/film.js" defer></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
@@ -51,7 +53,8 @@
     
     <section class="relative overflow-hidden">
       <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px); background-size: 48px 48px;" aria-hidden="true"></div>
-      <div class="relative max-w-4xl mx-auto px-6 py-20 sm:py-24 w-full">
+      <div class="relative max-w-5xl mx-auto px-6 py-14 sm:py-20 w-full grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-8 items-start">
+        <div>
         <h1 class="font-extrabold leading-none tracking-tight text-white mb-6" style="font-size: clamp(2rem, 6vw, 3.5rem);">Your tutor, not ours.</h1>
         <p class="text-slate-300 mb-8 max-w-2xl" style="font-size: clamp(1.0625rem, 2vw, 1.25rem); line-height: 1.5;">Learn with the AI assistant you already have. It knows every page and every exercise of the app. It explains where you are stuck and sends you to the right exercise. lernapps.net learns nothing about it.</p>
         <ul class="flex flex-wrap gap-2 list-none p-0 m-0">
@@ -60,6 +63,17 @@
           <li><a href="#rules" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium bg-slate-800 text-slate-200 border border-slate-700 hover:border-blue-500 hover:text-white transition-colors">How the tutor works ↓</a></li>
           <li><a href="#limits" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium bg-slate-800 text-slate-200 border border-slate-700 hover:border-blue-500 hover:text-white transition-colors">Limits ↓</a></li>
         </ul>
+        </div>
+        <figure class="film" data-film="tutor">
+  <div class="film-stage">
+    <img src="/media/films/tutor.webp" alt="" width="1280" height="720" loading="lazy">
+    <div class="film-play">
+      <span class="film-soon">Film to follow</span>
+      <span class="film-cap"><span class="film-tag">Film · 1:42 · in German</span><span class="film-title" lang="de">So lernst du mit deinem Tutor</span></span>
+    </div>
+  </div>
+</figure>
+
       </div>
     </section>
 
@@ -71,10 +85,11 @@
         <div class="rounded-2xl border border-blue-200 bg-blue-50 p-6 sm:p-8 space-y-6">
           <div>
             <h3 class="flex items-center gap-2 text-lg font-semibold text-blue-800 mb-4"><span class="text-blue-600 shrink-0"><svg class="icon size-6" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g filter="url(#rough)"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/> <path d="M7 11V7a5 5 0 0 1 10 0v4"/></g></svg></span>No AI in lernapps.net</h3>
-            <div class="space-y-3 max-w-3xl">
-              <p class="text-slate-700 leading-relaxed">There is no AI built into lernapps.net, and we run no chatbot. The apps only make their learning content readable for your assistant. Everything else happens in your assistant, with your provider, to whom you agreed separately there. lernapps.net learns nothing about it.</p>
-              <p class="text-slate-700 leading-relaxed">The app sends nothing. One click gives the assistant your result and what you typed, and you can read the brief first. This is voluntary. Everything works without AI too.</p>
-            </div>
+            <p class="text-slate-700 leading-relaxed max-w-3xl">There is no AI built into lernapps.net, and we run no chatbot. The apps only make their learning content readable for your assistant. Everything else happens in your assistant, with your provider, to whom you agreed separately there. lernapps.net learns nothing about it.</p>
+            <details class="fold fold-quiet text-slate-700 max-w-3xl mt-3">
+              <summary>More about this</summary>
+              <p class="leading-relaxed">The app sends nothing. One click gives the assistant your result and what you typed, and you can read the brief first. This is voluntary. Everything works without AI too.</p>
+            </details>
           </div><div role="group" aria-label="The way your data takes">
   <ol class="grid grid-cols-1 sm:grid-cols-2 gap-3 list-none p-0 m-0">
     <li class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4">
@@ -107,9 +122,8 @@
       <div class="max-w-4xl mx-auto px-6">
         <p class="text-sm font-bold uppercase tracking-wider text-blue-700 mb-2">How it works</p>
         <h2 id="about-heading" class="font-extrabold tracking-tight text-slate-900 mb-6" style="font-size: clamp(1.75rem, 4.5vw, 2.5rem); line-height: 1.15;">Help with exactly your exercise</h2>
-        <div class="space-y-4 max-w-3xl mb-10">
-          <p class="text-slate-700 leading-relaxed" style="font-size: 1.0625rem;">General explanations are everywhere. Your tutor knows more: it can read every page of the app. It sees which exercise you are on and what you typed. So it helps you right at the spot where you are stuck. Patiently, and whenever you need it.</p>
-        </div>
+        <p class="text-slate-700 leading-relaxed max-w-3xl" style="font-size: 1.0625rem;">General explanations are everywhere. Your tutor knows more: it can read every page of the app. It sees which exercise you are on and what you typed. So it helps you right at the spot where you are stuck. Patiently, and whenever you need it.</p>
+        <div class="mb-10"></div>
 <figure class="m-0 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
   <div role="group" aria-label="Example: a conversation with a tutor" class="space-y-3">
     <div class="flex justify-end">
@@ -134,7 +148,7 @@ Session: 1 of 2 right.</p>
 
         <div id="how" class="scroll-mt-16 mt-12">
           <h3 class="font-bold tracking-tight text-slate-900 mb-6" style="font-size: clamp(1.375rem, 3vw, 1.75rem); line-height: 1.2;">Step by step</h3>
-          <ol class="space-y-4 list-none p-0 m-0 max-w-3xl">
+          <ol class="grid grid-cols-1 sm:grid-cols-2 gap-4 list-none p-0 m-0">
             <li class="flex gap-4 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
               <span class="mt-0.5 shrink-0 w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-bold" aria-hidden="true">1</span>
               <div><h4 class="font-semibold text-slate-900 mb-1">Find out where you stand</h4><p class="text-slate-600 leading-relaxed">Do the self-assessment. Afterwards you know for each page whether you already know it, should have another look or should read it closely. The result stays on your device.</p></div>
@@ -196,23 +210,11 @@ Session: 1 of 2 right.</p>
     <section id="limits" class="bg-slate-50 py-16 sm:py-20 scroll-mt-16" aria-labelledby="limits-heading">
       <div class="max-w-4xl mx-auto px-6">
         <h2 id="limits-heading" class="font-extrabold tracking-tight text-slate-900 mb-8" style="font-size: clamp(1.75rem, 4.5vw, 2.5rem); line-height: 1.15;">What an AI tutor cannot do</h2>
-        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6 list-none p-0 m-0">
-          <li class="flex gap-3">
-            <span class="text-blue-600 font-bold mt-0.5" aria-hidden="true">●</span>
-            <div><h3 class="font-semibold text-slate-900 mb-1">Replace people.</h3><p class="text-slate-600 leading-relaxed">Learning together is a social thing, and that matters for us as a society. An AI assistant is patient and always there. When you are stuck, go ahead and find a real person too, ideally someone you like. Maybe the two of you get there together with the AI tutor, even if the other person does not know the topic that well.</p></div>
-          </li>
-          <li class="flex gap-3">
-            <span class="text-blue-600 font-bold mt-0.5" aria-hidden="true">●</span>
-            <div><h3 class="font-semibold text-slate-900 mb-1">Be free of mistakes.</h3><p class="text-slate-600 leading-relaxed">AI models keep getting better, and people make mistakes too. But nobody can guarantee that your tutor is never wrong. The app&#39;s pages are checked: if your tutor contradicts a page, the page counts.</p></div>
-          </li>
-          <li class="flex gap-3">
-            <span class="text-blue-600 font-bold mt-0.5" aria-hidden="true">●</span>
-            <div><h3 class="font-semibold text-slate-900 mb-1">Follow every rule.</h3><p class="text-slate-600 leading-relaxed">We cannot control your assistant. The rules are a request to it, not a guarantee.</p></div>
-          </li>
-          <li class="flex gap-3">
-            <span class="text-blue-600 font-bold mt-0.5" aria-hidden="true">●</span>
-            <div><h3 class="font-semibold text-slate-900 mb-1">Be indispensable.</h3><p class="text-slate-600 leading-relaxed">You do not need it. The pages, the exercises and the app&#39;s feedback (“Not right. First count all possible outcomes …”) work without an assistant too.</p></div>
-          </li>
+        <ul class="list-none p-0 m-0 text-slate-800 max-w-3xl">
+          <li><details class="fold"><summary>Replace people.</summary><p class="text-slate-600 leading-relaxed">Learning together is a social thing, and that matters for us as a society. An AI assistant is patient and always there. When you are stuck, go ahead and find a real person too, ideally someone you like. Maybe the two of you get there together with the AI tutor, even if the other person does not know the topic that well.</p></details></li>
+          <li><details class="fold"><summary>Be free of mistakes.</summary><p class="text-slate-600 leading-relaxed">AI models keep getting better, and people make mistakes too. But nobody can guarantee that your tutor is never wrong. The app&#39;s pages are checked: if your tutor contradicts a page, the page counts.</p></details></li>
+          <li><details class="fold"><summary>Follow every rule.</summary><p class="text-slate-600 leading-relaxed">We cannot control your assistant. The rules are a request to it, not a guarantee.</p></details></li>
+          <li><details class="fold"><summary>Be indispensable.</summary><p class="text-slate-600 leading-relaxed">You do not need it. The pages, the exercises and the app&#39;s feedback (“Not right. First count all possible outcomes …”) work without an assistant too.</p></details></li>
         </ul>
       </div>
     </section>
