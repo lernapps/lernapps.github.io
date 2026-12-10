@@ -1,63 +1,92 @@
-// The film about the tutor: the learner's own AI assistant accompanies them through an explainer
-// app. The scenes are the five steps of the page /tutor/. The conversation with the assistant is
-// not filmed in a real chat: the film shows the example conversation of the page /tutor/, and the
-// narrator says so. Check the clicks inside the app with a shoot.
+// The film about the tutor, for learners: a schoolgirl, a maths test tomorrow, one exercise she cannot solve. She uses
+// the button "Hilfe" of the app, her AI assistant asks instead of telling, and she solves the exercise herself, in the
+// app. It shows the way, not the website: the live exercise of "Mathe: Stochastik" with its real messages, what the
+// app copies for the assistant, a chat after the log of a real session (stage/tutor-session.md), and the pages that
+// say what the tutor gets and that lernapps.net contains no AI.
+// The figure is a schoolgirl (voice "student" in voices.mjs); the narrator speaks where the platform's part is
+// explained and at the end. The sentences of the screenplay are the owner's editor's: do not reword them.
 export default {
-  title: 'So lernst du mit deinem Tutor',
+  title: 'Festhängen? Dein Tutor fragt nach.',
   lang: 'de',
   page: '/tutor/',
+  places: {
+    chat: { dir: 'scripts/promo-video/stage', label: 'Dein KI-Assistent' },
+  },
   take: [
-    { scene: 'stand', layout: 'both', kicker: 'Wo stehst du?', title: 'Finde heraus, [[wo du stehst]].', sub: 'Die Selbsteinschätzung der App.',
-      still: { desktop: 'src/media/apps/mathe-arithmetik-desktop.webp' }, url: 'lernapps.net/apps/start/mathe-stochastik/' },
-    { say: 'Du lernst Wahrscheinlichkeit. Zuerst machst du die Selbsteinschätzung der App.' },
-    { browse: '/apps/start/mathe-stochastik/' },
-    { browse: '/apps/start/mathe-stochastik/', on: 'phone' },
-    { say: 'Danach weißt du für jede Seite, ob du sie schon kannst. Das Ergebnis bleibt auf deinem Gerät.' },
-    { scroll: 400, hold: 1.5 },
+    // She enters a wrong answer to the urn exercise (3 blue of 13 balls; she divides by the 10 others) and the app
+    // answers with its real message for that mistake.
+    { scene: 'festhaengen', layout: 'phone', kicker: 'Festhängen', title: 'Falsch. Und [[warum]]?',
+      still: { phone: 'scripts/promo-video/stills/katalog-wahrscheinlichkeit-phone.webp' }, url: 'lernapps.net/apps/start/mathe-stochastik/zufall/laplace/' },
+    { browse: '/apps/start/mathe-stochastik/zufall/laplace/?laplace-urne=28&laplace-zaehlen=23' },
+    { scroll: 'css=#laplace-urne', hold: 0.6 },
+    { say: 'Die App sagt: falsch. Sie gibt mir sogar einen Hinweis. Aber wo mein Fehler liegt, sehe ich immer noch nicht.', by: 'student' },
+    { fill: 'css=#laplace-urne input', text: '0,30', hold: 0.6 },
+    { click: 'css=#laplace-urne .question-check', hold: 3.5 },
 
-    { scene: 'assistent', layout: 'both', kicker: 'Dein Assistent', title: 'Nimm den Assistenten, [[den du schon hast]].', sub: 'Claude, ChatGPT, Mistral Vibe oder jeden anderen.',
-      still: { desktop: 'src/media/apps/mathe-arithmetik-desktop.webp', phone: 'src/media/apps/mathe-arithmetik-phone.webp' }, url: 'lernapps.net/apps/start/mathe-stochastik/' },
-    { say: 'Dann nimmst du deinen KI-Assistenten. Den, den du schon hast, mit deinem Konto.' },
-    { say: 'Ein Klick kopiert dein Ergebnis und den Auftrag an ihn. Du kannst vorher lesen, was er bekommt.' },
-    { scroll: 'Mit einem KI-Tutor lernen', hold: 2 },
+    // The button "Hilfe" appears once an assistant is chosen (the choice is made on the start page or under the title
+    // of a page), and what it copies is shown in the chat of the next scene.
+    { scene: 'klick', layout: 'both', kicker: 'Ein Klick', title: 'Ein Klick auf [[Hilfe]].', sub: 'Mit dem KI-Assistenten, den du schon hast.',
+      still: { desktop: 'scripts/promo-video/stills/tutor-daten-desktop.webp', phone: 'scripts/promo-video/stills/katalog-wahrscheinlichkeit-phone.webp' }, url: 'lernapps.net/apps/start/mathe-stochastik/' },
+    { browse: '/apps/start/mathe-stochastik/', on: 'desktop' },
+    { say: 'An jeder Aufgabe sitzt ein Knopf: Hilfe. Er gibt meine Aufgabe an meinen KI-Assistenten weiter, samt dem, was ich getippt habe. Abschreiben muss ich nichts.', by: 'student' },
+    { scroll: 'css=.explainer-tutor-choice', on: 'desktop', hold: 0.6 },
+    { scroll: 0, on: 'phone' },
+    { click: 'Mit einem KI-Tutor lernen', on: 'phone' },
+    { click: 'css=select.explainer-tutor-select', on: 'phone' },
+    { press: 'ArrowDown', on: 'phone' },
+    { press: 'ArrowDown', on: 'phone' },
+    { press: 'ArrowDown', on: 'phone' },
+    { click: 'Einschalten', on: 'phone' },
+    { click: 'css=#laplace-urne .explainer-help', on: 'phone', hold: 2 },
 
-    { scene: 'fuehren', layout: 'desktop', kicker: 'Führen lassen', title: 'Er schickt dich zur [[richtigen Seite]].', sub: 'Du musst nicht selbst suchen.',
-      still: { desktop: 'scripts/promo-video/stills/tutor-gespraech-desktop.webp' }, url: 'lernapps.net/tutor/' },
-    { say: 'Dein Tutor kennt jede Seite und jede Aufgabe der App. Er schickt dich gezielt zu den Seiten, die noch nicht sitzen.' },
-    { browse: '/tutor/' },
-    { scroll: 'Hilfe genau bei deiner Aufgabe', hold: 2 },
-    { say: 'Hier siehst du ein Beispiel für ein solches Gespräch.', after: 'actions' },
+    // The chat after the log of a real session; the first message is what the app copied.
+    { scene: 'tutor-fragt', layout: 'desktop', note: 'Stimmen: KI · Chat nachgestellt nach einer echten Sitzung', kicker: 'Der Tutor fragt nach', title: 'Er verrät [[nichts]]. Er fragt.',
+      still: { desktop: 'scripts/promo-video/stills/tutor-gespraech-desktop.webp' }, url: 'Dein KI-Assistent' },
+    { browse: 'chat:/chat.html' },
+    { chat: 'you', text: 'Lade https://lernapps.net/apps/start/mathe-stochastik/zufall/laplace/tutor/?laplace-zaehlen=23&laplace-urne=28&uebung=laplace-urne&abschnitt=uebung und hilf mir bei Aufgabe laplace-urne, Nr. 28. Ich komme nicht weiter.\nIch habe 0,30 eingegeben (1 Versuch).\nDie App sagt: „Im Nenner stehen alle Kugeln, auch die blauen – nicht nur die übrigen.“', hold: 2.4 },
+    { chat: 'step', text: 'lädt die Tutor-Seite von lernapps.net' },
+    { say: 'Ich dachte, er nennt mir jetzt einfach das Ergebnis. Stattdessen fragt er: Wie viele Kugeln liegen überhaupt in der Urne? Da merke ich selbst, was ich übersehen habe.', by: 'student', after: 'actions' },
+    { chat: 'agent', gap: 3.5, text: 'Bei deiner 0,30 hast du die 3 blauen Kugeln durch die 10 Kugeln geteilt, die nicht blau sind. Im Nenner müssen aber alle Kugeln stehen, die du ziehen könntest.\n\nWie viele Kugeln liegen bei dir insgesamt in der Urne?', hold: 1.5 },
+    { chat: 'you', text: '13. Ach so, die blauen habe ich beim Teilen nicht mitgezählt.' },
+    { chat: 'agent', text: 'Genau, 13 stimmt. Teile jetzt die 3 blauen durch die 13 und runde auf zwei Nachkommastellen. Tippe es dann in die App ein.', hold: 1 },
+    { say: 'Das ist kein Zufall. Er gibt Hinweise und keine Lösungen, weil es so für ihn aufgeschrieben ist: Seite für Seite, von jemandem, der das Fach kennt.', after: 'actions' },
 
-    { scene: 'hilfe', layout: 'both', kicker: 'Wenn es hakt', title: 'Hinweise statt [[Lösungen]].', sub: '„Warum?“ gibt ihm die Aufgabe und deine Eingabe.',
-      still: { desktop: 'scripts/promo-video/stills/tutor-gespraech-desktop.webp', phone: 'src/media/apps/mathe-arithmetik-phone.webp' }, url: 'lernapps.net/tutor/' },
-    { say: 'Eine Antwort ist falsch? Mit „Warum?“ bekommt dein Tutor die Aufgabe, deine Eingabe und die Meldung der App.' },
-    { browse: '/apps/start/mathe-stochastik/', on: 'phone' },
-    { say: 'Er verrät keine Lösung. Er fragt nach und führt dich weiter. Gelöst wird in der App.' },
-    { scroll: 500, on: 'phone', hold: 2 },
+    // Back on the phone, in the same page: she calculates again, and the app says "Richtig!".
+    { scene: 'selbst-geloest', layout: 'phone', kicker: 'Selbst gelöst', title: 'Gelöst wird [[in der App]].',
+      still: { phone: 'scripts/promo-video/stills/katalog-wahrscheinlichkeit-phone.webp' }, url: 'lernapps.net/apps/start/mathe-stochastik/zufall/laplace/' },
+    { say: 'Zurück in der App rechne ich noch einmal. Diesmal stimmt es. Und das Beste: Ich bin selbst darauf gekommen.', by: 'student' },
+    { scroll: 'css=#laplace-urne', on: 'phone', hold: 0.4 },
+    { fill: 'css=#laplace-urne input', text: '0,23', clear: true, on: 'phone', hold: 0.6 },
+    { click: 'css=#laplace-urne .question-check', on: 'phone', hold: 3.5 },
 
-    { scene: 'gelernt', layout: 'desktop', kicker: 'Gelernt', title: 'Sieh, was du [[dazugelernt]] hast.', sub: 'Eine neue Runde zeigt es dir.',
-      still: { desktop: 'src/media/apps/mathe-arithmetik-desktop.webp' }, url: 'lernapps.net/apps/start/mathe-stochastik/' },
-    { say: 'Sitzt ein Kapitel, machst du eine neue Runde. Dann siehst du, was du jetzt kannst.' },
-    { browse: '/apps/start/mathe-stochastik/', hold: 2 },
-
-    { scene: 'daten', layout: 'desktop', kicker: 'Deine Daten', title: 'Keine KI in [[lernapps.net]].', sub: 'App, ein Klick, dein Assistent. Kein Server dazwischen.',
+    // What stands behind it: the page that shows what the tutor gets, then the page about the data.
+    { scene: 'dahinter', layout: 'desktop', kicker: 'Was dahinter steckt', title: 'Dein Gespräch bleibt [[bei dir]].',
       still: { desktop: 'scripts/promo-video/stills/tutor-daten-desktop.webp' }, url: 'lernapps.net/tutor/' },
-    { say: 'Und lernapps.net? Erfährt von alldem nichts. Die App sendet nichts. Alles geschieht zwischen dir und deinem Assistenten.' },
+    { browse: '/apps/start/mathe-stochastik/zufall/laplace/' },
+    { say: 'In lernapps.net steckt keine KI. Von eurem Gespräch erfahren wir nichts. Und was der Tutor von der App bekommt, kann jeder nachlesen: du, deine Eltern, deine Lehrerin.' },
+    { click: 'Mit einem KI-Tutor lernen' },
+    { click: 'Ansehen, was dein Tutor zu dieser Seite bekommt', hold: 2 },
     { browse: '/tutor/' },
-    { scroll: 'Keine KI in lernapps.net', hold: 2 },
+    { scroll: 'Kein Server von lernapps.net dazwischen.', hold: 3 },
   ],
   film: {
-    posterAt: 30,
+    posterAt: 44,
+    note: 'Stimmen: KI · Apps und Abläufe echt',
     intro: {
-      hook: ['Dein Tutor.', '[[Nicht unserer]].'],
-      say: [{ text: 'Ein Tutor, der Geduld hat und immer da ist. Und der dir gehört.' }, { text: 'lernapps.net. Lern mit dem KI-Assistenten, den du schon hast.' }],
-      tagline: 'Lern mit dem KI-Assistenten, den du schon hast.',
+      hook: ['Morgen Mathetest.', 'Wahrscheinlichkeit.', 'Und ich [[hänge fest]].'],
+      say: [{ text: 'Morgen schreiben wir einen Test über Wahrscheinlichkeit. Das meiste kann ich. Nur an einer Aufgabe hänge ich seit zehn Minuten fest, und fragen kann ich gerade niemanden.', by: 'student' }],
+      tagline: 'Festhängen? Dein Tutor fragt nach.',
     },
     outro: {
-      claim: ['Er erklärt.', 'Du denkst.', '[[Die App prüft]].'],
-      say: [{ text: 'Er erklärt, du denkst, die App prüft.' }, { text: 'Probier die Selbsteinschätzung aus.' }],
+      claim: ['Festhängen.', 'Fragen.', '[[Selbst lösen]].'],
+      say: [
+        { text: 'Der Test kann kommen. Die Aufgabe habe ich am Ende selbst gelöst. So soll es sein.', by: 'student' },
+        { text: 'Kostenlos, ohne Konto. Probier’s einfach aus.', cta: true },
+        { text: 'Übrigens: So eine App mit Tutor kannst du auch bauen lassen. Wie das geht, zeigt der nächste Film.', next: true },
+      ],
       label: 'Probier es aus auf',
-      link: 'lernapps.net/tutor',
+      link: 'lernapps.net',
+      next: { kicker: 'Nächster Film', title: 'Eine App [[bauen]] lassen', hold: 5 },
     },
   },
 };

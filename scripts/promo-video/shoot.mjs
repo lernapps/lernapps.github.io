@@ -130,7 +130,7 @@ for (const cam of Object.keys(footage.cameras)) {
   const c = CAMERAS[cam];
   const context = await browser.newContext({
     viewport: { width: c.width, height: c.height }, deviceScaleFactor: c.scale, locale: sp.lang === 'en' ? 'en-GB' : 'de-DE',
-    colorScheme: 'light', reducedMotion: 'no-preference', ...(cam !== 'desktop' ? { isMobile: true, hasTouch: true } : {}),
+    colorScheme: 'light', reducedMotion: 'no-preference', permissions: ['clipboard-read', 'clipboard-write'], // the button "Hilfe" copies text ...(cam !== 'desktop' ? { isMobile: true, hasTouch: true } : {}),
   });
   pages[cam] = await context.newPage();
   await pages[cam].setContent('<body style="background:#fff"></body>');
@@ -233,7 +233,12 @@ for (const b of sp.take) {
     } else if (b.chat === 'you') {
       // The creator types a message into the chat and sends it.
       await page.locator('#prompt').click();
-      await page.keyboard.type(b.text, { delay: 1000 / CHAT_CPS });
+      // A line break in the text is Shift+Enter: a plain Enter sends the message.
+      const rows = b.text.split('\n');
+      for (const [i, row] of rows.entries()) {
+        if (i) await page.keyboard.press('Shift+Enter');
+        await page.keyboard.type(row, { delay: 1000 / CHAT_CPS });
+      }
       await sleep(350);
       await page.keyboard.press('Enter');
     } else if (b.chat) {
