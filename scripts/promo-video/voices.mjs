@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { load, names } from './lib/screenplay.mjs';
-import { DIR, lines, seconds, spokenText } from './lib/voice.mjs';
+import { DIR, lines, seconds, spokenText, voiceOf } from './lib/voice.mjs';
 
 const asked = process.argv.slice(2).filter(a => !a.startsWith('-'));
 const listOnly = process.argv.includes('--list');
@@ -35,7 +35,7 @@ for (const film of asked.length ? asked : names()) {
     const tmp = `${l.file}.part`;
     const code = execFileSync('curl', [
       '-sS', '-m', '120', '-o', tmp, '-w', '%{http_code}', '-X', 'POST',
-      `https://api.elevenlabs.io/v1/text-to-speech/${sp.voices.narrator.id}?output_format=mp3_44100_128`,
+      `https://api.elevenlabs.io/v1/text-to-speech/${voiceOf(sp, l.text).id}?output_format=mp3_44100_128`,
       '-H', `xi-api-key: ${process.env.ELEVENLABS_API_KEY || 'proxy-injected'}`,
       '-H', 'Content-Type: application/json', '-d', body,
     ]).toString();

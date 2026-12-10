@@ -65,6 +65,10 @@ export async function load(name) {
   const voices = path.join(TOOL, 'screenplays', 'voices.mjs');
   sp.name = name;
   sp.voices = fs.existsSync(voices) ? (await import(pathToFileURL(voices).href)).default : null;
+  // Who says what: a sentence with "by" belongs to that voice of voices.mjs, any other to the narrator.
+  sp.speakers = {};
+  for (const s of [...(sp.film?.intro?.say || []), ...(sp.film?.outro?.say || [])]) if (s.by) sp.speakers[s.text] = s.by;
+  for (const b of sp.take || []) if (b.say && b.by) sp.speakers[b.say] = b.by;
   const bad = problems(sp);
   if (bad.length) throw new Error(`the screenplay "${name}" is not valid:\n- ${bad.join('\n- ')}`);
   return time(sp);

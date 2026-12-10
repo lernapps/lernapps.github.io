@@ -1,4 +1,5 @@
-// The sound of a film: the narrator, as speech clips. A clip is an MP3 file in voices/, named
+// The sound of a film: its voices, as speech clips. A film has a narrator and can have a figure who tells her own
+// story (a sentence names its voice with "by"; without it the narrator speaks). A clip is an MP3 file in voices/, named
 // after its voice and its text, so a changed sentence gets a new clip and an unchanged one is
 // never made twice. voices.mjs makes the clips with ElevenLabs. The shoot and the render only
 // read them: without clips, the film is silent and shows its text as subtitles only.
@@ -17,10 +18,17 @@ export function spokenText(sp, text) {
   return (sp.voices.say || []).reduce((t, [written, spoken]) => t.split(written).join(spoken), text);
 }
 
+// The voice of a sentence: sp.speakers (set when the screenplay is loaded) knows who says what.
+export function voiceOf(sp, text) {
+  const key = (sp.speakers || {})[text] || 'narrator';
+  if (!sp.voices[key]) throw new Error(`screenplays/voices.mjs has no voice "${key}"`);
+  return sp.voices[key];
+}
+
 function fileOf(sp, text) {
-  const v = sp.voices.narrator;
+  const v = voiceOf(sp, text);
   const hash = crypto.createHash('sha1').update(`${sp.voices.model}\n${v.id}\n${JSON.stringify(sp.voices.settings || null)}\n${spokenText(sp, text)}`).digest('hex').slice(0, 12);
-  return path.join(DIR, `narrator-${hash}.mp3`);
+  return path.join(DIR, `${v.name.toLowerCase()}-${hash}.mp3`);
 }
 
 // Every sentence that a film speaks: [{text, file}].
