@@ -25,10 +25,11 @@ export default {
 
     // The button "Hilfe" appears once an assistant is chosen (the choice is made on the start page or under the title
     // of a page), and what it copies is shown in the chat of the next scene.
-    { scene: 'klick', layout: 'both', kicker: 'Ein Klick', title: 'Ein Klick auf [[Hilfe]].', sub: 'Mit dem KI-Assistenten, den du schon hast.',
+    { scene: 'klick', layout: 'both', kicker: 'Ein Klick', title: 'Ein Klick [[genügt]].', sub: 'Mit dem KI-Assistenten, den du schon hast.',
       still: { desktop: 'scripts/promo-video/stills/tutor-daten-desktop.webp', phone: 'scripts/promo-video/stills/katalog-wahrscheinlichkeit-phone.webp' }, url: 'lernapps.net/apps/start/mathe-stochastik/' },
     { browse: '/apps/start/mathe-stochastik/', on: 'desktop' },
-    { say: 'An jeder Aufgabe sitzt ein Knopf: Hilfe. Er gibt meine Aufgabe an meinen KI-Assistenten weiter, samt dem, was ich getippt habe. Abschreiben muss ich nichts.', by: 'student' },
+    // The button reads "Hilfe" before an answer and "Warum?" after a wrong one, so the sentence names neither.
+    { say: 'An jeder Aufgabe sitzt ein Knopf für Hilfe. Er gibt meine Aufgabe an meinen KI-Assistenten weiter, samt dem, was ich getippt habe. Abschreiben muss ich nichts.', by: 'student' },
     { scroll: 'css=.explainer-tutor-choice', on: 'desktop', hold: 0.6 },
     { scroll: 0, on: 'phone' },
     { click: 'Mit einem KI-Tutor lernen', on: 'phone' },
@@ -40,12 +41,12 @@ export default {
     { click: 'css=#laplace-urne .explainer-help', on: 'phone', hold: 2 },
 
     // The chat after the log of a real session; the first message is what the app copied.
-    { scene: 'tutor-fragt', layout: 'desktop', note: 'Stimmen: KI · Chat nachgestellt nach einer echten Sitzung', kicker: 'Der Tutor fragt nach', title: 'Er verrät [[nichts]]. Er fragt.',
+    { scene: 'tutor-fragt', layout: 'desktop', note: 'Stimmen: KI · Chat nachgestellt nach einer echten Sitzung', kicker: 'Der Tutor fragt nach', title: 'Er rechnet nicht [[für mich]].',
       still: { desktop: 'scripts/promo-video/stills/tutor-gespraech-desktop.webp' }, url: 'Dein KI-Assistent' },
     { browse: 'chat:/chat.html' },
     { chat: 'you', text: 'Lade https://lernapps.net/apps/start/mathe-stochastik/zufall/laplace/tutor/?laplace-zaehlen=23&laplace-urne=28&uebung=laplace-urne&abschnitt=uebung und hilf mir bei Aufgabe laplace-urne, Nr. 28. Ich komme nicht weiter.\nIch habe 0,30 eingegeben (1 Versuch).\nDie App sagt: „Im Nenner stehen alle Kugeln, auch die blauen – nicht nur die übrigen.“', hold: 2.4 },
     { chat: 'step', text: 'lädt die Tutor-Seite von lernapps.net' },
-    { say: 'Ich dachte, er nennt mir jetzt einfach das Ergebnis. Stattdessen fragt er: Wie viele Kugeln liegen überhaupt in der Urne? Da merke ich selbst, was ich übersehen habe.', by: 'student', after: 'actions' },
+    { say: 'Ich dachte, er nennt mir jetzt einfach das Ergebnis. Stattdessen zeigt er mir, wo ich falsch gezählt habe, und fragt: Wie viele Kugeln liegen insgesamt in der Urne? Dreizehn. Den Rest rechne ich selbst.', by: 'student', after: 'actions' },
     { chat: 'agent', gap: 3.5, text: 'Bei deiner 0,30 hast du die 3 blauen Kugeln durch die 10 Kugeln geteilt, die nicht blau sind. Im Nenner müssen aber alle Kugeln stehen, die du ziehen könntest.\n\nWie viele Kugeln liegen bei dir insgesamt in der Urne?', hold: 1.5 },
     { chat: 'you', text: '13. Ach so, die blauen habe ich beim Teilen nicht mitgezählt.' },
     { chat: 'agent', text: 'Genau, 13 stimmt. Teile jetzt die 3 blauen durch die 13 und runde auf zwei Nachkommastellen. Tippe es dann in die App ein.', hold: 1 },
