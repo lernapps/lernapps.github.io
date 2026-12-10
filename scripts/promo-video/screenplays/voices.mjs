@@ -12,9 +12,9 @@ export default {
   // Each voice has its own settings: the narrator calm and a little slower, the figure lively (less stable, more style).
   narrator: { id: 'bIHbv24MWmeRgasZH58o', name: 'Will', settings: { stability: 0.45, similarity_boost: 0.8, style: 0.25, use_speaker_boost: true, speed: 0.92 } },
   figure: { id: 'cgSgspJ2msm6clMCkdW9', name: 'Jessica', settings: { stability: 0.3, similarity_boost: 0.75, style: 0.45, use_speaker_boost: true } },
-  // The figure of the film for parents. PROVISIONAL: picked without listening, the owner chooses (samples of
-  // other voices were made for that). A screenplay names any voice of this file with by: 'parent'.
-  parent: { id: 'XrExE9yKIg1WjnnlVkGX', name: 'Matilda', settings: { stability: 0.35, similarity_boost: 0.75, style: 0.4, use_speaker_boost: true } },
+  // The figure of the film for parents: a father. The owner chose the voice from samples. A screenplay names any
+  // voice of this file with by: '<key>'.
+  parent: { id: 'cjVigY5qzO86Huf0OWal', name: 'Eric', settings: { stability: 0.35, similarity_boost: 0.75, style: 0.4, use_speaker_boost: true } },
   // How the voice gets a name that it would speak badly as written: [written, spoken].
   say: [['lernapps.net', 'Lern-Äpps Punkt Net']],
   // One piece under all films: plucked guitar and marimba, made with ElevenLabs Music. The file is not in the
