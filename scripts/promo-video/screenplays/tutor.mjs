@@ -1,5 +1,5 @@
 // The film about the tutor, for learners: a schoolboy, a maths test tomorrow, one exercise he cannot solve. He uses
-// the button "Hilfe" of the app, his AI assistant asks instead of telling, and he solves the exercise herself, in the
+// the button "Hilfe" of the app, his AI assistant asks instead of telling, and he solves the exercise himself, in the
 // app. It shows the way, not the website: the live exercise of "Mathe: Stochastik" with its real messages, what the
 // app copies for the assistant, a chat after the log of a real session (stage/tutor-session.md), and the pages that
 // say what the tutor gets and that lernapps.net contains no AI.
