@@ -20,7 +20,7 @@ export default {
   student: { id: 'uM8iMoqaSe1eDaJiWfxf', name: 'Junge', settings: { stability: 0.2, similarity_boost: 0.75, style: 0.7, use_speaker_boost: true } },
   // How the voice gets a name that it would speak badly as written: [written, spoken].
   // Capitals stress a word: the voice gets "DICH", the picture keeps "dich".
-  say: [['lernapps.net', 'Lern-Äpps Punkt Net'], ['eine App für dich bleiben', 'eine App für DICH bleiben']],
+  say: [['lernapps.net', 'Lern-Äpps Punkt Net'], ['eine App für dich bleiben', 'eine App für DICH bleiben'], ['Aber mit deinem Assistenten', 'Aber mit DEINEM Assistenten']],
   // One piece under all films: plucked guitar and marimba, made with ElevenLabs Music. The file is not in the
   // repository: it lies in the release "promo-videos" (publish.sh uploads it, fetch.mjs --music gets it).
   music: { file: 'music/bed.mp3', level: 0.3, fadeIn: 1.5, fadeOut: 3.5, duck: { threshold: 0.02, ratio: 8, attack: 60, release: 900 } },

@@ -133,6 +133,8 @@ for (const cam of Object.keys(footage.cameras)) {
     colorScheme: 'light', reducedMotion: 'no-preference', permissions: ['clipboard-read', 'clipboard-write'], // the button "Hilfe" copies text ...(cam !== 'desktop' ? { isMobile: true, hasTouch: true } : {}),
   });
   pages[cam] = await context.newPage();
+  // The button "Hilfe" opens the assistant's site in a new tab. The film never shows it: close it at once.
+  context.on('page', p => p.close().catch(() => {}));
   await pages[cam].setContent('<body style="background:#fff"></body>');
 }
 

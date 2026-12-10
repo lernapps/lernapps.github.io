@@ -1,10 +1,10 @@
 {
-  "seconds": 121,
+  "seconds": 125,
   "chapters": {
-    "festhaengen": 13,
-    "klick": 23,
-    "tutor-fragt": 39,
-    "selbst-geloest": 76,
-    "dahinter": 84
+    "finden": 14,
+    "festhaengen": 28,
+    "tutor-dazu": 46,
+    "tutor-fragt": 65,
+    "selbst-geloest": 89
   }
 }
