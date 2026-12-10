@@ -65,11 +65,31 @@
         <figure class="film" data-film="eltern">
   <div class="film-stage">
     <img src="/media/films/eltern.webp" alt="" width="1280" height="720" loading="lazy">
-    <div class="film-play">
-      <span class="film-soon">Film to follow</span>
+    <a class="film-play" href="/media/films/eltern.mp4" data-film-play data-vtt="/media/films/eltern.vtt" data-lang="de" data-captions="Subtitles">
+      <span class="film-btn" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>
+      <span class="sr-only">Play film:</span>
       <span class="film-cap"><span class="film-tag">Film · 2:11 · in German</span><span class="film-title" lang="de">Freitag Mathearbeit? Hilfe für zu Hause.</span></span>
-    </div>
+    </a>
   </div>
+  <ol class="film-chapters" aria-label="Chapters of the film" lang="de">
+    <li><a href="/media/films/eltern.mp4#t=13" data-film-t="13"><b>0:13</b> Apps finden</a></li>
+    <li><a href="/media/films/eltern.mp4#t=38" data-film-t="38"><b>0:38</b> Zu Hause üben</a></li>
+    <li><a href="/media/films/eltern.mp4#t=54" data-film-t="54"><b>0:54</b> Für die Arbeit</a></li>
+    <li><a href="/media/films/eltern.mp4#t=78" data-film-t="78"><b>1:18</b> Am Küchentisch</a></li>
+    <li><a href="/media/films/eltern.mp4#t=93" data-film-t="93"><b>1:33</b> Für andere</a></li>
+  </ol>
+  <details class="film-text">
+    <summary>Read the text version</summary>
+    <div lang="de">
+      <p>Freitag schreibt meine Tochter eine Mathearbeit über Prozentrechnung. Natürlich kann ich Prozentrechnung, aber wie man das gut erklärt, das weiß ich nicht unbedingt. Und gerade habe ich auch keine Zeit, wenn ich ehrlich bin.</p>
+      <p><b>Gibt es dazu schon was? Ja.</b> Ich suche einfach nach dem Thema, um das es geht. Da gibt es schon etwas. Kniffeln und dabei Prozente lernen? Das klingt spannend, vielleicht ist das ja etwas fürs Wochenende. Heute fangen wir aber mit den Grundlagen an. Muss ich mich da irgendwo anmelden oder irgendwelche Daten abgeben? Nein: Es gibt kein Konto und keine Werbung, und nichts geht an fremde Server.</p>
+      <p><b>Sie macht allein weiter.</b> Ich schicke ihr einfach den Link, denn sie braucht kein Konto und muss nichts installieren. Sie rechnet, und die App sagt ihr gleich, ob es stimmt, und wenn nicht, auch warum. So lernt sie in ihrem Tempo und so oft sie will.</p>
+      <p><b>Aus den Arbeitsblättern wird eine Übung.</b> Am Freitag zählt aber, was sie im Unterricht hatten. Mit nur einem kurzen Satz von der Homepage von lernapps.net kann ich mit meinem KI-Assistenten ganz schnell eine Übung aus dem Material machen. Wie man recherchiert, gut erklärt und richtig üben lässt? Das haben wir ihm schon aufgeschrieben! Du musst das alles nicht wissen.</p>
+      <p><b>Das ist ihre Übung.</b> Wenige Minuten später ist die App schon fertig, mit genau den Aufgabentypen von ihren Blättern.</p>
+      <p><b>Hilft sie auch anderen? Gib sie weiter.</b> Die Übung bleibt privat auf deinem Gerät. Du kannst sie aber auch als eine Datei speichern und weitergeben, zum Beispiel an die anderen Eltern der Klasse. So hilft eine Übung für ein Kind gleich vielen.</p>
+      <p>Freitag kann kommen: Meine Tochter übt jetzt selbst, und zwar genau das, was drankommt. Kostenlos, ohne Konto. Probier’s einfach aus. Übrigens: Du kannst selbst etwas richtig gut und möchtest es weitergeben? Dann bau doch eine eigene App. Wie das geht, zeigt der nächste Film.</p>
+    </div>
+  </details>
 </figure>
 
         </div>
@@ -102,16 +122,19 @@
         <div class="">
         <ul class="list-none p-0 m-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           <li class="flex flex-col gap-3 rounded-2xl border border-slate-300 bg-white p-5 sm:p-6 text-slate-700">
+            <a class="film-jump" href="/media/films/eltern.mp4#t=13" data-film-for="eltern" data-film-t="13"><span class="sr-only">Film</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> <b>In the film from 0:13</b></a>
             <h3 class="font-bold text-slate-900 text-lg leading-snug m-0">Your child doesn&#39;t understand a topic, and you can&#39;t help</h3>
             <p class="text-slate-600 leading-relaxed m-0">Pick topic and grade. The app explains step by step, with pictures, exercises and feedback. You don&#39;t need to know the material yourself.</p>
             <a href="/apps/en/" class="mt-auto font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-800">Search the catalog →</a>
           </li>
           <li class="flex flex-col gap-3 rounded-2xl border border-slate-300 bg-white p-5 sm:p-6 text-slate-700">
+            <a class="film-jump" href="/media/films/eltern.mp4#t=54" data-film-for="eltern" data-film-t="54"><span class="sr-only">Film</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> <b>In the film from 0:54</b></a>
             <h3 class="font-bold text-slate-900 text-lg leading-snug m-0">A test is coming up</h3>
             <p class="text-slate-600 leading-relaxed m-0">Take photos of the worksheets. Your AI assistant turns them into a practice app for exactly that material, in a few minutes. The photos go to your assistant only.</p>
             <a href="/practice/en/" class="mt-auto font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-800">Practise for a test →</a>
           </li>
           <li class="flex flex-col gap-3 rounded-2xl border border-slate-300 bg-white p-5 sm:p-6 text-slate-700">
+            <a class="film-jump" href="/media/films/eltern.mp4#t=13" data-film-for="eltern" data-film-t="13"><span class="sr-only">Film</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> <b>In the film from 0:13</b></a>
             <h3 class="font-bold text-slate-900 text-lg leading-snug m-0">You wonder what the app does with your child</h3>
             <p class="text-slate-600 leading-relaxed m-0">All apps run under lernapps.net and follow the same rules. You don&#39;t have to judge a stranger&#39;s website.</p>
             <ul class="list-none p-0 m-0 grid gap-1 text-slate-600">
@@ -121,6 +144,7 @@
             <a href="/en/features/#principles" class="mt-auto font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-800">Our rules →</a>
           </li>
           <li class="flex flex-col gap-3 rounded-2xl border border-slate-300 bg-white p-5 sm:p-6 text-slate-700">
+            <a class="film-jump" href="/media/films/eltern.mp4#t=38" data-film-for="eltern" data-film-t="38"><span class="sr-only">Film</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> <b>In the film from 0:38</b></a>
             <h3 class="font-bold text-slate-900 text-lg leading-snug m-0">Your child should get on alone</h3>
             <p class="text-slate-600 leading-relaxed m-0">Your child comes back as often as needed and finds the next app alone. A bookmark is enough.</p>
           </li>
