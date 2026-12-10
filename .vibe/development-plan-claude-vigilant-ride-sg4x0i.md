@@ -71,7 +71,8 @@ Gefilmt wird erst, nachdem der Nutzer die Vorschau der Seiten gesehen hat.
 - [x] Gefilmt am 9.12. gegen lernapps.net, mit Sprecherstimme (64 Clips). Längen: Lehrkräfte 1:19, Eltern, Schüler 1:04, Tutor, App bauen je rund eine Minute. Beim Dreh korrigiert: Handy in Szenen mit beiden Geräten, zwei Klicks, Datenschutz-Szene. Untertitel sind eine Spur des Players, nicht im Bild.
 - [x] Rückmeldung des Nutzers zur ersten Fassung (10.12.): zu dröge, zeigt nur Webseite und fertige Apps, kein Prozess; Stimme langweilig, „lernapps.net“ falsch gesprochen. Neue Richtung, am Lehrkräfte-Film als Pilot: eine Geschichte (Vertretung morgen), echte Aufgabe in der Klasse (Beamer, drei Handys), Chat mit dem Assistenten nach einer echten Sitzung mit `lernapps practice`, die dabei gebaute App (`stage/uebung/`), Einladung zum Mitmachen.
 - [x] Kernbotschaft laut Nutzer, in fast jedem Film mit eigenem Aspekt: kein festes Angebot an Apps, sondern eine Plattform, auf der jeder mitmachen kann und soll; dank Agenten ist das leicht. Gelöst sind das Anleiten der Agenten, Recherche, Didaktik, Barrierefreiheit und danach Verteilung und Aktualität. So wird aus Software für den eigenen Haushalt etwas, das allen nützt.
-- [ ] Offen: Nutzer wählt die Stimme (vorläufig „Jessica“) und gibt den Piloten frei; dann die vier anderen Filme und die Seitentexte auf die Kernbotschaft umbauen
+- [x] Stimme entschieden: „Jessica“; die Aussprache „Lern-Äpps Punkt Net“ passt.
+- [ ] Offen: Der Nutzer überarbeitet das Drehbuch des Lehrkräfte-Films in einem Dokument (https://claude.ai/artifact/BgDdFoXrnL2qrETdDrYcSY). Danach: Film nach seiner Fassung neu drehen, dann die vier anderen Filme und die Seitentexte auf die Kernbotschaft umbauen
 - [ ] Videos veröffentlichen (Release `promo-videos`): wartet auf die Freigabe des Nutzers; bis dahin zeigt die PR-Vorschau „Film folgt“
 
 ### Completed
