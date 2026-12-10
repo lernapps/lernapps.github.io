@@ -44,11 +44,12 @@ export default {
     { scroll: 0 },
     { click: 'Mit einem KI-Tutor lernen', hold: 0.4 },
     { list: 'css=select.explainer-tutor-select', hold: 1.6 },
-    { say: 'An meiner Aufgabe erscheint jetzt ein neuer Knopf. Er startet meinen KI-Assistenten in einem neuen Tab. Der weiß gleich, wo ich bin.', by: 'student', gap: 0.2 },
+    { say: 'An meiner Aufgabe erscheint jetzt ein neuer Knopf.', by: 'student', gap: 0.2 },
     { pick: 'css=select.explainer-tutor-select', value: 'Claude' },
     { click: 'Einschalten' },
     { scroll: 'css=#laplace-urne', hold: 0.8 },
     // One click: the app opens the assistant with the message in it (its new tab is closed by the shoot, never filmed).
+    { say: 'Ein Klick an der Aufgabe sagt meinem KI-Assistenten, woran ich hänge.', by: 'student' },
     { click: 'css=#laplace-urne .explainer-help', hold: 2.2 },
 
     // The chat after the log of a real session; the first message is what the app passes on with one click (not typed).
@@ -79,7 +80,7 @@ export default {
     intro: {
       hook: ['Übermorgen Mathetest.', 'Wahrscheinlichkeit.', 'Und ich [[hänge fest]].'],
       say: [
-        { text: 'Übermorgen schreiben wir einen Mathetest über Wahrscheinlichkeit, und ich kann es noch nicht.', by: 'student' },
+        { text: 'Übermorgen ist Mathetest: Wahrscheinlichkeitsrechnung. Und die kann ich noch nicht.', by: 'student' },
         { text: 'Ich habe gehört, auf lernapps.net gibt es Apps, die einem so etwas beibringen.', by: 'student' },
       ],
       tagline: 'Festhängen? Dein Tutor fragt nach.',
