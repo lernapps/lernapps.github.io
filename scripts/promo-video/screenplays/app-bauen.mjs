@@ -1,13 +1,16 @@
-// The film about building. The sentences are revised by the editor (good German as the skill says); each is a beat of its own, so
-// a single one can be replaced.
-// The film for makers: an English teacher knows her subject, takes an explainer app of the series Millbrook that fits
-// almost, has it adapted with her AI assistant in three small ways (two open tasks more on a page, one chapter out,
-// one new page that deepens a topic) and sees the result. Then the platform's part after the building, in one scene.
-// What is real: the pages of lernapps.net, the live app "Zeiten auf dem Zeitstrahl", and a session with the tooling of
-// lernapps.net (log: stage/bauen-session.md). stage/englisch-zeiten/ is the app as that session built it (without its
-// audio files). The teacher's answers in the chat were played. Publishing was NOT carried out: the film says only what
-// the page /apps/build/ says about it.
-// The figure ("maker") tells in the first person; the narrator speaks where the platform's part is explained and at the end.
+// The film about building an app of one's own with an AI assistant. The sentences are the owner's, one `say` beat each,
+// so that a single one can be replaced.
+//
+// WHAT IS REAL AND WHAT IS NOT (the film's note says "Chat nachgestellt"):
+// - The figure, a teacher (voice "maker"), is invented. She tells a colleague what she did.
+// - The Typonaut is the OWNER'S OWN app. It is real: it is in the catalog (/apps/typonaut/) and runs live at
+//   /apps/start/typonaut/. The CHAT about how it came to be is INVENTED, a rough conversation made up at the owner's
+//   request ("wie der Typonaut entstanden ist"). It is not the log of a real session.
+// - The apps of the first scene, the pages of lernapps.net and the page /apps/build/ are live and shown in use.
+// - "Nicht bei null": the adapted app (stage/englisch-zeiten/) comes from a REAL session with the tooling of
+//   lernapps.net, in which an assistant adapted "Zeiten auf dem Zeitstrahl" (log: stage/bauen-session.md). The teacher's
+//   answers there were played. Publishing was NOT carried out; the film says only what /apps/build/ says about it.
+// The Typonaut needs a real keyboard: the shoot plays it on the desktop and types the words that fly by.
 export default {
   title: 'Eine App bauen lassen',
   lang: 'de',
@@ -17,79 +20,92 @@ export default {
     app: { dir: 'scripts/promo-video/stage/englisch-zeiten', label: 'Zeiten auf dem Zeitstrahl, angepasst' },
   },
   take: [
-    // She finds the app in the catalog: it almost fits. A chapter her class has not had, and a page with one open task only.
-    { scene: 'finden', layout: 'desktop', kicker: 'Apps finden', title: 'Da gibt es schon [[etwas]].', sub: 'Kostet nichts. Kein Konto.',
-      still: { desktop: 'scripts/promo-video/stills/serie-app-desktop.webp' }, url: 'lernapps.net/apps/start/englisch-zeiten/' },
-    { browse: '/apps/series/millbrook/' },
-    { say: 'Im Katalog gibt es die Serie Millbrook für Englisch.', by: 'maker' },
-    { scroll: 500, hold: 1 },
-    { say: 'Die App „Zeiten auf dem Zeitstrahl“ passt fast zu meiner Klasse.', by: 'maker', after: 'actions' },
-    { browse: '/apps/start/englisch-zeiten/', after: 'speech' },
-    { scroll: 'Pläne, Fahrpläne und Zeitpunkte', hold: 1.4 },
-    { say: 'Aber dieses Kapitel hatten wir noch nicht. Es würde die Kinder nur verwirren.', by: 'maker', after: 'actions' },
-    { browse: '/apps/start/englisch-zeiten/immer-oder-jetzt/present-progressive/', after: 'speech' },
-    { click: '4. Selbst sagen und schreiben', hold: 0.6 },
-    { scroll: 'css=#present-progressive-karte', hold: 1.2 },
-    { say: 'Und beim present progressive gibt es nur eine freie Aufgabe. Meine Schüler sollen mehr selbst schreiben.', by: 'maker', after: 'actions' },
+    // Three apps of the catalog, each in use: a game, an explainer, a quiz.
+    { scene: 'idee', layout: 'desktop', kicker: 'Deine Idee', title: 'Du hast das [[Konzept]].', sub: 'Ob Spiel, Erklärung oder Quiz.',
+      still: { desktop: 'scripts/promo-video/stills/katalog-desktop.webp' }, url: 'lernapps.net/apps/' },
+    { say: 'Was es werden soll, bestimmst du: ein Spiel, eine Erklärung Schritt für Schritt oder einfach ein Quiz.', by: 'maker' },
+    { browse: '/apps/start/kniffel-trainer/app/#spielen' },
+    { click: 'css=button:has-text("Obere Hälfte")' },
+    { click: 'css=button:text-is("Würfeln")', hold: 0.6 },
+    { browse: '/apps/start/mathe-arithmetik/prozent/prozentwert/?prozentwert-rechnen=47&prozentwert-mwst=19&prozentwert-aufgabe=56' },
+    { scroll: 'css=#prozentwert-streifen', hold: 0.4 },
+    { click: 'der Prozentsatz' },
+    { click: 'Prüfen', hold: 1.2 },
+    { say: 'All das haben Lehrer und Eltern hier schon gebaut. Meine Idee fehlte noch.', by: 'maker' },
+    { browse: '/apps/start/naturwunder-quiz/?seed=2&n=25' },
+    { click: 'css=label:has-text("Vietnam")' },
+    { click: 'Prüfen', hold: 1.2 },
 
-    // She has the app adapted: a real session with the tooling, shortened. The platform's part is told once, by the narrator.
-    { scene: 'anpassen', layout: 'desktop', note: 'Stimmen: KI · Chat nachgestellt nach einer echten Sitzung', kicker: 'Anpassen lassen', title: 'Passt fast? [[Lass es anpassen]].', sub: 'Dein KI-Assistent ändert die App. Wie, weiß er von uns.',
-      still: { desktop: 'scripts/promo-video/stills/bauen-desktop.webp' }, url: 'Dein KI-Assistent' },
-    { browse: 'chat:/chat.html' },
-    { say: 'Also lasse ich die App ändern. Das macht mein KI-Assistent. Ich sage ihm nur, was ich brauche.', by: 'maker' },
-    { chat: 'you', text: 'Lies lernapps.net/tooling/llms.txt. Ich möchte die App „Zeiten auf dem Zeitstrahl“ für meine Klasse anpassen. Der Quellcode liegt auf github.com/lernapps/englisch-zeiten.' },
-    { chat: 'step', text: 'liest die Anleitung von lernapps.net' },
-    { chat: 'step', text: 'holt den Quellcode der App' },
-    { chat: 'step', text: 'legt den Plan an: lernapps plan new' },
-    { chat: 'agent', text: 'Drei Vorschläge: zwei freie Aufgaben beim present progressive, das Kapitel „Pläne, Fahrpläne und Zeitpunkte“ raus, eine neue Seite zu once, twice und three times a week. Passt das so?' },
-    { say: 'Wie er vorgeht, haben wir ihm aufgeschrieben: Er fragt, plant, baut und prüft. Und an festen Punkten entscheidest du.' },
-    { say: 'Dort steht auch, wie man recherchiert, gut erklärt und niemanden ausschließt.', after: 'actions' },
-    { chat: 'you', text: 'Ja, passt so. Alle drei.' },
-    { chat: 'step', text: 'schreibt zwei freie Aufgaben' },
-    { chat: 'step', text: 'nimmt das Kapitel heraus' },
-    { chat: 'step', text: 'schreibt die neue Seite' },
-    { chat: 'step', text: 'lernapps check: eine Seite braucht einen Verweis' },
-    { chat: 'step', text: 'ergänzt den Verweis, prüft erneut: bestanden' },
-    { chat: 'agent', text: 'Fertig: zwei freie Aufgaben mehr, ein Kapitel weniger, eine neue Seite. Die Prüfung ist bestanden.', hold: 1.2 },
-
-    // The app as that session built it (stage/englisch-zeiten/): the chapters, an open task in use, the new page.
-    { scene: 'deine-app', layout: 'desktop', kicker: 'Meine Fassung', title: 'Genau [[meine Klasse]].', sub: 'Dieselbe App, nur so, wie ich sie brauche.',
-      still: { desktop: 'scripts/promo-video/stills/serie-app-desktop.webp' }, url: 'Zeiten auf dem Zeitstrahl, angepasst' },
-    { browse: 'app:/immer-oder-jetzt/present-progressive/' },
-    { say: 'In der Liste fehlt jetzt das Kapitel mit den Plänen.', by: 'maker' },
-    { click: '4. Selbst sagen und schreiben', hold: 1.2 },
-    { scroll: 'css=#present-progressive-klassenzimmer', hold: 0.8 },
-    { say: 'Dafür gibt es zwei neue freie Aufgaben. Die Kinder schreiben ihre Sätze selbst.', by: 'maker', after: 'actions' },
-    { click: 'css=#present-progressive-klassenzimmer >> text=Hier tippen' },
-    { fill: 'css=#present-progressive-klassenzimmer-text', text: 'Ben is writing in his book. Lena is looking at the board.', hold: 0.6 },
-    { click: 'css=#present-progressive-klassenzimmer >> button:has-text("Vergleichen")', hold: 2.4 },
-    { say: 'Danach vergleichen sie mit der Musterlösung und haken ab, was gestimmt hat.', by: 'maker', after: 'actions' },
-    { browse: 'app:/immer-oder-jetzt/haeufigkeit-zeitangaben/', after: 'speech' },
-    { say: 'Und eine neue Seite erklärt once, twice und three times a week.', by: 'maker', after: 'actions' },
-    { click: '2. Einmal, zweimal, dreimal', hold: 1.6 },
-
-    // What the platform does after the building: the page "App bauen". Nothing is published in the film.
-    { scene: 'raus', layout: 'desktop', kicker: 'Raus in die Welt', title: 'Deine App finden [[andere]].', sub: 'Verteilen und aktuell halten: Das machen wir.',
+    // The page with the sentence for the assistant, then the chat: invented, a rough "how the Typonaut came to be".
+    { scene: 'assistent', layout: 'desktop', note: 'Stimmen: KI · Chat nachgestellt', kicker: 'Dein KI-Assistent baut', title: 'Ein Satz, und dein KI-Assistent [[legt los]].', sub: 'Du entscheidest. Er baut.',
       still: { desktop: 'scripts/promo-video/stills/bauen-desktop.webp' }, url: 'lernapps.net/apps/build/' },
     { browse: '/apps/build/' },
-    { scroll: 'Und dann: raus in die Welt', hold: 1.5 },
-    { say: 'Dann geht deine App raus in die Welt. Dein Assistent sagt dir, wann du etwas klicken musst.' },
-    { say: 'Wir nehmen sie in den Katalog auf. Und wenn du willst, hält ein Helfer sie aktuell.', after: 'actions' },
-    { wait: 1.5 },
+    { say: 'Ich kopiere einen Satz von lernapps.net und erzähle meinem KI-Assistenten von meiner Idee.', by: 'maker' },
+    { scroll: 'Auftrag für deinen Assistenten', hold: 2.4 },
+    { browse: 'chat:/chat.html', after: 'speech' },
+    { chat: 'sent', text: 'Bau mit mir eine Lern-App für lernapps.net. Lies zuerst lernapps.net/tooling/llms.txt. Frag mich dann, was die App lehren soll.' },
+    { chat: 'step', text: 'liest die Anleitung von lernapps.net' },
+    { chat: 'agent', text: 'Gern. Was sollen die Kinder danach können?' },
+    { say: 'Er fragt nach, bis klar ist, was die App tun soll. Dann sage ich Ja, und er baut allein weiter.', by: 'maker' },
+    { chat: 'you', text: 'Mit zehn Fingern tippen, ohne auf die Tasten zu schauen.' },
+    { chat: 'agent', text: 'Für welche Klassen? Und soll es eher erklären oder ein Spiel sein?' },
+    { chat: 'you', text: 'Ab Klasse 3. Ein Spiel: Wörter fliegen durchs All, und wer sie richtig tippt, schießt sie ab.' },
+    { chat: 'agent', text: 'Mein Plan: Kapitel für Kapitel kommen neue Tasten dazu, von der Grundreihe bis zur ganzen Tastatur. Passt das so?' },
+    { chat: 'you', text: 'Ja, genau so.' },
+    { say: 'Wir leiten deinen KI-Assistenten an: wie man recherchiert, gut erklärt und attraktive Übungen erstellt. So kommt schnell etwas Gutes heraus.', after: 'actions' },
+    { chat: 'step', text: 'baut das Spiel' },
+    { chat: 'step', text: 'prüft die App' },
+    { chat: 'agent', text: 'Fertig: Der Typonaut fliegt.', hold: 1 },
+
+    // The real Typonaut, live, played: the shoot types the words that fly by.
+    { scene: 'deine-app', layout: 'desktop', kicker: 'Deine App', title: 'Das ist [[deine App]].', sub: 'Die Wörter zerfallen zu Sternenstaub.',
+      still: { desktop: 'scripts/promo-video/stills/ueben-desktop.webp' }, url: 'lernapps.net/apps/start/typonaut/' },
+    { browse: '/apps/start/typonaut/app/#de' },
+    { say: 'Und dann fliegt er: der Typonaut. Meine Idee, als App.', by: 'maker' },
+    { click: 'START' },
+    { play: 'css=.comet', seconds: 6 },
+    { say: 'Sie gehört mir. Und will ich etwas ändern, sage ich es einfach meinem KI-Assistenten.', by: 'maker' },
+
+    // One need not start from zero: the adapted app of the real session (stage/englisch-zeiten/).
+    { scene: 'nicht-bei-null', layout: 'desktop', kicker: 'Nicht bei null', title: 'Du musst nicht bei [[null]] anfangen.', sub: 'Passt eine App fast, lass sie anpassen.',
+      still: { desktop: 'scripts/promo-video/stills/serie-app-desktop.webp' }, url: 'Zeiten auf dem Zeitstrahl, angepasst' },
+    { say: 'Du musst auch nicht bei null anfangen. Passt eine App schon ziemlich gut, aber nicht perfekt, lässt du sie anpassen.', by: 'maker' },
+    { browse: 'app:/immer-oder-jetzt/present-progressive/' },
+    { click: '4. Selbst sagen und schreiben', hold: 0.5 },
+    { scroll: 'css=#present-progressive-klassenzimmer', hold: 0.5 },
+    { say: 'Mir fehlten in einer Englisch-App freie Aufgaben und eine Seite zu once, twice, three times. Mein KI-Assistent hat die App aus dem Katalog genommen und beides ergänzt.', by: 'maker' },
+    { click: 'css=#present-progressive-klassenzimmer >> text=Hier tippen' },
+    { fill: 'css=#present-progressive-klassenzimmer-text', text: 'Ben is writing in his book. Lena is looking at the board.', hold: 0.4 },
+    { click: 'css=#present-progressive-klassenzimmer >> button:has-text("Vergleichen")', hold: 2.6 },
+    { browse: 'app:/immer-oder-jetzt/haeufigkeit-zeitangaben/' },
+    { click: '2. Einmal, zweimal, dreimal', hold: 1.2 },
+    { say: 'Deine Verbesserung kannst du einbringen. Dann haben alle etwas davon.' },
+
+    // What the platform does after the building: the page "App bauen", then the Typonaut in the catalog.
+    { scene: 'raus', layout: 'desktop', kicker: 'Raus in die Welt', title: 'Deine App finden [[andere]].', sub: 'Verteilen und aktuell halten: Das machen wir.',
+      still: { desktop: 'scripts/promo-video/stills/bauen-desktop.webp' }, url: 'lernapps.net/apps/typonaut/' },
+    { browse: '/apps/build/' },
+    { scroll: 'Und dann: raus in die Welt', hold: 1 },
+    { say: 'Ist deine App fertig, nehmen wir sie in den Katalog auf. Wir verteilen sie und halten sie aktuell.' },
+    { browse: '/apps/typonaut/', hold: 1.5 },
   ],
   film: {
-    posterAt: 40,
+    posterAt: 62,
+    // What is real in the picture, as a quiet line at the bottom of the whole film.
     note: 'Stimmen: KI · Apps und Abläufe echt',
     intro: {
-      hook: ['Meine Klasse lernt Englisch.', 'Es gibt schon eine App.', 'Sie passt [[fast]].'],
-      say: [{ text: 'Meine Klasse lernt gerade die englischen Zeitformen.', by: 'maker' }, { text: 'Dafür gibt es schon eine App. Sie passt nur fast.', by: 'maker' }],
-      tagline: 'Passt fast? Pass sie an.',
+      hook: ['Ich hatte eine Idee.', 'Aber programmieren kann ich nicht.', '[[Kein Problem]].'],
+      say: [
+        { text: 'Meine Schüler sollten endlich mit zehn Fingern tippen lernen. Als Spiel, das hatte ich genau vor Augen. Nur vom Programmieren verstehe ich nichts.', by: 'maker' },
+        { text: 'Das war kein Problem.', by: 'maker' },
+      ],
+      tagline: 'Deine Idee. Dein KI-Assistent.',
     },
     // The end closes her story, the narrator invites, after a pause the outlook on the film about the tutor.
     outro: {
-      claim: ['Anpassen.', 'Selbst bauen.', '[[Teilen]].'],
+      claim: ['Deine Idee.', 'Dein KI-Assistent.', '[[Für alle]].'],
       say: [
-        { text: 'Jetzt passt die App zu meiner Klasse. Meine Fassung gebe ich weiter. Vielleicht braucht sie auch eine Kollegin.', by: 'maker' },
+        { text: 'Ich habe keine Zeile programmiert. Und trotzdem lernen jetzt Kinder mit meiner App.', by: 'maker' },
         { text: 'Kostenlos, ohne Konto. Probier’s einfach aus.', cta: true },
         { text: 'Übrigens: Dein KI-Assistent kann auch Tutor sein, wenn du mit einer App lernst. Wie das geht, zeigt der nächste Film.', next: true },
       ],

@@ -1,11 +1,20 @@
-# The session behind the film "Eine App bauen lassen"
+# What is real in the film "Eine App bauen lassen"
 
-The chat scene (`stage/chat.html`) and the app in `stage/englisch-zeiten/` come from this session. It is the log of what
-was really done, with the tooling of lernapps.net (`@lernapps/tooling` 0.26.0, from npm, 2026-12-10), in a scratch
-folder. Nothing was published: no GitHub repository, no listing, no pull request, no push of the app.
+Three parts, kept apart:
 
-Who did what: the assistant was Claude Code. The creator (an English teacher) was **played**: the answers below are
-short, plausible words written for the film, not the words of a teacher.
+1. **The chat about the Typonaut is invented.** The owner asked for a rough conversation "wie der Typonaut entstanden
+   ist". It is not the log of a session. The film marks it: "Stimmen: KI · Chat nachgestellt".
+2. **The Typonaut is real.** It is an app of the owner's own, in the catalog (https://lernapps.net/apps/typonaut/) and live at
+   https://lernapps.net/apps/start/typonaut/. The film plays it live: the shoot clicks START and types the words that
+   fly by (it reads each word from the page, presses the keys with a short pause, and sends the key events for ö, ä, ü
+   that a US keyboard layout cannot press). The apps of the first scene (Kniffel-Trainer, "Mathe: Arithmetik",
+   Naturwunder-Quiz) are live and used by the shoot as well.
+3. **The adaptation is a real session** with the tooling of lernapps.net: the part "Nicht bei null" shows the app that
+   this session built (`stage/englisch-zeiten/`), logged below. The teacher in it was played.
+
+Nothing was published: no GitHub repository, no listing, no pull request, no push of the adapted app.
+
+Below: the log of the real session (part 3).
 
 ## The start of a new app (tried, not carried on)
 
@@ -82,12 +91,13 @@ holds the MP3 files of dictations and would be 2 MB more; the three pages the fi
 
 ## What the film shortens or stages
 
-- The chat shows 12 steps of about 70 steps of the plan; two of them tell the check's warning and its fix in one line each.
-- The played teacher's words are written for the film; the three wishes are shown as the assistant's one proposal.
-- The chat window is a neutral picture of any assistant (`stage/chat.html`), not the interface that was used.
-- The sentence to the assistant is worded for the film; the session started from the guide's "Change a published app"
-  section.
-- The film types one answer into the new open task; the app's reaction is its real one (it does not judge the
-  sentences: the learner ticks points and reads the model solution).
-- The original app is the live one on lernapps.net; the adapted one runs from `stage/englisch-zeiten/`, built by the
-  session (without audio files).
+- The whole Typonaut conversation is invented (see the top). Its sentence to the assistant is the one on /apps/build/,
+  shortened to its first lines.
+- The film shows only the adapted app's new open task (one typed answer, the app's real reaction: points to tick, then the
+  model solution) and the new page. The two other changes of the session are not shown: the film neither shows nor
+  mentions the chapter that was taken out.
+- The teacher of the adapted app, her wishes and her checkpoint answers were played.
+- The Typonaut round is played by the shoot, not by a child: the words are typed correctly and quickly (a few seconds
+  of a round), so the score climbs.
+- The chat window is a neutral picture of any assistant (`stage/chat.html`).
+- The adapted app runs from `stage/englisch-zeiten/`, built by the session (without audio files).
