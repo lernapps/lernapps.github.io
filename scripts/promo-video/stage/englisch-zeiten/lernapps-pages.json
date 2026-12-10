@@ -1,0 +1,173 @@
+{
+  "format": 1,
+  "strand": "englisch/grammatik",
+  "recapSkip": true,
+  "pages": [
+    {
+      "path": "immer-oder-jetzt/das-brauchst-du/",
+      "title": "Das brauchst du hier",
+      "recap": "englisch/personalpronomen"
+    },
+    {
+      "path": "immer-oder-jetzt/to-be/",
+      "title": "Wer bist du? Das Verb be",
+      "competencies": [
+        "to-be"
+      ]
+    },
+    {
+      "path": "immer-oder-jetzt/have-got/",
+      "title": "Was hast du? have got und has got",
+      "competencies": [
+        "have-got"
+      ]
+    },
+    {
+      "path": "immer-oder-jetzt/simple-present/",
+      "title": "Was du immer tust: das simple present",
+      "competencies": [
+        "simple-present"
+      ]
+    },
+    {
+      "path": "immer-oder-jetzt/haeufigkeit/",
+      "title": "Wie oft? Von always bis never",
+      "competencies": [
+        "adverbien-haeufigkeit"
+      ]
+    },
+    {
+      "path": "immer-oder-jetzt/haeufigkeit-zeitangaben/",
+      "title": "Wie oft pro Woche? Once, twice, three times",
+      "competencies": [
+        "adverbien-haeufigkeit"
+      ]
+    },
+    {
+      "path": "immer-oder-jetzt/present-progressive/",
+      "title": "Was gerade passiert: das present progressive",
+      "competencies": [
+        "present-progressive"
+      ]
+    },
+    {
+      "path": "immer-oder-jetzt/simple-oder-progressive/",
+      "title": "Punktreihe oder Welle?",
+      "competencies": [
+        "simple-oder-progressive"
+      ]
+    },
+    {
+      "path": "gestern-und-schon/simple-past/",
+      "title": "Was gestern war: das simple past",
+      "competencies": [
+        "simple-past"
+      ]
+    },
+    {
+      "path": "gestern-und-schon/unregelmaessig/",
+      "title": "Verben mit drei Formen: sing – sang – sung",
+      "competencies": [
+        "unregelmaessige-verben"
+      ]
+    },
+    {
+      "path": "gestern-und-schon/present-perfect/",
+      "title": "Was schon passiert ist: das present perfect",
+      "competencies": [
+        "present-perfect"
+      ]
+    },
+    {
+      "path": "morgen-und-spaeter/will/",
+      "title": "Was morgen wird: das will-future",
+      "competencies": [
+        "will-future"
+      ]
+    },
+    {
+      "path": "morgen-und-spaeter/going-to/",
+      "title": "Was du vorhast: going to",
+      "competencies": [
+        "going-to"
+      ]
+    },
+    {
+      "path": "morgen-und-spaeter/will-oder-going-to/",
+      "title": "Will oder going to: Pfeil oder Punkt?",
+      "competencies": [
+        "will-oder-going-to"
+      ]
+    },
+    {
+      "path": "erzaehlen/past-progressive/",
+      "title": "Was gerade im Gang war: das past progressive",
+      "competencies": [
+        "past-progressive"
+      ]
+    },
+    {
+      "path": "erzaehlen/past-perfect/",
+      "title": "Was schon vorher geschehen war: das past perfect",
+      "competencies": [
+        "past-perfect"
+      ]
+    },
+    {
+      "path": "erzaehlen/zeitenfolge-temporalsaetze/",
+      "title": "Wann passiert was? when, after, before, as soon as",
+      "competencies": [
+        "zeitenfolge-temporalsaetze"
+      ]
+    },
+    {
+      "path": "erzaehlen/present-perfect-oder-simple-past/",
+      "title": "Punkt oder Bogen? present perfect oder simple past",
+      "competencies": [
+        "present-perfect-oder-simple-past"
+      ]
+    },
+    {
+      "path": "dauer/since-for/",
+      "title": "Seit wann und wie lange: since und for",
+      "competencies": [
+        "since-for"
+      ]
+    },
+    {
+      "path": "dauer/present-perfect-progressive/",
+      "title": "Was bis jetzt andauert: das present perfect progressive",
+      "competencies": [
+        "present-perfect-progressive"
+      ]
+    },
+    {
+      "path": "dauer/dynamic-stative/",
+      "title": "Verben ohne Welle: Zustandsverben",
+      "competencies": [
+        "dynamic-stative"
+      ]
+    },
+    {
+      "path": "ueberblick/past-perfect-progressive/",
+      "title": "Wie lange es schon dauerte: das past perfect progressive",
+      "competencies": [
+        "past-perfect-progressive"
+      ]
+    },
+    {
+      "path": "ueberblick/used-to/",
+      "title": "Was früher war: used to",
+      "competencies": [
+        "used-to"
+      ]
+    },
+    {
+      "path": "ueberblick/zeiten-ueberblick/",
+      "title": "Welche Zeit passt? Alle Zeiten im Überblick",
+      "competencies": [
+        "zeiten-ueberblick"
+      ]
+    }
+  ]
+}
