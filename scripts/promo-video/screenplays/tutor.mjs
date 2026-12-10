@@ -1,9 +1,9 @@
-// The film about the tutor, for learners: a schoolgirl, a maths test tomorrow, one exercise she cannot solve. She uses
-// the button "Hilfe" of the app, her AI assistant asks instead of telling, and she solves the exercise herself, in the
+// The film about the tutor, for learners: a schoolboy, a maths test tomorrow, one exercise he cannot solve. He uses
+// the button "Hilfe" of the app, his AI assistant asks instead of telling, and he solves the exercise herself, in the
 // app. It shows the way, not the website: the live exercise of "Mathe: Stochastik" with its real messages, what the
 // app copies for the assistant, a chat after the log of a real session (stage/tutor-session.md), and the pages that
 // say what the tutor gets and that lernapps.net contains no AI.
-// The figure is a schoolgirl (voice "student" in voices.mjs); the narrator speaks where the platform's part is
+// The figure is a schoolboy (voice "student" in voices.mjs); the narrator speaks where the platform's part is
 // explained and at the end. The sentences of the screenplay are the owner's editor's: do not reword them.
 export default {
   title: 'Festhängen? Dein Tutor fragt nach.',
@@ -13,7 +13,7 @@ export default {
     chat: { dir: 'scripts/promo-video/stage', label: 'Dein KI-Assistent' },
   },
   take: [
-    // She enters a wrong answer to the urn exercise (3 blue of 13 balls; she divides by the 10 others) and the app
+    // He enters a wrong answer to the urn exercise (3 blue of 13 balls; he divides by the 10 others) and the app
     // answers with its real message for that mistake.
     { scene: 'festhaengen', layout: 'phone', kicker: 'Festhängen', title: 'Falsch. Und [[warum]]?',
       still: { phone: 'scripts/promo-video/stills/katalog-wahrscheinlichkeit-phone.webp' }, url: 'lernapps.net/apps/start/mathe-stochastik/zufall/laplace/' },
@@ -52,7 +52,7 @@ export default {
     { chat: 'agent', text: 'Genau, 13 stimmt. Teile jetzt die 3 blauen durch die 13 und runde auf zwei Nachkommastellen. Tippe es dann in die App ein.', hold: 1 },
     { say: 'Das ist kein Zufall. Er gibt Hinweise und keine Lösungen, weil es so für ihn aufgeschrieben ist: Seite für Seite, von jemandem, der das Fach kennt.', after: 'actions' },
 
-    // Back on the phone, in the same page: she calculates again, and the app says "Richtig!".
+    // Back on the phone, in the same page: he calculates again, and the app says "Richtig!".
     { scene: 'selbst-geloest', layout: 'phone', kicker: 'Selbst gelöst', title: 'Gelöst wird [[in der App]].',
       still: { phone: 'scripts/promo-video/stills/katalog-wahrscheinlichkeit-phone.webp' }, url: 'lernapps.net/apps/start/mathe-stochastik/zufall/laplace/' },
     { say: 'Zurück in der App rechne ich noch einmal. Diesmal stimmt es. Und das Beste: Ich bin selbst darauf gekommen.', by: 'student' },
