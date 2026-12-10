@@ -13,12 +13,13 @@
     desktop: { desktop: { x: 370, y: 222, w: 1180 } },
     phone: { phone: { x: 772, y: 216, w: 376 } },
     both: { desktop: { x: 72, y: 222, w: 1180 }, phone: { x: 1400, y: 232, w: 376 } },
-    // A classroom: the desktop is the projector, and three learners hold a phone.
-    class: { desktop: { x: 48, y: 250, w: 800 }, phone: { x: 890, y: 262, w: 312 }, phone2: { x: 1232, y: 226, w: 312 }, phone3: { x: 1574, y: 276, w: 312 } },
+    // A classroom: the desktop is the projector, and three learners hold a tablet.
+    class: { desktop: { x: 48, y: 262, w: 760 }, tablet: { x: 850, y: 270, w: 326 }, tablet2: { x: 1204, y: 232, w: 326 }, tablet3: { x: 1558, y: 284, w: 326 } },
   };
-  const ORDER = ['desktop', 'phone', 'phone2', 'phone3'];
-  // The second and third phone show what the phone camera filmed, a moment later: not everyone is equally fast.
-  const COPIES = { phone2: { of: 'phone', delay: 0.7 }, phone3: { of: 'phone', delay: 1.5 } };
+  const ORDER = ['desktop', 'phone', 'tablet', 'tablet2', 'tablet3'];
+  // The second and third tablet show what the tablet camera filmed, a moment later: not everyone is equally fast.
+  const COPIES = { tablet2: { of: 'tablet', delay: 0.7 }, tablet3: { of: 'tablet', delay: 1.5 } };
+  const held = kind => kind !== 'desktop'; // a device in a hand: a frame around the picture, no address bar
   const MOVE = 0.9; // seconds that the windows take to move to a new layout
 
   const $ = id => document.getElementById(id);
@@ -65,11 +66,11 @@
       if (!cam || (copy && !D.footage.scenes.some(s => LAYOUTS[s.layout] && LAYOUTS[s.layout][name]))) continue;
       const el = document.createElement('div');
       el.className = `window ${kind}`;
-      const edge = kind === 'phone' ? EDGE : 0;
+      const edge = held(kind) ? EDGE : 0;
       el.style.width = `${cam.width + 2 * edge}px`;
-      el.innerHTML = `<div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="label"></span></div><img width="${cam.width}" height="${cam.height}" alt=""><div class="loading" style="top:${kind === 'phone' ? 0 : BAR}px;left:0;width:${cam.width}px;height:${cam.height}px"><i></i></div>`;
+      el.innerHTML = `<div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="label"></span></div><img width="${cam.width}" height="${cam.height}" alt=""><div class="loading" style="top:${held(kind) ? 0 : BAR}px;left:0;width:${cam.width}px;height:${cam.height}px"><i></i></div>`;
       $('windows').appendChild(el);
-      win[name] = { el, cam, kind, delay: copy ? copy.delay : 0, img: el.querySelector('img'), veil: el.querySelector('.loading'), label: el.querySelector('.label'), shown: '', top: kind === 'phone' ? EDGE : BAR, left: edge, native: { w: cam.width + 2 * edge, h: cam.height + (kind === 'phone' ? 2 * EDGE : BAR) } };
+      win[name] = { el, cam, kind, delay: copy ? copy.delay : 0, img: el.querySelector('img'), veil: el.querySelector('.loading'), label: el.querySelector('.label'), shown: '', top: held(kind) ? EDGE : BAR, left: edge, native: { w: cam.width + 2 * edge, h: cam.height + (held(kind) ? 2 * EDGE : BAR) } };
     }
 
     $('hook').innerHTML = D.film.intro.hook.map(l => `<div>${marked(l)}</div>`).join('');

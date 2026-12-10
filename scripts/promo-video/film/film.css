@@ -23,6 +23,8 @@ html, body { margin: 0; background: #060a14; }
 .window .label { flex: 1; margin: 0 60px 0 18px; padding: 4px 14px; border-radius: 8px; background: #fff; font: 14px var(--sans); color: #475569; overflow: hidden; text-overflow: ellipsis; }
 .window.phone { border-radius: 44px; border: 10px solid #0b1220; box-shadow: 0 0 0 2px #475569, 0 40px 90px rgba(0,0,0,0.55); }
 .window.phone .bar { display: none; }
+.window.tablet { border-radius: 30px; border: 10px solid #0b1220; box-shadow: 0 0 0 2px #475569, 0 40px 90px rgba(0,0,0,0.55); }
+.window.tablet .bar { display: none; }
 
 #headline { position: absolute; left: 72px; top: 48px; width: 1500px; }
 #kicker { font: 700 18px var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--mark); }

@@ -13,10 +13,11 @@ export const REPO = path.resolve(TOOL, '..', '..');
 export const CAMERAS = {
   desktop: { width: 1280, height: 800, scale: 1.5 },
   phone: { width: 390, height: 780, scale: 2 },
+  tablet: { width: 600, height: 800, scale: 2 }, // upright, as learners hold it in class
 };
 // Which cameras a layout shows. The first one is the camera of a beat that names none.
-// "class" is a classroom: the desktop as the projector and the phone three times, as the learners' devices.
-export const LAYOUTS = { desktop: ['desktop'], phone: ['phone'], both: ['desktop', 'phone'], class: ['desktop', 'phone'] };
+// "class" is a classroom: the desktop as the projector and the tablet three times, as the learners' devices.
+export const LAYOUTS = { desktop: ['desktop'], phone: ['phone'], both: ['desktop', 'phone'], class: ['desktop', 'tablet'] };
 
 // chat: what happens in the chat with an assistant (stage/chat.html): { chat: 'you' | 'agent' | 'step' | 'attach', text }.
 const ACTIONS = ['browse', 'click', 'fill', 'scroll', 'press', 'chat'];

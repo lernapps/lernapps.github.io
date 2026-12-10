@@ -130,7 +130,7 @@ for (const cam of Object.keys(footage.cameras)) {
   const c = CAMERAS[cam];
   const context = await browser.newContext({
     viewport: { width: c.width, height: c.height }, deviceScaleFactor: c.scale, locale: sp.lang === 'en' ? 'en-GB' : 'de-DE',
-    colorScheme: 'light', reducedMotion: 'no-preference', ...(cam === 'phone' ? { isMobile: true, hasTouch: true } : {}),
+    colorScheme: 'light', reducedMotion: 'no-preference', ...(cam !== 'desktop' ? { isMobile: true, hasTouch: true } : {}),
   });
   pages[cam] = await context.newPage();
   await pages[cam].setContent('<body style="background:#fff"></body>');
