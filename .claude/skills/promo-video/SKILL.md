@@ -42,7 +42,12 @@ account. Each film carries this message with its own aspect; none is a tour of t
     Übung.").
 13. **The figure is capable and honest.** Not helpless: "Natürlich kann ich Prozentrechnung, aber wie man das gut
     erklärt, weiß ich nicht unbedingt. Und gerade habe ich auch keine Zeit, wenn ich ehrlich bin."
-14. **Ask what the person would really ask.** "Muss ich mich da irgendwo anmelden oder irgendwelche Daten abgeben?",
+14. **Name what this audience cares about.** Parents care about research, didactics and ways to practise, less
+    about accessibility. Do not recite the platform's list; pick from it.
+15. **No lists of nouns in speech.** "Recherche, Didaktik, Barrierefreiheit: …" was sleepy. A question with its
+    answer has melody: "Wie man recherchiert, gut erklärt und richtig üben lässt? Das haben wir ihm schon
+    aufgeschrieben!"
+16. **Ask what the person would really ask.** "Muss ich mich da irgendwo anmelden oder irgendwelche Daten abgeben?",
     not an abstract "Was macht die App mit meinem Kind?". Leave out what nobody asked (who built it, where photos go).
 12. **Show the way, not pages.** Someone searches, a class solves a real exercise (wrong, then right), an assistant
     builds, the result is used. Scrolling over a page is no scene.
@@ -67,8 +72,11 @@ account. Each film carries this message with its own aspect; none is a tour of t
 - Voices the owner has chosen: Jessica `cgSgspJ2msm6clMCkdW9` (teacher), Will `bIHbv24MWmeRgasZH58o` (narrator),
   Eric `cjVigY5qzO86Huf0OWal` (father). The key cannot list voices; a sample is a direct call of the text-to-speech
   address with a voice id.
-- The narrator is spoken in one take, speed 0.92. A darker voice needed treble and pause marks, and both gave
-  artefacts: choose a voice that is bright by itself, do not repair one.
+- All voices are set lively (little stability, much style; see `voices.mjs`): a calm narrator and a calm father
+  were "schlafmützig". The speed setting of ElevenLabs barely changes the length; the liveliness comes from
+  stability and style.
+- The pace of the picture is brisk (`lib/schedule.mjs`: short pauses, a hold counts 70 %). A slower film was tiring.
+- Choose a voice that is bright by itself. A darker one needed treble and pause marks, and both gave artefacts.
 - "lernapps.net" is given to the voice as "Lern-Äpps Punkt Net" (`say` in `voices.mjs`); picture and subtitles keep
   the written form.
 - One piece of music under all films (plucked guitar, marimba), quieter under the voices. The file is not in the

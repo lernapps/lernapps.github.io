@@ -53,7 +53,7 @@ export default {
     { chat: 'step', text: 'liest die Fotos der Arbeitsblätter' },
     { chat: 'step', text: 'rechnet alle Aufgaben nach' },
     { chat: 'agent', text: 'Mein Vorschlag: vier kurze Seiten in der Reihenfolge der Arbeitsblätter. Gleiche Aufgabentypen, eigene Zahlen. Passt das so?' },
-    { say: 'Recherche, Didaktik, Barrierefreiheit: Wie das geht, haben wir ihm aufgeschrieben. Du musst nicht wissen, wie man es gut erklärt.', after: 'actions' },
+    { say: 'Wie man recherchiert, gut erklärt und richtig üben lässt? Das haben wir ihm schon aufgeschrieben! Du musst das alles nicht wissen.', after: 'actions' },
     { chat: 'you', text: 'Ja, passt so. Eigene Zahlen sind gut, dann lernt sie nicht nur die Lösungen auswendig.' },
     { chat: 'step', text: 'baut vier Seiten mit Aufgaben' },
     { chat: 'step', text: 'lernapps check: ok, 23 rules, no findings' },
