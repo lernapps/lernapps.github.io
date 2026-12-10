@@ -35,15 +35,17 @@ test('every film has a still picture, chapters in order and a text version', () 
   }
 });
 
+// The built pages: without _site/ (npm run build first) these tests are skipped, as in home.test.mjs.
+const skip = fs.existsSync(new URL('../_site/index.html', import.meta.url)) ? false : 'run npm run build first';
 for (const root of ['', 'en/']) {
   const lang = root ? 'en' : 'de';
-  test(`films (${lang}): each page shows its films`, () => {
+  test(`films (${lang}): each page shows its films`, { skip }, () => {
     // Home: one film per role, the tutor and the makers. A role page: its film, and the makers' film where it has a part "build".
     const expected = { '': 5, 'teachers/': 2, 'parents/': 2, 'students/': 1, 'tutor/': 1, 'features/': 1, 'join/': 1 };
     for (const [path, n] of Object.entries(expected)) assert.equal(count(page(root + path), /<figure class="film/g), n, `${root + path || '/'}: films`);
   });
 
-  test(`films (${lang}): a film says what it is, loads nothing before a click and works without JavaScript`, () => {
+  test(`films (${lang}): a film says what it is, loads nothing before a click and works without JavaScript`, { skip }, () => {
     const html = page(root);
     assert.equal(count(html, /<video/g), 0, 'no video element in the HTML');
     for (const fig of html.match(/<figure class="film[\s\S]*?<\/figure>/g)) {
