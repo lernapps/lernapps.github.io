@@ -2,6 +2,8 @@
 
 Reply as per ISO 24495
 
+Write German texts for people as Wolf Schneider taught: short sentences, strong verbs, concrete words, no filler.
+
 If a message is ambiguous, ask before calling `whats_next`. Then state assumptions and tradeoffs, and say if a simpler approach exists.
 
 # Process
