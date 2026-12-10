@@ -44,7 +44,7 @@ export default {
     { scroll: 0 },
     { click: 'Mit einem KI-Tutor lernen', hold: 0.4 },
     { list: 'css=select.explainer-tutor-select', hold: 1.6 },
-    { say: 'An meiner Aufgabe erscheint jetzt ein Knopf: Warum? Er startet meinen KI-Assistenten in einem neuen Tab. Der weiß gleich, wo ich bin.', by: 'student', gap: 0.2 },
+    { say: 'An meiner Aufgabe erscheint jetzt ein neuer Knopf. Er startet meinen KI-Assistenten in einem neuen Tab. Der weiß gleich, wo ich bin.', by: 'student', gap: 0.2 },
     { pick: 'css=select.explainer-tutor-select', value: 'Claude' },
     { click: 'Einschalten' },
     { scroll: 'css=#laplace-urne', hold: 0.8 },
