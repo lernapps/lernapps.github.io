@@ -1,0 +1,46 @@
+{#-
+  A film of the site (src/_data/films.js, made by scripts/promo-video/). Set before the include:
+    filmName      the name of the screenplay
+    filmChapters  true: the chapters under the film
+    filmText      true: the text version (what the narrator says), folded
+    filmSmall     true: a smaller play button and title, for a film beside other content
+  Without JavaScript the play button is a link to the video file, and a chapter a link into it (#t=seconds). film.js
+  plays the film in its place, with subtitles. Nothing of the video loads before a click. A film that is not published
+  yet shows its still picture and says that it follows; its chapters are then text, not links.
+  A film is in one language. On a page in another language its title and its text carry lang, and the tag says so.
+-#}
+{%- set f = films[filmName] -%}
+{%- set FT = l.t.film -%}
+{%- set foreign = f.lang != l.code -%}
+<figure class="film{% if filmSmall %} film-sm{% endif %}" data-film="{{ filmName }}">
+  <div class="film-stage">
+    <img src="{{ f.poster | own }}" alt="" width="1280" height="720" loading="lazy">
+    {%- if f.video %}
+    <a class="film-play" href="{{ f.video | own }}" data-film-play{% if f.vtt %} data-vtt="{{ f.vtt | own }}"{% endif %} data-lang="{{ f.lang }}" data-captions="{{ FT.captions }}">
+      <span class="film-btn" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>
+      <span class="sr-only">{{ FT.play }}:</span>
+    {%- else %}
+    <div class="film-play">
+      <span class="film-soon">{{ FT.soon }}</span>
+    {%- endif %}
+      <span class="film-cap"><span class="film-tag">{{ FT.tag }} · {{ f.length }}{% if foreign %} · {{ FT.inLang[f.lang] }}{% endif %}</span><span class="film-title"{% if foreign %} lang="{{ f.lang }}"{% endif %}>{{ f.title }}</span></span>
+    {% if f.video %}</a>{% else %}</div>{% endif %}
+  </div>
+  {%- if filmChapters and f.video %}
+  <ol class="film-chapters" aria-label="{{ FT.chapters }}"{% if foreign %} lang="{{ f.lang }}"{% endif %}>
+    {%- for c in f.chapters %}
+    <li>{% if f.video %}<a href="{{ f.video | own }}#t={{ c.t }}" data-film-t="{{ c.t }}">{% else %}<span>{% endif %}<b>{{ c.time }}</b> {{ c.label }}{% if f.video %}</a>{% else %}</span>{% endif %}</li>
+    {%- endfor %}
+  </ol>
+  {%- endif %}
+  {%- if filmText and f.video %}
+  <details class="film-text">
+    <summary>{{ FT.text }}</summary>
+    <div{% if foreign %} lang="{{ f.lang }}"{% endif %}>
+      {%- for p in f.transcript %}
+      <p>{% if p.title %}<b>{{ p.title }}</b> {% endif %}{{ p.text }}</p>
+      {%- endfor %}
+    </div>
+  </details>
+  {%- endif %}
+</figure>
