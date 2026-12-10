@@ -41,16 +41,18 @@ export default {
     { scene: 'tutor-dazu', layout: 'desktop', kicker: 'Tutor dazuschalten', title: 'Ich schalte meinen [[Tutor]] dazu.', sub: 'Mit dem KI-Assistenten, den ich schon habe.',
       still: { desktop: STILL }, url: 'lernapps.net/apps/start/mathe-stochastik/zufall/laplace/' },
     { say: 'Also schalte ich meinen eigenen KI-Tutor dazu.', by: 'student' },
-    { scroll: 0 },
-    { click: 'Mit einem KI-Tutor lernen', hold: 0.4 },
-    { list: 'css=select.explainer-tutor-select', hold: 1.6 },
-    { say: 'An meiner Aufgabe erscheint jetzt ein neuer Knopf.', by: 'student', gap: 0.2 },
-    { pick: 'css=select.explainer-tutor-select', value: 'Claude' },
-    { click: 'Einschalten' },
-    { scroll: 'css=#laplace-urne', hold: 0.8 },
+    { scroll: 0, hold: 0.1 },
+    { click: 'Mit einem KI-Tutor lernen', hold: 0.2 },
+    { say: 'Das ist einfach der KI-Assistent, den ich sowieso benutze.', by: 'student', after: 'actions' },
+    { list: 'css=select.explainer-tutor-select', hold: 0.7 },
+    { pick: 'css=select.explainer-tutor-select', value: 'Claude', hold: 0.2 },
+    { click: 'Einschalten', hold: 0.2 },
+    { scroll: 'css=#laplace-urne', hold: 0.2 },
+    // Only now, with the exercise in the picture again, he speaks of the button.
+    { say: 'An meiner Aufgabe erscheint jetzt ein neuer Knopf.', by: 'student', after: 'actions' },
+    { say: 'Ein Klick an der Aufgabe sagt meinem KI-Assistenten, woran ich hänge.', by: 'student', gap: 0.2 },
     // One click: the app opens the assistant with the message in it (its new tab is closed by the shoot, never filmed).
-    { say: 'Ein Klick an der Aufgabe sagt meinem KI-Assistenten, woran ich hänge.', by: 'student' },
-    { click: 'css=#laplace-urne .explainer-help', hold: 2.2 },
+    { click: 'css=#laplace-urne .explainer-help', after: 'speech', hold: 0.5 },
 
     // The chat after the log of a real session; the first message is what the app passes on with one click (not typed).
     { scene: 'tutor-fragt', layout: 'desktop', note: 'Stimmen: KI · Chat nachgestellt nach einer echten Sitzung', kicker: 'Der Tutor fragt nach', title: 'Er rechnet nicht [[für mich]].',
@@ -95,7 +97,7 @@ export default {
       ],
       label: 'Probier es aus auf',
       link: 'lernapps.net',
-      next: { kicker: 'Nächster Film', title: 'Eine App [[bauen]] lassen', hold: 5 },
+      next: { kicker: 'Nächster Film', title: 'Eine App [[bauen]] lassen', hold: 3 },
     },
   },
 };
