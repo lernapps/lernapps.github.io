@@ -9,11 +9,15 @@ export default {
   // Two voices, chosen by the owner from samples. The narrator is the voice of lernapps.net in every film: he says
   // what the platform does and invites. The figure tells her own story in the first person (a sentence with
   // by: 'figure'). One voice per scene; they do not alternate sentence by sentence.
-  // Each voice has its own settings: the narrator calm and a little slower, the figure lively (less stable, more style).
-  narrator: { id: 'bIHbv24MWmeRgasZH58o', name: 'Will', settings: { stability: 0.45, similarity_boost: 0.8, style: 0.25, use_speaker_boost: true, speed: 0.92 } },
+  // Each voice has its own settings. All are lively (little stability, much style): a calm narrator was sleepy.
+  narrator: { id: 'bIHbv24MWmeRgasZH58o', name: 'Will', settings: { stability: 0.2, similarity_boost: 0.8, style: 0.75, use_speaker_boost: true, speed: 1.08 } },
   figure: { id: 'cgSgspJ2msm6clMCkdW9', name: 'Jessica', settings: { stability: 0.3, similarity_boost: 0.75, style: 0.45, use_speaker_boost: true } },
+  // The figure of the film for parents: a father. The owner chose the voice from samples. A screenplay names any
+  // voice of this file with by: '<key>'.
+  parent: { id: 'cjVigY5qzO86Huf0OWal', name: 'Eric', settings: { stability: 0.15, similarity_boost: 0.75, style: 0.8, use_speaker_boost: true, speed: 1.12 } },
   // How the voice gets a name that it would speak badly as written: [written, spoken].
-  say: [['lernapps.net', 'Lern-Äpps Punkt Net']],
+  // Capitals stress a word: the voice gets "DICH", the picture keeps "dich".
+  say: [['lernapps.net', 'Lern-Äpps Punkt Net'], ['eine App für dich bleiben', 'eine App für DICH bleiben']],
   // One piece under all films: plucked guitar and marimba, made with ElevenLabs Music. The file is not in the
   // repository: it lies in the release "promo-videos" (publish.sh uploads it, fetch.mjs --music gets it).
   music: { file: 'music/bed.mp3', level: 0.3, fadeIn: 1.5, fadeOut: 3.5, duck: { threshold: 0.02, ratio: 8, attack: 60, release: 900 } },

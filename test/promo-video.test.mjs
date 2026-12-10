@@ -2,7 +2,7 @@
 // subtitles. And every screenplay in scripts/promo-video/screenplays/ must be valid.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { schedule } from '../scripts/promo-video/lib/schedule.mjs';
+import { schedule, HOLD } from '../scripts/promo-video/lib/schedule.mjs';
 import { problems, time, chapters, transcript, names, load } from '../scripts/promo-video/lib/screenplay.mjs';
 import { vtt, guess } from '../scripts/promo-video/lib/voice.mjs';
 
@@ -21,10 +21,10 @@ test('the clock: an action starts with the sentence before it, a scene when both
   const t = take();
   const end = schedule(t, () => 2);
   assert.equal(t[0].at, 0);
-  assert.equal(t[1].at, 0.45);
-  assert.equal(t[2].at, 0.95, 'the page opens half a second into the sentence');
+  assert.equal(t[1].at, 0.4);
+  assert.equal(t[2].at, 0.9, 'the page opens half a second into the sentence');
   assert.ok(t[3].at >= t[2].at + 1.6, 'one action after the other');
-  assert.ok(t[4].at >= t[3].at + 1.3 + 1, 'the scene waits for the click and its hold');
+  assert.ok(t[4].at >= t[3].at + 1.3 + 1 * HOLD, 'the scene waits for the click and the kept share of its hold');
   assert.ok(t[5].at > t[4].at);
   assert.ok(end > t[6].at + 1.6);
   for (let i = 1; i < t.length; i++) assert.ok(t[i].at >= t[i - 1].at, `beat ${i} is not before beat ${i - 1}`);
@@ -41,7 +41,7 @@ test('the clock: a longer sentence moves everything after it', () => {
 test('the clock: "after" makes a sentence wait for the actions and an action for the speech', () => {
   const t = [{ scene: 'a' }, { browse: '/', hold: 3 }, { say: 'Jetzt.', after: 'actions' }, { click: 'x', after: 'speech' }];
   schedule(t, () => 2);
-  assert.ok(t[2].at >= t[1].at + 1.6 + 3);
+  assert.ok(t[2].at >= t[1].at + 1.6 + 3 * HOLD);
   assert.ok(t[3].at >= t[2].at + 2);
 });
 
