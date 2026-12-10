@@ -15,6 +15,9 @@ export default {
   // The figure of the film for parents: a father. The owner chose the voice from samples. A screenplay names any
   // voice of this file with by: '<key>'.
   parent: { id: 'cjVigY5qzO86Huf0OWal', name: 'Eric', settings: { stability: 0.15, similarity_boost: 0.75, style: 0.8, use_speaker_boost: true, speed: 1.12 } },
+  // The figure of the film about building: a teacher who adapts an app (first-person). PROVISIONAL: Sarah, chosen
+  // without hearing it; the owner picks from the samples (Sarah, Matilda, Laura, Alice) and the id changes here.
+  maker: { id: 'EXAVITQu4vr4xnSDxMaL', name: 'Sarah', settings: { stability: 0.2, similarity_boost: 0.75, style: 0.7, use_speaker_boost: true } },
   // How the voice gets a name that it would speak badly as written: [written, spoken].
   // Capitals stress a word: the voice gets "DICH", the picture keeps "dich".
   say: [['lernapps.net', 'Lern-Äpps Punkt Net'], ['eine App für dich bleiben', 'eine App für DICH bleiben']],
