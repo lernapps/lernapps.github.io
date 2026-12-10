@@ -52,6 +52,26 @@ account. Each film carries this message with its own aspect; none is a tour of t
 12. **Show the way, not pages.** Someone searches, a class solves a real exercise (wrong, then right), an assistant
     builds, the result is used. Scrolling over a page is no scene.
 
+## The German of the films
+
+Good German as Wolf Schneider teaches it. The owner's editor revises every text by these rules before it is spoken:
+
+- **Main things in main clauses.** One thought, one sentence. No nested clauses; a subordinate clause follows its
+  main clause, it does not sit inside it.
+- **Verbs, not nouns.** "Die App sagt ihr, was falsch war", not "Rückmeldung auf typische Fehler". No words on
+  -ung, -heit, -keit where a verb can do the work.
+- **Concrete, short, everyday words.** "hilft jedem einzeln", not "unterstützt individuell". No foreign word where
+  a German one says it; no "dieser", "welcher", "erfolgen", "ermöglichen".
+- **Active voice, and a person who acts.** "Wir verteilen sie", not "Um die Verteilung kümmern wir uns".
+- **No filler.** Cut "eigentlich", "irgendwie", "sozusagen", "im Grunde"; keep a filler only where the figure would
+  truly say it.
+- **What belongs together stays together.** At most a few words between subject and verb, between the halves of a
+  verb, between article and noun. No chains of prepositions ("von der Homepage von …").
+- **Whole sentences, not fragments.** Short is good; a row of verbless scraps is not. Vary the length: a short
+  sentence after two longer ones lands.
+- **For the ear.** The text is heard once. Read it aloud in your head: no word the listener has to spell, the
+  important word at the end of the sentence.
+
 ## Shape of a film
 
 - Hook (the occasion, in the figure's words) → scenes of the way → the platform's part → end.
