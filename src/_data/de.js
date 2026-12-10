@@ -16,8 +16,8 @@ export default {
     // stärksten Motivatoren (Plattform-Design, E2), die übrigen auf der Seite der Rolle. Eine leise Zeile spricht alle
     // an, die schon mit einem Coding-Agenten gearbeitet haben: Sie können eine eigene App bauen.
     hero: {
-      headline: "Sinnvolle Apps, die etwas bei[[bringen]].",
-      subtitle: "Gemacht von Lehrkräften und Eltern, für alle. Kostenlos im Browser, ohne Konto.",
+      headline: "Apps, die etwas bei[[bringen]].",
+      subtitle: "Gemacht von Lehrkräften und Eltern, für alle. Du nutzt sie gratis im Browser, ohne Konto.",
       pick: "Ich bin …",
       roles: [
         {
@@ -25,8 +25,8 @@ export default {
           value: "Apps, mit denen deine Schüler selbst lernen.",
           points: [
             "Du findest in Minuten eine App zu Fach und Klassenstufe, auch für die Vertretung.",
-            "Lass deine Schüler ausprobieren und üben, jeden mit sofortiger Rückmeldung.",
-            "Du gibst keine Daten deiner Schüler heraus: kein Konto, keine Werbung, kein Tracking.",
+            "Deine Schüler probieren und üben, und jeder sieht sofort, was stimmt.",
+            "Du gibst keine Schülerdaten weiter: kein Konto, keine Werbung, kein Tracking.",
           ],
           actions: [{ label: "App-Katalog", href: "/apps/" }],
           more: "Mehr für Lehrkräfte", moreHref: "/teachers/",
@@ -35,7 +35,7 @@ export default {
           id: "parents", tab: "Ich bin Mutter oder Vater", tabShort: "Eltern",
           value: "Hilfe für dein Kind, wo du nicht weiterkommst.",
           points: [
-            "Du findest eine App, die deinem Kind Schritt für Schritt erklärt, was es gerade lernt.",
+            "Du findest eine App, die deinem Kind den Stoff Schritt für Schritt erklärt.",
             "Fotografier vor der Klassenarbeit das Arbeitsblatt: Dein KI-Assistent macht daraus eine Übung.",
             "Du zahlst nichts, auch später nicht: keine Werbung, kein Abo, keine Anmeldung.",
           ],
@@ -48,7 +48,7 @@ export default {
           points: [
             "Such dein Thema und lass es dir Schritt für Schritt erklären.",
             "Üb vor der Arbeit genau den Stoff, der drankommt.",
-            "Du bekommst Tipps von deiner KI, auch der kostenlosen, bis du es selbst schaffst.",
+            "Deine KI gibt dir Tipps, auch die kostenlose, bis du es allein schaffst.",
             "Probier dich aus: kein Konto, keine Note, keiner schaut zu.",
           ],
           actions: [{ label: "App-Katalog", href: "/apps/" }, { label: "Für eine Arbeit üben", href: "/practice/" }],
@@ -56,7 +56,7 @@ export default {
         },
       ],
       maker: {
-        text: "Du hast schon mal mit einem Coding-Agenten gearbeitet? Dann kannst du deine eigene Lern-App bauen. Unsere Grundgerüste und Anleitungen geben ihm, was er braucht, und die App bleibt deine.",
+        text: "Du hast schon mal mit einem Coding-Agenten gearbeitet? Dann baust du deine eigene Lern-App. Unsere Grundgerüste und Anleitungen geben ihm, was er braucht. Die App bleibt deine.",
         link: "Eine App bauen",
         href: "/apps/build/",
       },
@@ -71,9 +71,9 @@ export default {
       moreHref: "/apps/",
       apps: [
         { id: "mathe-arithmetik", dark: true, title: "Prozentrechnung", field: "Mathematik", line: "Mathe Schritt für Schritt erklärt, mit Bild und Aufgaben.", href: "/apps/mathe-arithmetik/", altDesktop: "Prozentrechnung am Computer: Aufgabe zum Prozentsatz mit Rechnung und Balkenbild", altPhone: "Prozentrechnung am Handy: Rechnung und Balkenbild" },
-        { id: "kniffel-trainer", title: "Kniffel-Trainer", field: "Mathematik", line: "Wahrscheinlichkeit spielerisch verstehen beim Kniffeln.", href: "/apps/kniffel-trainer/", altDesktop: "Kniffel-Trainer am Computer: Würfel und Kniffelblock im Erklärmodus", altPhone: "Kniffel-Trainer am Handy: Würfel und Kniffelblock" },
-        { id: "textcheck", dark: true, title: "Textcheck", field: "Deutsch", line: "Aufmerksam lesen: Fehler im Text finden.", href: "/apps/textcheck/", altDesktop: "Textcheck am Computer: Text über Pyramiden mit einem markierten Wort", altPhone: "Textcheck am Handy: Text über Pyramiden mit einem markierten Wort" },
-        { id: "naturwunder-quiz", dark: true, title: "Naturwunder-Quiz", field: "Erdkunde", line: "Erdkunde-Quiz mit einer Erklärung zu jeder Antwort.", href: "/apps/naturwunder-quiz/", altDesktop: "Naturwunder-Quiz am Computer: Frage zur Höhe des Mount Everest mit Foto", altPhone: "Naturwunder-Quiz am Handy: Frage zur Höhe des Mount Everest mit Foto" },
+        { id: "kniffel-trainer", title: "Kniffel-Trainer", field: "Mathematik", line: "Beim Kniffeln verstehst du Wahrscheinlichkeit.", href: "/apps/kniffel-trainer/", altDesktop: "Kniffel-Trainer am Computer: Würfel und Kniffelblock im Erklärmodus", altPhone: "Kniffel-Trainer am Handy: Würfel und Kniffelblock" },
+        { id: "textcheck", dark: true, title: "Textcheck", field: "Deutsch", line: "Lies genau und finde die Fehler im Text.", href: "/apps/textcheck/", altDesktop: "Textcheck am Computer: Text über Pyramiden mit einem markierten Wort", altPhone: "Textcheck am Handy: Text über Pyramiden mit einem markierten Wort" },
+        { id: "naturwunder-quiz", dark: true, title: "Naturwunder-Quiz", field: "Erdkunde", line: "Zu jeder Antwort gibt es eine Erklärung.", href: "/apps/naturwunder-quiz/", altDesktop: "Naturwunder-Quiz am Computer: Frage zur Höhe des Mount Everest mit Foto", altPhone: "Naturwunder-Quiz am Handy: Frage zur Höhe des Mount Everest mit Foto" },
       ],
     },
 
@@ -81,7 +81,7 @@ export default {
     ki: {
       id: "ki",
       heading: "Dein eigener [[Tutor]].",
-      text: "Jede Erklär-App gibt deinem KI-Assistenten die Aufgabe. Er begleitet dich geduldig, und lernapps.net erfährt nichts davon.",
+      text: "Jede Erklär-App sagt deinem KI-Assistenten, was er erklären soll. Er hilft geduldig, und lernapps.net erfährt nichts davon.",
       cta: "So funktioniert der Tutor",
       ctaHref: "/tutor/",
     },
@@ -90,9 +90,9 @@ export default {
     maker: {
       id: "mitmachen",
       heading: "Du bringst die [[Idee]]. Wir bringen das Fundament.",
-      you: { title: "Du", text: "Idee, Fachwissen, Erfahrung aus Klasse und Küchentisch." },
-      we: { title: "Wir", text: "Grundgerüste, Methodik, Werkzeuge zum Bauen, Prüfen und Eintragen." },
-      note: "Dein KI-Assistent hilft beim Bauen, und die App bleibt deine.",
+      you: { title: "Du", text: "Du kennst dein Fach und siehst, was fehlt." },
+      we: { title: "Wir", text: "Wie man gut erklärt und barrierefrei baut, haben wir aufgeschrieben. Wir verteilen deine App und halten sie aktuell." },
+      note: "Dein KI-Assistent hilft beim Bauen. Was du für deine Klasse oder deinen Küchentisch baust, kann jeder nutzen.",
       cta: "Eine App bauen",
       ctaHref: "/apps/build/",
       link: "Was die Apps können",
@@ -104,7 +104,7 @@ export default {
       heading: "Noch eine Plattform? Diese gehört [[keiner Firma]].",
       points: [
         { title: "Niemand verdient daran", text: "Kein Abo, keine Werbung, kein Datenverkauf." },
-        { title: "Ein Ort zum Austausch", text: "Rückmeldung und Danke kommen bei den Machern an." },
+        { title: "Danke kommt an", text: "Wer baut, liest dein Danke und deine Rückmeldung." },
         { title: "Offen", text: "Regeln, Plan und Quellcode sind öffentlich." },
       ],
       link: "Alle Prinzipien",
@@ -114,8 +114,8 @@ export default {
     founder: {
       people: [
         { quote: "Es fehlt nicht an Tablets und WLAN. Es fehlt ein Ökosystem, das gute Ideen dorthin bringt, wo sie gebraucht werden.", signature: "Oliver Jägle", role: "Gründer von lernapps.net", image: "/media/oliver-jaegle.webp" },
-        { quote: "Die App übt, die KI erklärt. Und beide halten sich an den Lehrplan.", signature: "Ralf D. Müller", role: "Erschaffer der ersten Lern\u2011App", image: "/media/ralf-mueller.webp" },
-        { quote: "Als frischgebackener Papa will ich die Zukunft des Lernens schon heute mitgestalten, nicht erst, wenn mein Kind in die Schule kommt.", signature: "Maximilian Mai", role: "lernapps.net Botschafter", image: "/media/maximilian-mai.webp" },
+        { quote: "Die App übt, die KI erklärt. Und beide halten sich an den Lehrplan.", signature: "Ralf D. Müller", role: "Baute die erste Lern\u2011App", image: "/media/ralf-mueller.webp" },
+        { quote: "Als frischgebackener Papa will ich die Zukunft des Lernens schon heute mitgestalten, nicht erst, wenn mein Kind in die Schule kommt.", signature: "Maximilian Mai", role: "Botschafter von lernapps.net", image: "/media/maximilian-mai.webp" },
       ],
       link: "Mehr über uns",
       linkHref: "/about/",
