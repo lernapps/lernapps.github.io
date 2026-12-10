@@ -103,12 +103,26 @@ export default {
 - A click is the visible name of a link or a button, a text on the page, or `css=` and a selector.
 - `npm test` checks the form of every screenplay.
 
+More than pages of the site:
+
+- `layout: 'class'` is a classroom: the desktop as the projector and three tablets (camera `tablet`) that show the
+  same shoot a moment apart.
+- `places` names folders of the repository that the shoot serves, with the address the film shows:
+  `places: { chat: { dir: 'scripts/promo-video/stage', label: 'Dein KI-Assistent' } }`, then `{ browse: 'chat:/chat.html' }`.
+- `stage/chat.html` is the chat with an assistant: `{ chat: 'attach' | 'you' | 'agent' | 'step', text }`.
+- `{ fill: …, text: …, clear: true }` types over what a field holds.
+- A sentence names its voice with `by: 'figure'`; without it the narrator speaks. Also in `intro.say` and `outro.say`.
+- `film.note` is a quiet line at the bottom of the picture; a scene can set its own `note`.
+- In `outro.say`, `cta: true` marks the sentence that brings the call to action and `next: true` the one that opens
+  the outlook `outro.next: { kicker, title, hold }`, a card after the end.
+- What a film must say and how it is made with the owner: the skill `.claude/skills/promo-video/`.
+
 `PROMO_VIDEO_BASE` names the site to film. The default is `https://lernapps.net`. `local` films the site built in
 `_site/`, which has the pages of this repository only (not the catalog and not the apps).
 
 ## The voice
 
-The narrator is a voice of ElevenLabs (`screenplays/voices.mjs`). Every spoken sentence is one MP3 file in `voices/`,
+The films have two voices of ElevenLabs (`screenplays/voices.mjs`): a narrator and a figure, each with its own settings. `say` there lists how a name is spoken ("lernapps.net"). The music (`music` there) is one file in `music/`, not in the repository: `publish.sh` puts it into the release, `node fetch.mjs --music` gets it. Every spoken sentence is one MP3 file in `voices/`,
 named after its voice and its text. So a changed sentence gets a new clip, and an unchanged one is never made twice.
 The clips are committed: nobody needs a key to make the films as they are.
 
