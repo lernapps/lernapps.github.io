@@ -20,21 +20,21 @@ export default {
     app: { dir: 'scripts/promo-video/stage/englisch-zeiten', label: 'Zeiten auf dem Zeitstrahl, angepasst' },
   },
   take: [
-    // Three apps of the catalog, each in use: a game, an explainer, a quiz.
-    { scene: 'idee', layout: 'desktop', kicker: 'Deine Idee', title: 'Du hast das [[Konzept]].', sub: 'Ob Spiel, Erklärung oder Quiz.',
+    // The catalog is full already: explainers along the curriculum, quizzes. Her idea, a game, was missing.
+    { scene: 'idee', layout: 'desktop', kicker: 'Deine Idee', title: 'Viele Apps gibt es schon. [[Deine]] fehlt noch.', sub: 'Erklären, abfragen, spielen.',
       still: { desktop: 'scripts/promo-video/stills/katalog-desktop.webp' }, url: 'lernapps.net/apps/' },
-    { say: 'Was es werden soll, bestimmst du: ein Spiel, eine Erklärung Schritt für Schritt oder einfach ein Quiz.', by: 'maker' },
-    { browse: '/apps/start/kniffel-trainer/app/#spielen' },
-    { click: 'css=button:has-text("Obere Hälfte")' },
-    { click: 'css=button:text-is("Würfeln")', hold: 0.6 },
+    { browse: '/apps/' },
+    { say: 'Im Katalog gibt es schon eine ganze Menge Apps: viele Erklär-Apps, die sich am Lehrplan orientieren, und auch Quizze.', by: 'maker' },
+    { scroll: 'Oder wähle ein Fach', hold: 1 },
+    { scroll: 'css=#alle', hold: 1 },
     { browse: '/apps/start/mathe-arithmetik/prozent/prozentwert/?prozentwert-rechnen=47&prozentwert-mwst=19&prozentwert-aufgabe=56' },
     { scroll: 'css=#prozentwert-streifen', hold: 0.4 },
     { click: 'der Prozentsatz' },
-    { click: 'Prüfen', hold: 1.2 },
-    { say: 'All das haben Lehrer und Eltern hier schon gebaut. Meine Idee fehlte noch.', by: 'maker' },
+    { click: 'Prüfen', hold: 1 },
     { browse: '/apps/start/naturwunder-quiz/?seed=2&n=25' },
+    { say: 'Aber ich wollte das Zehnfingerschreiben nicht nur erklären. Die Kinder sollten es im Spiel erleben.', by: 'maker' },
     { click: 'css=label:has-text("Vietnam")' },
-    { click: 'Prüfen', hold: 1.2 },
+    { click: 'Prüfen', hold: 1 },
 
     // The page with the sentence for the assistant, then the chat: invented, a rough "how the Typonaut came to be".
     { scene: 'assistent', layout: 'desktop', note: 'Stimmen: KI · Chat nachgestellt', kicker: 'Dein KI-Assistent baut', title: 'Ein Satz, und dein KI-Assistent [[legt los]].', sub: 'Du entscheidest. Er baut.',
@@ -66,6 +66,16 @@ export default {
     { play: 'css=.comet', seconds: 6 },
     { say: 'Sie gehört mir. Und will ich etwas ändern, sage ich es einfach meinem KI-Assistenten.', by: 'maker' },
 
+    // What the platform does after the building: the page "App bauen", then the Typonaut in the catalog.
+    { scene: 'raus', layout: 'desktop', kicker: 'Raus in die Welt', title: 'Deine App finden [[andere]].', sub: 'Verteilen und aktuell halten: Das machen wir.',
+      still: { desktop: 'scripts/promo-video/stills/bauen-desktop.webp' }, url: 'lernapps.net/apps/typonaut/' },
+    { browse: '/apps/build/' },
+    { scroll: 'Und dann: raus in die Welt', hold: 1 },
+    { say: 'Ist deine App fertig, nehmen wir sie in den Katalog auf. Wir verteilen sie und halten sie aktuell.' },
+    { browse: '/apps/typonaut/', hold: 1 },
+    // Her story closes here; what follows is an afterthought.
+    { say: 'Ich habe keine Zeile programmiert. Und trotzdem lernen jetzt Kinder mit meiner App.', by: 'maker' },
+
     // One need not start from zero: the adapted app of the real session (stage/englisch-zeiten/).
     { scene: 'nicht-bei-null', layout: 'desktop', kicker: 'Nicht bei null', title: 'Du musst nicht bei [[null]] anfangen.', sub: 'Passt eine App fast, lass sie anpassen.',
       still: { desktop: 'scripts/promo-video/stills/serie-app-desktop.webp' }, url: 'Zeiten auf dem Zeitstrahl, angepasst' },
@@ -80,14 +90,6 @@ export default {
     { browse: 'app:/immer-oder-jetzt/haeufigkeit-zeitangaben/' },
     { click: '2. Einmal, zweimal, dreimal', hold: 1.2 },
     { say: 'Deine Verbesserung kannst du einbringen. Dann haben alle etwas davon.' },
-
-    // What the platform does after the building: the page "App bauen", then the Typonaut in the catalog.
-    { scene: 'raus', layout: 'desktop', kicker: 'Raus in die Welt', title: 'Deine App finden [[andere]].', sub: 'Verteilen und aktuell halten: Das machen wir.',
-      still: { desktop: 'scripts/promo-video/stills/bauen-desktop.webp' }, url: 'lernapps.net/apps/typonaut/' },
-    { browse: '/apps/build/' },
-    { scroll: 'Und dann: raus in die Welt', hold: 1 },
-    { say: 'Ist deine App fertig, nehmen wir sie in den Katalog auf. Wir verteilen sie und halten sie aktuell.' },
-    { browse: '/apps/typonaut/', hold: 1.5 },
   ],
   film: {
     posterAt: 62,
@@ -96,16 +98,15 @@ export default {
     intro: {
       hook: ['Ich hatte eine Idee.', 'Aber programmieren kann ich nicht.', '[[Kein Problem]].'],
       say: [
-        { text: 'Meine Schüler sollten endlich mit zehn Fingern tippen lernen. Als Spiel, das hatte ich genau vor Augen. Nur vom Programmieren verstehe ich nichts.', by: 'maker' },
+        { text: 'Meine Schüler sollten endlich mit zehn Fingern tippen lernen. Nur vom Programmieren verstehe ich nichts.', by: 'maker' },
         { text: 'Das war kein Problem.', by: 'maker' },
       ],
       tagline: 'Deine Idee. Dein KI-Assistent.',
     },
-    // The end closes her story, the narrator invites, after a pause the outlook on the film about the tutor.
+    // Her story has closed before the adapting; here the narrator invites, after a pause the outlook on the film about the tutor.
     outro: {
       claim: ['Deine Idee.', 'Dein KI-Assistent.', '[[Für alle]].'],
       say: [
-        { text: 'Ich habe keine Zeile programmiert. Und trotzdem lernen jetzt Kinder mit meiner App.', by: 'maker' },
         { text: 'Kostenlos, ohne Konto. Probier’s einfach aus.', cta: true },
         { text: 'Übrigens: Dein KI-Assistent kann auch Tutor sein, wenn du mit einer App lernst. Wie das geht, zeigt der nächste Film.', next: true },
       ],
