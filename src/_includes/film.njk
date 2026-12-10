@@ -26,14 +26,14 @@
       <span class="film-cap"><span class="film-tag">{{ FT.tag }} · {{ f.length }}{% if foreign %} · {{ FT.inLang[f.lang] }}{% endif %}</span><span class="film-title"{% if foreign %} lang="{{ f.lang }}"{% endif %}>{{ f.title }}</span></span>
     {% if f.video %}</a>{% else %}</div>{% endif %}
   </div>
-  {%- if filmChapters %}
+  {%- if filmChapters and f.video %}
   <ol class="film-chapters" aria-label="{{ FT.chapters }}"{% if foreign %} lang="{{ f.lang }}"{% endif %}>
     {%- for c in f.chapters %}
     <li>{% if f.video %}<a href="{{ f.video | own }}#t={{ c.t }}" data-film-t="{{ c.t }}">{% else %}<span>{% endif %}<b>{{ c.time }}</b> {{ c.label }}{% if f.video %}</a>{% else %}</span>{% endif %}</li>
     {%- endfor %}
   </ol>
   {%- endif %}
-  {%- if filmText %}
+  {%- if filmText and f.video %}
   <details class="film-text">
     <summary>{{ FT.text }}</summary>
     <div{% if foreign %} lang="{{ f.lang }}"{% endif %}>

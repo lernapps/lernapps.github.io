@@ -86,7 +86,7 @@
           {%- for it in G.items %}
           {%- set chapterId = FP.chapters[loop.index0] if part[0] == 'use' else null %}
           <li class="flex flex-col gap-3 rounded-2xl border border-slate-300 bg-white p-5 sm:p-6 text-slate-700">
-            {%- if chapterId %}
+            {%- if chapterId and F.video %}
             {%- for c in F.chapters %}{% if c.id == chapterId %}
             {% if F.video %}<a class="film-jump" href="{{ F.video | own }}#t={{ c.t }}" data-film-for="{{ F.name }}" data-film-t="{{ c.t }}">{% else %}<span class="film-jump">{% endif %}<span class="sr-only">{{ l.t.film.tag }}</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> <b>{{ l.t.film.from }} {{ c.time }}</b>{% if F.video %}</a>{% else %}</span>{% endif %}
             {%- endif %}{% endfor %}

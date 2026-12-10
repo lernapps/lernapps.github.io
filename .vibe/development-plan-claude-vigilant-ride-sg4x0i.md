@@ -79,7 +79,8 @@ Gefilmt wird erst, nachdem der Nutzer die Vorschau der Seiten gesehen hat.
 - [x] Schluss neu, wie mit dem Nutzer abgestimmt: Abschluss der Geschichte (Jessica), Einladung (Will), nach einer Pause der Ausblick auf den nächsten Film auf eigener Tafel (für den Endbildschirm auf YouTube).
 - [x] Musik: gezupfte Gitarre und Marimba (ElevenLabs Music), ein Stück für alle Filme, unter den Stimmen leiser. Die Datei liegt nicht im Repository, sondern kommt wie die Videos ins Release. Laut Nutzer braucht Musik keine KI-Kennzeichnung; der Hinweis im Bild heißt jetzt „Stimmen: KI · Apps und Abläufe echt“.
 - [x] Vierte Fassung des Lehrkräfte-Films vom Nutzer gutgeheißen (10.12.). Die Prinzipien stehen als Skill in `.claude/skills/promo-video/`.
-- [ ] Ausblick am Filmende korrigieren: Der nächste Film ist der Film zum Bauen (Anpassen ist ein Teil davon), nicht ein eigener Film zum Anpassen. Tafel und Wills Satz ändern, neu schneiden (kein neuer Dreh).
+- [x] Ausblick am Filmende korrigiert: „Nächster Film: Eine App bauen lassen“; Will nennt Anpassen und Bauen.
+- [x] Für die vier noch nicht neu gemachten Filme zeigen die Seiten nur das Standbild und „Film folgt“, ohne Kapitel und Textfassung.
 - [ ] Die vier anderen Filme nach dem Skill neu schreiben (Eltern, Schüler, Tutor, App bauen mit Anpassen); je Drehbuch als Dokument, Hörprobe, dann Dreh. Für Eltern und Schüler je eine Figurenstimme wählen lassen.
 - [ ] Seitentexte an die Botschaft anpassen (Startseite zuerst).
 - [ ] Veröffentlichen erst nach Freigabe: Videos und Musik ins Release `promo-videos`; Entwurfs-PR #154 zeigt bis dahin „Film folgt“.

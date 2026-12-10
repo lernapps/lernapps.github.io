@@ -92,11 +92,11 @@ export default {
       say: [
         { text: 'Zehn Minuten. Die Stunde steht. Und beim nächsten Mal hat vielleicht schon eine Kollegin etwas davon.', by: 'figure' },
         { text: 'Kostenlos, ohne Konto. Probier’s einfach aus.', cta: true },
-        { text: 'Übrigens: Eine App passt fast, aber nicht ganz? Lass sie anpassen. Wie das geht, zeigt der nächste Film.', next: true },
+        { text: 'Übrigens: Eine App passt fast, aber nicht ganz? Lass sie anpassen. Oder bau gleich eine eigene. Wie das geht, zeigt der nächste Film.', next: true },
       ],
       label: 'Fang an auf',
       link: 'lernapps.net',
-      next: { kicker: 'Nächster Film', title: 'Eine App [[anpassen]] lassen', hold: 5 },
+      next: { kicker: 'Nächster Film', title: 'Eine App [[bauen]] lassen', hold: 5 },
     },
   },
 };
