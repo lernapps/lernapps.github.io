@@ -144,7 +144,7 @@ export default {
       },
       crumb: "Für Lehrkräfte",
       headline: "Apps, mit denen deine Schüler [[selbst lernen]].",
-      subtitle: "Kleine Apps zum Ausprobieren und Üben, gemacht von Kolleginnen und Kollegen. Im Browser, ohne Konto, auf den Geräten, die deine Schule hat.",
+      subtitle: "Kleine Apps zum Ausprobieren und Üben, gebaut von Kolleginnen und Kollegen. Sie laufen im Browser, ohne Konto, auf Geräten deiner Schule.",
       primary: "App-Katalog", primaryHref: "/apps/",
       partHints: { use: "Für die nächste Stunde", build: "Aus deinem Material" },
       use: {
@@ -154,16 +154,16 @@ export default {
           { title: "Du übernimmst kurzfristig eine Klasse, vielleicht fachfremd", text: "Wähle Fach, Thema und Klasse. Die Apps erklären selbst, was zu tun ist, auch wenn es nicht dein Fach ist.", points: ["Per Link, QR-Code oder Beamer in die Klasse", "Läuft auf Tablet, Laptop und Handy"], link: "Katalog durchsuchen", href: "/apps/" },
           { title: "Für die nächste Stunde fehlt eine passende Übung", text: "Dein KI-Assistent macht aus deinem Material eine Übungs-App, genau zu deinem Stoff. Sie läuft für eine Weile unter lernapps.net, ohne dass du etwas veröffentlichst.", link: "Eine Übung machen lassen", href: "/practice/" },
           { title: "Deine Klasse soll selbst etwas tun", text: "In den Apps probieren die Kinder aus, entscheiden und üben. Sie sehen sofort, ob es stimmt, statt nur zuzuschauen.", link: "Beispiel: aufmerksam lesen mit dem Textcheck", href: "/apps/textcheck/" },
-          { title: "Datenschutz ist hier kein Thema", text: "Die Apps sammeln keine Daten. So fällt es dir leicht, sie einzusetzen. Für alle Apps gilt eine Datenschutzerklärung, die du deiner Schulleitung weitergeben kannst.", points: ["Kein Konto, keine Cookies, kein Tracking", "Nichts geht ohne Klick an Dritte; was eine App lädt, wird geprüft"], link: "Datenschutzerklärung für die Schule", href: "/privacy/" },
-          { title: "Einige Kinder brauchen gerade dich", text: "Die App begleitet die Klasse beim Üben, jedes Kind in seinem Tempo und mit Rückmeldung. So hast du die Hände frei für die Kinder, die besondere Aufmerksamkeit brauchen." },
-          { title: "Du planst ein Fach über mehrere Wochen", text: "Eine Serie bündelt die Apps eines Fachs von Klasse 5 bis 10. Die Reihenfolge folgt dem Aufbau des Stoffs: Du siehst, was vorher sitzen sollte und was danach passt.", link: "Beispiel: die Serie Millbrook für Englisch", href: "/apps/series/millbrook/" },
+          { title: "Datenschutz ist hier kein Thema", text: "Die Apps sammeln keine Daten. Darum kannst du sie leicht einsetzen. Für alle Apps gilt eine Datenschutzerklärung, die du deiner Schulleitung weitergeben kannst.", points: ["Kein Konto, keine Cookies, kein Tracking", "Nichts geht ohne Klick an Dritte; was eine App lädt, wird geprüft"], link: "Datenschutzerklärung für die Schule", href: "/privacy/" },
+          { title: "Einige Kinder brauchen gerade dich", text: "Die App lässt jedes Kind in seinem Tempo üben und sagt ihm, ob es stimmt. So hast du die Hände frei für die Kinder, die besondere Aufmerksamkeit brauchen." },
+          { title: "Du planst ein Fach über mehrere Wochen", text: "Eine Serie bündelt die Apps eines Fachs von Klasse 5 bis 10. Die Apps folgen dem Aufbau des Stoffs: Du siehst, was vorher sitzen sollte und was danach passt.", link: "Beispiel: die Serie Millbrook für Englisch", href: "/apps/series/millbrook/" },
         ],
       },
       build: {
         heading: "Eine App für andere bauen",
         lead: "Dein KI-Assistent baut, du bringst Stoff und Erfahrung. Andere Klassen lernen mit, und die App bleibt deine.",
         items: [
-          { title: "Du willst dein Material digital machen", text: "Wähle die Inhalte, die digital am meisten gewinnen. Nach und nach entsteht dein eigener digitaler Bestand, den auch andere Klassen nutzen können.", points: ["Selbstkontrolle: Die Kinder sehen selbst, ob es stimmt", "Interaktivität: ausprobieren, verschieben, entscheiden", "KI-Tutor: begleitet bei der Aufgabe, mit Hinweisen statt Lösungen"], link: "Eine App bauen", href: "/apps/build/" },
+          { title: "Du willst dein Material digital machen", text: "Wähle die Inhalte, die digital am meisten gewinnen. Nach und nach entsteht deine eigene digitale Sammlung, die auch andere Klassen nutzen können.", points: ["Selbstkontrolle: Die Kinder sehen selbst, ob es stimmt", "Interaktivität: ausprobieren, verschieben, entscheiden", "KI-Tutor: begleitet bei der Aufgabe, mit Hinweisen statt Lösungen"], link: "Eine App bauen", href: "/apps/build/" },
         ],
       },
       thanks: { heading: "Hat es geholfen? Sag Danke.", text: "lernapps.net ist kostenlos. Auf der Seite jeder App im Katalog sagst du nach der Stunde mit einem Klick Danke. So erfahren die, die sie gemacht haben, dass sie hilft." },
@@ -176,7 +176,7 @@ export default {
       },
       crumb: "Für Eltern",
       headline: "Hilfe für dein Kind, wo du [[nicht weiterkommst]].",
-      subtitle: "Kleine Apps, die erklären und üben lassen, gemacht von Lehrkräften und Eltern. Kostenlos im Browser, ohne Konto.",
+      subtitle: "Lehrkräfte und Eltern bauen kleine Apps zum Erklären und Üben. Du nutzt sie kostenlos im Browser, ohne Konto.",
       primary: "App-Katalog", primaryHref: "/apps/",
       partHints: { use: "Für dein Kind, auch vor der Arbeit", build: "Aus deinem Wissen" },
       use: {
@@ -192,9 +192,9 @@ export default {
       },
       build: {
         heading: "Eine App für andere bauen",
-        lead: "Mit deinem KI-Assistenten, auch ohne Programmierkenntnisse. Viele Kinder lernen mit, und die App bleibt deine.",
+        lead: "Dein KI-Assistent baut, du musst nicht programmieren. Viele Kinder lernen mit, und die App bleibt deine.",
         items: [
-          { title: "Du kannst etwas gut und willst es weitergeben", text: "Aus deinem Wissen wird eine App, dort wo sie digital am meisten gewinnt: Die Kinder kontrollieren sich selbst, probieren aus oder fragen einen KI-Tutor. Viele Kinder lernen damit, nicht nur deins, und du erfährst, dass sie geholfen hat.", link: "Eine App bauen", href: "/apps/build/" },
+          { title: "Du kannst etwas gut und willst es weitergeben", text: "Aus deinem Wissen wird eine App. Digital bringt es am meisten, wenn die Kinder sich selbst prüfen, ausprobieren oder einen KI-Tutor fragen. Viele Kinder lernen damit, nicht nur deins, und du erfährst, dass sie geholfen hat.", link: "Eine App bauen", href: "/apps/build/" },
         ],
       },
       thanks: { heading: "Hat es geholfen? Sag Danke.", text: "lernapps.net ist kostenlos. Auf der Seite jeder App im Katalog sagst du mit einem Klick Danke. So erfahren die, die sie gemacht haben, dass sie hilft." },
@@ -230,11 +230,11 @@ export default {
   features: {
     meta: {
       title: "Features — lernapps.net",
-      description: "Was die Apps können, was du beim Bauen bekommst, und was lernapps.net einzigartig macht: ohne Server, ohne Firma, ohne Datensammeln, mit GitHub als kostenlosem Rückgrat.",
+      description: "Was die Apps können, was du beim Bauen bekommst, und wie lernapps.net anders gebaut ist: ohne Server, ohne Firma, ohne Datensammeln, mit GitHub als kostenlosem Rückgrat.",
     },
     hero: {
       headline: "Was lernapps ausmacht",
-      subtitle: "Für alle, die Apps einsetzen. Für alle, die Apps bauen. Und was die Plattform dahinter einzigartig macht.",
+      subtitle: "Für alle, die Apps einsetzen. Für alle, die Apps bauen. Und wie die Plattform dahinter anders gebaut ist.",
       jump: [
         { label: "Für Nutzer", href: "#nutzer" },
         { label: "Für Entwickler", href: "#entwickler" },
@@ -279,7 +279,7 @@ export default {
           how: "Man lernt, indem man etwas tut: spielen, trainieren, ausprobieren.",
           alt: "Textcheck: ein Text über Pyramiden mit einem markierten Wort",
           points: [
-            "Man lernt nebenbei, indem man etwas spielerisch macht.",
+            "Man lernt nebenbei, während man spielt.",
             "Wendet Wissen im Alltag an, etwa Wahrscheinlichkeit beim Würfelspiel.",
           ],
           examples: [{ label: "Textcheck", href: "/apps/textcheck/" }, { label: "Kniffel-Trainer", href: "/apps/kniffel-trainer/" }],
@@ -302,7 +302,7 @@ export default {
       id: "entwickler",
       kicker: "Für Entwicklerinnen und Entwickler",
       heading: "Was du beim Bauen bekommst",
-      intro: "Du bringst die Idee und den Inhalt. lernapps.net gibt dir Grundgerüste, Werkzeuge und Anleitungen für deinen KI-Assistenten. Und es sagt offen, was du einhältst, wenn du eine App beiträgst.",
+      intro: "Du bringst die Idee und den Inhalt. lernapps.net gibt dir Grundgerüste, Werkzeuge und Anleitungen für deinen KI-Assistenten. Und es sagt offen, welche Regeln für deine App gelten.",
       blocks: [
         {
           id: "stack",
@@ -321,8 +321,8 @@ export default {
             "Du veröffentlichst die App in deinem eigenen Repository, unter deiner eigenen Adresse.",
             "Du reichst sie ein: als Pull Request an lernapps/apps, ohne GitHub auch per Formular oder E-Mail. Einreichen kann jeder.",
             "Eine automatische Prüfung öffnet die App wie Lernende und vergleicht sie mit dem Eintrag: Lassen sich alle Themen öffnen, stimmen die Angaben?",
-            "Geprüft wird gegen die Regeln für jede App. Sie sind Ausschlusskriterien: Wer etwas sammelt, ein Konto verlangt oder Werbung zeigt, kommt nicht in den Katalog. Ein KI-Agent kann die App zusätzlich anhand einer Checkliste begutachten.",
-            "Erfüllt die App die Regeln, wird sie aufgenommen, und lernapps.net liefert eine Kopie von ihr aus. Für eine fertige App dauert das alles zusammen wenige Stunden.",
+            "Die Regeln für jede App entscheiden: Wer etwas sammelt, ein Konto verlangt oder Werbung zeigt, kommt nicht in den Katalog. Ein KI-Agent kann die App zusätzlich anhand einer Checkliste prüfen.",
+            "Erfüllt die App die Regeln, nimmt lernapps.net sie auf und liefert eine Kopie von ihr aus. Für eine fertige App dauert das zusammen wenige Stunden.",
           ],
         },
         {
@@ -347,13 +347,13 @@ export default {
     },
     platform: {
       id: "plattform",
-      kicker: "Was lernapps.net einzigartig macht",
+      kicker: "Wie lernapps.net anders gebaut ist",
       heading: "Entworfen für den einfachen Einsatz",
       intro: "Die meisten Lernplattformen brauchen Server, Konten und ein Geschäftsmodell. lernapps.net ist anders gebaut. Darum kann es kostenlos bleiben.",
       unique: [
         { id: "kosten", icon: "git-branch", title: "GitHub als kostenloses Rückgrat", text: "Darum funktioniert es ohne Geld: Apps und Katalog sind statische Seiten auf GitHub Pages. Ein Eintrag ist ein Pull Request, die Prüfung läuft in GitHub Actions. Es gibt keinen eigenen Server, der Geld kostet." },
-        { id: "daten", icon: "lock", title: "Datenschutz als Feature", text: "Jede App läuft ganz im Browser. Es gibt keinen Server mit Daten, keine Datenbank und keine Konten. Was nicht gesammelt wird, kann auch nicht verloren gehen oder verkauft werden.", link: { label: "Die Datenschutzerklärung", href: "/privacy/" } },
-        { id: "ki", icon: "bot", title: "Lesbar für KI-Assistenten", text: "Jeder Bereich von lernapps.net hat eine llms.txt. So findet ein Assistent die passende App, erklärt die Plattform oder baut selbst eine App. Ohne dass jemand eine Schnittstelle betreiben muss." },
+        { id: "daten", icon: "lock", title: "Datenschutz von Anfang an", text: "Jede App läuft ganz im Browser. Es gibt keinen Server mit Daten, keine Datenbank und keine Konten. Was nicht gesammelt wird, kann auch nicht verloren gehen oder verkauft werden.", link: { label: "Die Datenschutzerklärung", href: "/privacy/" } },
+        { id: "ki", icon: "bot", title: "Lesbar für KI-Assistenten", text: "Jeder Bereich von lernapps.net hat eine llms.txt. So findet ein Assistent die passende App, erklärt die Plattform oder baut selbst eine App. Niemand muss dafür eine Schnittstelle betreiben." },
         { id: "offen", icon: "compass", title: "Offen geplant", text: "Wir haben lernapps.net mit dem Platform Design Toolkit entworfen: wer beteiligt ist, was alle davon haben, was wir als Erstes ausprobieren. Alles ist öffentlich, auch was wir noch nicht wissen." },
       ],
       principles: {
@@ -400,7 +400,7 @@ export default {
       id: "tutor",
       label: "So funktioniert's",
       heading: "Hilfe genau bei deiner Aufgabe",
-      text: "Allgemeine Erklärungen findest du überall. Dein Tutor weiß mehr: Er kann jede Seite der App lesen. Er sieht, welche Aufgabe du gerade machst und was du eingegeben hast. Darum hilft er dir genau an der Stelle, an der du hängst. Geduldig, und wann immer du ihn brauchst.",
+      text: "Allgemeine Erklärungen findest du überall. Dein Tutor weiß mehr: Er kann jede Seite der App lesen. Er sieht, welche Aufgabe du gerade machst und was du eingegeben hast. Darum hilft er dir genau dort, wo du hängst. Er ist geduldig, und du kannst ihn jederzeit fragen.",
       cta: "Selbsteinschätzung ausprobieren",
       ctaHref: "/apps/start/mathe-stochastik/einschaetzung/",
     },
@@ -421,7 +421,7 @@ export default {
       id: "ablauf",
       heading: "So läuft es ab",
       steps: [
-        { title: "Finde heraus, wo du stehst", text: "Mach die Selbsteinschätzung. Danach weißt du für jede Seite, ob du sie schon kannst, noch einmal anschauen oder genau lesen solltest. Das Ergebnis bleibt auf deinem Gerät." },
+        { title: "Finde heraus, wo du stehst", text: "Mach die Selbsteinschätzung. Danach weißt du bei jeder Seite: Das kann ich schon, das schaue ich noch einmal an, das lese ich genau. Das Ergebnis bleibt auf deinem Gerät." },
         { title: "Nimm deinen Assistenten", text: "Claude, ChatGPT, Mistral Vibe oder jeden anderen über „Text kopieren“. Du nutzt das Konto, das du schon hast." },
         { title: "Lass dich führen", text: "Ein Klick gibt deinem Tutor dein Ergebnis. Er schickt dich gezielt zu den Seiten, die noch nicht sitzen. Du musst nicht selbst suchen." },
         { title: "Hol dir Hilfe, wenn es hakt", text: "Falsche Antwort? „Warum?“ gibt dem Tutor die Aufgabe, deine Eingabe und die Meldung der App. So hilft er dir genau dort weiter. „Zurück zum Tutor“ erzählt ihm, was du geschafft hast." },
@@ -434,9 +434,9 @@ export default {
       heading: "Ein Tutor, der dich selbst denken lässt",
       intro: "Ein KI-Assistent verrät dir sonst gern einfach die Lösung. Davon lernst du wenig. Darum gibt die App ihm klare Regeln mit.",
       items: [
-        { icon: "circle-help", title: "Er verrät keine Lösung", text: "Er fragt, was du nicht verstehst, und führt dich mit kurzen Fragen Schritt für Schritt weiter. Den Weg gehst du selbst. Darum bleibt er hängen." },
+        { icon: "circle-help", title: "Er verrät keine Lösung", text: "Er fragt, was du nicht verstehst, und führt dich mit kurzen Fragen Schritt für Schritt weiter. Den Weg gehst du selbst, darum bleibt es hängen." },
         { icon: "book-open", title: "Er hält sich an die App", text: "Er erklärt mit den Seiten und Aufgaben der App, nicht mit erfundenen Beispielen. So passt seine Hilfe zu dem, was du gerade lernst." },
-        { icon: "circle-check", title: "Gelöst wird in der App", text: "Zum Lösen schickt er dich zurück auf die Seite. Dort prüft die App deine Antwort, nicht der Chat." },
+        { icon: "circle-check", title: "Du löst in der App", text: "Zum Lösen schickt er dich zurück auf die Seite. Dort prüft die App deine Antwort, nicht der Chat." },
       ],
     },
     transparency: {
@@ -456,7 +456,7 @@ export default {
       label: "Datenschutz",
       heading: "Ein KI-Tutor und Datenschutz? Wie passt das zusammen?",
       title: "Keine KI in lernapps.net",
-      text: "Auf lernapps.net ist keine KI eingebaut, und wir betreiben keinen Chatbot. Die Apps machen ihre Lerninhalte nur für deinen Assistenten lesbar. Alles Weitere geschieht in deinem Assistenten, bei deinem Anbieter, dem du dort separat zugestimmt hast. lernapps.net erfährt davon nichts.\n\nDie App sendet nichts. Ein Klick gibt dem Assistenten dein Ergebnis und deine Eingaben, den Auftrag kannst du vorher lesen. Das ist freiwillig. Ohne KI geht alles auch.",
+      text: "Auf lernapps.net ist keine KI eingebaut, und wir betreiben keinen Chatbot. Die Apps machen ihre Lerninhalte nur für deinen Assistenten lesbar. Alles Weitere läuft bei deinem Assistenten und seinem Anbieter. Dem hast du dort gesondert zugestimmt. lernapps.net erfährt davon nichts.\n\nDie App sendet nichts. Ein Klick gibt dem Assistenten dein Ergebnis und deine Eingaben. Den Auftrag kannst du vorher lesen. Das ist freiwillig. Ohne KI geht alles auch.",
       link: "Zur Datenschutzerklärung",
       href: "/privacy/#de-ki",
     },
@@ -464,7 +464,7 @@ export default {
       id: "grenzen",
       heading: "Was ein KI-Tutor nicht kann",
       items: [
-        { title: "Menschen ersetzen.", text: "Gemeinsam lernen ist etwas Soziales, und das ist wichtig für uns als Gesellschaft. Ein KI-Assistent ist geduldig und immer da. Kommst du nicht weiter, such dir ruhig auch einen echten Menschen, am besten jemanden, den du magst. Vielleicht schafft ihr es zusammen mit dem KI-Tutor, auch wenn sich der andere gar nicht so genau auskennt." },
+        { title: "Menschen ersetzen.", text: "Gemeinsam lernen ist etwas Soziales, und das ist wichtig für uns als Gesellschaft. Ein KI-Assistent ist geduldig und immer da. Kommst du nicht weiter, such dir ruhig auch einen echten Menschen, am besten jemanden, den du magst. Vielleicht schafft ihr es zusammen mit dem KI-Tutor, auch wenn sich der andere nicht gut auskennt." },
         { title: "Fehlerfrei sein.", text: "KI-Modelle werden immer besser, und auch Menschen machen Fehler. Garantieren kann aber niemand, dass dein Tutor sich nie irrt. Geprüft sind die Seiten der App: Widerspricht dein Tutor einer Seite, gilt die Seite." },
         { title: "Sich an jede Regel halten.", text: "Wir können deinen Assistenten nicht kontrollieren. Die Regeln sind eine Bitte an ihn, keine Garantie." },
         { title: "Unverzichtbar sein.", text: "Du brauchst ihn nicht. Die Seiten, die Übungen und die Rückmeldungen der App („Leider nicht richtig. Zähle zuerst alle möglichen Ergebnisse …“) funktionieren auch ohne Assistent." },
@@ -521,7 +521,7 @@ export default {
       },
       {
         id: "eltern", icon: "house", role: "Wenn du ein Kind beim Lernen begleitest",
-        headline: "Übt zusammen und sagt Danke.",
+        headline: "Üb mit dem Kind, sag Danke.",
         text: "Such eine App zu dem Thema, bei dem dein Kind Hilfe braucht. Hat sie geholfen? Ein Danke zeigt dem, der sie gebaut hat, dass sich seine Arbeit lohnt. Und teil den Link mit anderen Eltern, etwa in der Klassengruppe.",
         cta: "Apps finden", ctaHref: "/apps/",
         ask: "Ich bin Elternteil und suche sichere Lern-Apps für mein Kind. Lies https://lernapps.net/llms.txt und die dort verlinkten Seiten. Erkläre mir in einfachen Worten, was lernapps.net ist, was die Plattform mir als Elternteil bietet und wie sie für Sicherheit sorgt. Wirf auch einen Blick in den Katalog: https://lernapps.net/apps/. Sei ehrlich über die Grenzen.",
@@ -567,7 +567,7 @@ export default {
     },
     sceptics: {
       heading: "„Das funktioniert doch sowieso nicht.“",
-      text: "Vielleicht. Wir wissen es noch nicht. Darum fangen wir klein an: mit wenigen Apps und wenigen Menschen, die sie bauen und einsetzen. Wir haben vorher aufgeschrieben, woran wir merken, ob es klappt. Und woran nicht.\n\nGeplant haben wir lernapps.net mit dem Platform Design Toolkit, einer Methode für den Entwurf von Plattformen. Dort steht, wer beteiligt ist, was alle davon haben und was wir als Erstes ausprobieren. Alles ist öffentlich.",
+      text: "Vielleicht. Wir wissen es noch nicht. Darum fangen wir klein an: mit wenigen Apps und wenigen Menschen, die sie bauen und einsetzen. Wir haben vorher aufgeschrieben, woran wir merken, ob es klappt. Und woran nicht.\n\nGeplant haben wir lernapps.net mit dem Platform Design Toolkit, einer Methode, um Plattformen zu entwerfen. Dort steht, wer beteiligt ist, was alle davon haben und was wir als Erstes ausprobieren. Alles ist öffentlich.",
       links: [
         { label: "Was wir als Erstes ausprobieren", href: "/docs/platform-design/#2-design/d8-mvp.pdt42.md" },
         { label: "Das ganze Plattform-Design", href: "/docs/platform-design/" },
