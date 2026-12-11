@@ -26,6 +26,8 @@ export default async function () {
     films[name] = {
       name,
       title: sp.title,
+      // The title in other languages, for the cards of the pages.
+      titles: Object.fromEntries(Object.entries(tongues).filter(([, say]) => say[sp.title]).map(([lang, say]) => [lang, say[sp.title]])),
       page: sp.page,
       // The film that this one announces at its end (outro.next.film) and the second from which the page links it.
       next: sp.film.outro.next?.film || null,

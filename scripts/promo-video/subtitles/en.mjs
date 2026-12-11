@@ -88,4 +88,9 @@ export default {
   'Das ist deine App.': 'This is your app.',
   'Deine App finden andere.': 'Others find your app.',
   'Du musst nicht bei null anfangen.': 'You need not start from zero.',
+  // The titles of the films, for the cards of the English pages (the picture of a film stays German).
+  'Eine App bauen lassen': 'Have an app built',
+  'Freitag Mathearbeit? Hilfe für zu Hause.': 'Maths test on Friday? Help for home.',
+  'Morgen Vertretung? Probier’s aus.': 'Cover lesson tomorrow? Try it.',
+  'Festhängen? Dein Tutor fragt nach.': 'Stuck? Your tutor asks.',
 };

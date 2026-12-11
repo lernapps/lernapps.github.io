@@ -26,14 +26,14 @@
     <div class="film-play">
       <span class="film-soon">{{ FT.soon }}</span>
     {%- endif %}
-      <span class="film-cap"><span class="film-tag">{{ FT.tag }} · {{ f.length }}{% if foreign %} · {{ FT.inLang[f.lang] }}{% endif %}</span><span class="film-title"{% if foreign %} lang="{{ f.lang }}"{% endif %}>{{ f.title }}</span></span>
+      <span class="film-cap"><span class="film-tag">{{ FT.tag }} · {{ f.length }}{% if foreign %} · {{ FT.inLang[f.lang] }}{% endif %}</span><span class="film-title"{% if foreign and not f.titles[l.code] %} lang="{{ f.lang }}"{% endif %}>{{ f.titles[l.code] or f.title }}</span></span>
     {% if f.video %}</a>{% else %}</div>{% endif %}
   </div>
   {#- The next film: a link under the stage; film.js lays it over the film when the film announces it. -#}
   {%- if n %}
   <a class="film-next" href="{{ ('/' + l.root + n.page.slice(1)) | own }}" data-film-next>
     <img src="{{ n.poster | own }}" alt="" width="1280" height="720" loading="lazy">
-    <span><span class="film-tag">{{ FT.next }} · {{ n.length }}</span><span class="film-next-title"{% if n.lang != l.code %} lang="{{ n.lang }}"{% endif %}>{{ n.title }}</span></span>
+    <span><span class="film-tag">{{ FT.next }} · {{ n.length }}</span><span class="film-next-title"{% if n.lang != l.code and not n.titles[l.code] %} lang="{{ n.lang }}"{% endif %}>{{ n.titles[l.code] or n.title }}</span></span>
   </a>
   {%- endif %}
   {%- if filmChapters and f.video %}
