@@ -270,6 +270,28 @@ for (const b of sp.take) {
       await sel.evaluate(el => { el.size = 0; el.removeAttribute('size'); });
     } else if (b.press) {
       await page.keyboard.press(b.press);
+    } else if (b.play) {
+      // Plays a typing game for b.seconds: types the word that the first element found by b.play shows, then waits for the next one.
+      const end = now() + b.seconds;
+      let last = null;
+      while (now() < end) {
+        const el = page.locator(b.play.replace(/^css=/, '')).first();
+        const word = (await el.innerText({ timeout: 300 }).catch(() => '')).trim();
+        if (word && word !== last) {
+          last = word;
+          for (const c of word) {
+            // A character that is not on a US keyboard (ö, ä, ü, ß) cannot be pressed: send its key event.
+            if (/^[\x20-\x7e]$/.test(c)) await page.keyboard.press(c);
+            else await page.evaluate(k => {
+              const o = { key: k, code: { ö: 'Semicolon', ä: 'Quote', ü: 'BracketLeft', ß: 'Minus' }[k] || '', bubbles: true, cancelable: true };
+              document.dispatchEvent(new KeyboardEvent('keydown', o));
+              document.dispatchEvent(new KeyboardEvent('keyup', o));
+            }, c);
+            await sleep(150);
+          }
+        } else await sleep(80);
+        if (!word) last = null;
+      }
     }
   } catch (e) {
     running = false;

@@ -20,7 +20,7 @@ export const CAMERAS = {
 export const LAYOUTS = { desktop: ['desktop'], phone: ['phone'], both: ['desktop', 'phone'], class: ['desktop', 'tablet'] };
 
 // chat: what happens in the chat with an assistant (stage/chat.html): { chat: 'you' | 'sent' | 'agent' | 'step' | 'attach', text }.
-const ACTIONS = ['browse', 'click', 'fill', 'scroll', 'press', 'chat', 'list', 'pick'];
+const ACTIONS = ['browse', 'click', 'fill', 'scroll', 'press', 'chat', 'list', 'pick', 'play'];
 
 // The names of all screenplays.
 export function names() {

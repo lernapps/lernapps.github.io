@@ -1,56 +1,103 @@
-// The film for makers: from a worksheet to an app in the catalog, with your own AI assistant.
-// The work of the assistant is not filmed: the film shows the pages that guide it (/apps/build/)
-// and the result. Check the clicks with a shoot.
+// The film about building an app of one's own with an AI assistant. The sentences are the owner's, one `say` beat each,
+// so that a single one can be replaced.
+//
+// WHAT IS REAL AND WHAT IS NOT (the film's note says "Chat nachgestellt"):
+// - The figure, a teacher (voice "maker"), is invented. She tells a colleague what she did.
+// - The Typonaut is the OWNER'S OWN app. It is real: it is in the catalog (/apps/typonaut/) and runs live at
+//   /apps/start/typonaut/. The CHAT about how it came to be is INVENTED, a rough conversation made up at the owner's
+//   request ("wie der Typonaut entstanden ist"). It is not the log of a real session.
+// - The apps of the first scene, the pages of lernapps.net and the page /apps/build/ are live and shown in use.
+// - "Nicht bei null": the adapted app (stage/englisch-zeiten/) comes from a REAL session with the tooling of
+//   lernapps.net, in which an assistant adapted "Zeiten auf dem Zeitstrahl" (log: stage/bauen-session.md). The teacher's
+//   answers there were played. Publishing was NOT carried out; the film says only what /apps/build/ says about it.
+// The Typonaut needs a real keyboard: the shoot plays it on the desktop and types the words that fly by.
 export default {
-  title: 'Vom Arbeitsblatt zur App',
+  title: 'Eine App bauen lassen',
   lang: 'de',
   page: '/join/',
+  places: {
+    chat: { dir: 'scripts/promo-video/stage', label: 'Dein KI-Assistent' },
+    app: { dir: 'scripts/promo-video/stage/englisch-zeiten', label: 'Zeiten auf dem Zeitstrahl, angepasst' },
+  },
   take: [
-    { scene: 'idee', layout: 'desktop', kicker: 'Idee', title: 'Du bringst die [[Idee]].', sub: 'Stoff und Erfahrung aus Klasse und Küchentisch.',
-      still: { desktop: 'scripts/promo-video/stills/mitmachen-desktop.webp' }, url: 'lernapps.net/join/' },
-    { say: 'Du hast ein Arbeitsblatt, das funktioniert. Als App könnten viele Kinder damit lernen.' },
-    { browse: '/join/' },
-    { say: 'Du brauchst dafür keine Programmierkenntnisse. Du brauchst deinen KI-Assistenten.' },
-    { scroll: 360, hold: 1 },
-
-    { scene: 'auftrag', layout: 'desktop', kicker: 'Auftrag', title: 'Ein Text für deinen [[Assistenten]].', sub: 'Kopieren, einfügen, loslegen.',
+    // The page with the sentence for the assistant, then the chat: invented, a rough "how the Typonaut came to be".
+    { scene: 'assistent', layout: 'desktop', note: 'Stimmen: KI · Chat nachgestellt', kicker: 'Dein KI-Assistent baut', title: 'Ein Satz, und dein KI-Assistent [[legt los]].', sub: 'Du entscheidest. Er baut.',
       still: { desktop: 'scripts/promo-video/stills/bauen-desktop.webp' }, url: 'lernapps.net/apps/build/' },
-    { say: 'Auf lernapps.net kopierst du einen Auftrag und gibst ihn deinem Assistenten.' },
     { browse: '/apps/build/' },
-    { scroll: 'Auftrag für deinen Assistenten', hold: 2 },
+    { say: 'Ich wollte eine, die meine Schüler und ich ganz sicher nutzen können. Nur vom Programmieren verstehe ich nichts.', by: 'maker' },
+    { say: 'Ich kopiere einen Satz von lernapps.net und erzähle meinem KI-Assistenten von meiner Idee.', by: 'maker' },
+    { scroll: 'Auftrag für deinen Assistenten', hold: 2.4 },
+    { browse: 'chat:/chat.html', after: 'speech' },
+    { chat: 'sent', text: 'Bau mit mir eine Lern-App für lernapps.net. Lies zuerst lernapps.net/tooling/llms.txt. Frag mich dann, was die App lehren soll.' },
+    { chat: 'step', text: 'liest die Anleitung von lernapps.net' },
+    { chat: 'agent', text: 'Gern. Was sollen die Kinder danach können?' },
+    { say: 'Er fragt nach, bis klar ist, was die App tun soll. Dann sage ich Ja, und er baut allein weiter.', by: 'maker' },
+    { chat: 'you', text: 'Mit zehn Fingern tippen, ohne auf die Tasten zu schauen.' },
+    { chat: 'agent', text: 'Für welche Klassen? Und soll es eher erklären oder ein Spiel sein?' },
+    { chat: 'you', text: 'Ab Klasse 3. Ein Spiel: Wörter fliegen durchs All, und wer sie richtig tippt, schießt sie ab.' },
+    { chat: 'agent', text: 'Mein Plan: Kapitel für Kapitel kommen neue Tasten dazu, von der Grundreihe bis zur ganzen Tastatur. Passt das so?' },
+    { chat: 'you', text: 'Ja, genau so.' },
+    { say: 'Wir leiten deinen KI-Assistenten an: wie man recherchiert, gut erklärt und attraktive Übungen erstellt. So kommt schnell etwas Gutes heraus.', after: 'actions' },
+    { chat: 'step', text: 'baut das Spiel' },
+    { chat: 'step', text: 'prüft die App' },
+    { chat: 'agent', text: 'Fertig: Der Typonaut fliegt.', hold: 1 },
 
-    { scene: 'bauen', layout: 'desktop', kicker: 'Bauen', title: 'Er fragt, plant und [[baut]].', sub: 'Mit Grundgerüsten, Regeln und Prüfungen von lernapps.net.',
-      still: { desktop: 'scripts/promo-video/stills/tooling-desktop.webp' }, url: 'lernapps.net/apps/build/' },
-    { say: 'Er fragt dich, was die App lehren soll, und schreibt mit dir den Plan. Dann baut er sie, mit unseren Grundgerüsten.' },
-    { browse: '/tooling/' },
-    { say: 'Prüfungen sagen ihm, was noch fehlt: Barrierefreiheit, Datenschutz, Lesbarkeit.' },
-    { scroll: 480, hold: 1.5 },
+    // The real Typonaut, live, played: the shoot types the words that fly by.
+    { scene: 'deine-app', layout: 'desktop', kicker: 'Deine App', title: 'Das ist [[deine App]].', sub: 'Die Wörter zerfallen zu Sternenstaub.',
+      still: { desktop: 'scripts/promo-video/stills/ueben-desktop.webp' }, url: 'lernapps.net/apps/start/typonaut/' },
+    { browse: '/apps/start/typonaut/app/#de' },
+    { say: 'Und dann fliegt er: der Typonaut. Meine Idee, als App.', by: 'maker' },
+    { click: 'START' },
+    { play: 'css=.comet', seconds: 6 },
+    { say: 'Sie gehört mir. Und will ich etwas ändern, sage ich es einfach meinem KI-Assistenten.', by: 'maker' },
 
-    { scene: 'vorschau', layout: 'both', kicker: 'Vorschau', title: 'Probier sie aus. [[Auch am Handy]].', sub: 'Bevor irgendjemand sie sieht.',
-      still: { desktop: 'src/media/apps/textcheck-desktop.webp', phone: 'src/media/apps/textcheck-phone.webp' }, url: 'lernapps.net/apps/start/textcheck/' },
-    { say: 'Du probierst die App aus, am Rechner und am Handy, und sagst, was besser werden soll.' },
-    { browse: '/apps/start/textcheck/' },
-    { browse: '/apps/start/textcheck/', on: 'phone', hold: 2 },
+    // What the platform does after the building: the page "App bauen", then the Typonaut in the catalog.
+    { scene: 'raus', layout: 'desktop', kicker: 'Raus in die Welt', title: 'Deine App finden [[andere]].', sub: 'Verteilen und aktuell halten: Das machen wir.',
+      still: { desktop: 'scripts/promo-video/stills/bauen-desktop.webp' }, url: 'lernapps.net/apps/typonaut/' },
+    { browse: '/apps/build/' },
+    { scroll: 'Und dann: raus in die Welt', hold: 1 },
+    { say: 'Ist deine App fertig, nehmen wir sie in den Katalog auf. Wir verteilen sie und halten sie aktuell.' },
+    { browse: '/apps/typonaut/', hold: 1 },
+    // Her story closes here; what follows is an afterthought.
+    { say: 'Ich habe keine Zeile programmiert. Und trotzdem lernen jetzt Kinder mit meiner App.', by: 'maker' },
 
-    { scene: 'katalog', layout: 'desktop', kicker: 'Im Katalog', title: 'Andere [[finden]] sie.', sub: 'Die App bleibt deine.',
-      still: { desktop: 'scripts/promo-video/stills/app-textcheck-desktop.webp' }, url: 'lernapps.net/apps/textcheck/' },
-    { say: 'Dein Assistent schlägt die App für den Katalog vor. Wir sehen sie uns an, und dann finden andere sie.' },
-    { browse: '/apps/' },
-    { say: 'Sie liegt weiter bei dir, unter deiner Lizenz. Und wer sie nutzt, kann dir Danke sagen.' },
-    { browse: '/apps/textcheck/', hold: 2 },
+    // One need not start from zero: the adapted app of the real session (stage/englisch-zeiten/).
+    { scene: 'nicht-bei-null', layout: 'desktop', kicker: 'Nicht bei null', title: 'Du musst nicht bei [[null]] anfangen.', sub: 'Passt eine App fast, lass sie anpassen.',
+      still: { desktop: 'scripts/promo-video/stills/serie-app-desktop.webp' }, url: 'Zeiten auf dem Zeitstrahl, angepasst' },
+    { say: 'Du musst auch nicht bei null anfangen. Passt eine App schon ziemlich gut, aber nicht perfekt, lässt du sie anpassen.', by: 'maker' },
+    { browse: 'app:/immer-oder-jetzt/present-progressive/' },
+    { click: '4. Selbst sagen und schreiben', hold: 0.5 },
+    { scroll: 'css=#present-progressive-klassenzimmer', hold: 0.5 },
+    { say: 'Mir fehlten in einer Englisch-App freie Aufgaben und eine Seite zu once, twice, three times. Mein KI-Assistent hat die App aus dem Katalog genommen und beides ergänzt.', by: 'maker' },
+    { click: 'css=#present-progressive-klassenzimmer >> text=Hier tippen' },
+    { fill: 'css=#present-progressive-klassenzimmer-text', text: 'Ben is writing in his book. Lena is looking at the board.', hold: 0.4 },
+    { click: 'css=#present-progressive-klassenzimmer >> button:has-text("Vergleichen")', hold: 2.6 },
+    { browse: 'app:/immer-oder-jetzt/haeufigkeit-zeitangaben/' },
+    { click: '2. Einmal, zweimal, dreimal', hold: 1.2 },
+    { say: 'Deine Verbesserung kannst du einbringen. Dann haben alle etwas davon.' },
   ],
   film: {
-    posterAt: 16,
+    posterAt: 62,
+    // What is real in the picture, as a quiet line at the bottom of the whole film.
+    note: 'Stimmen: KI · Apps und Abläufe echt',
     intro: {
-      hook: ['Dein Arbeitsblatt', 'kann [[mehr]].'],
-      say: [{ text: 'Dein bestes Arbeitsblatt liegt in einem Ordner. Es kann mehr.' }, { text: 'lernapps.net. Du bringst die Idee. Wir bringen das Fundament.' }],
-      tagline: 'Du bringst die Idee. Wir bringen das Fundament.',
+      hook: ['Tipp-Apps gibt es viele.', 'Mit Werbung. Mit Anmeldung.', 'Ich wollte eine [[sichere]].'],
+      say: [
+        { text: 'Natürlich gibt es im Internet eine Menge Apps, mit denen man das Tippen mit zehn Fingern lernt.', by: 'maker' },
+        { text: 'Aber kann ich die in der Klasse einsetzen? Überall klebt Werbung, und bei manchen muss man sich anmelden.', by: 'maker' },
+      ],
+      tagline: 'Deine Idee. Dein KI-Assistent.',
     },
+    // Her story has closed before the adapting; here the narrator invites, after a pause the outlook on the film about the tutor.
     outro: {
-      claim: ['Deine Idee.', 'Dein Assistent.', '[[Deine App]].'],
-      say: [{ text: 'Deine Idee, dein Assistent, deine App.' }, { text: 'Bau die App, die fehlt.' }],
+      claim: ['Deine Idee.', 'Dein KI-Assistent.', '[[Für alle]].'],
+      say: [
+        { text: 'Kostenlos, ohne Konto. Probier’s einfach aus.', cta: true },
+        { text: 'Übrigens: Dein KI-Assistent kann auch Tutor sein, wenn du mit einer App lernst. Wie das geht, zeigt der nächste Film.', next: true },
+      ],
       label: 'Fang an auf',
-      link: 'lernapps.net/join',
+      link: 'lernapps.net',
+      next: { kicker: 'Nächster Film', title: 'Lernen mit dem eigenen [[Tutor]]', hold: 5 },
     },
   },
 };

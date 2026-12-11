@@ -18,6 +18,8 @@ export default {
   // The figure of the tutor film: a schoolboy (a boy on purpose, so that maths does not get a stereotype). A child's
   // voice from the voice library of ElevenLabs, chosen by the owner from three samples.
   student: { id: 'uM8iMoqaSe1eDaJiWfxf', name: 'Junge', settings: { stability: 0.2, similarity_boost: 0.75, style: 0.7, use_speaker_boost: true } },
+  // The figure of the film about building: a teacher who adapts an app (first person). Matilda, chosen by the owner.
+  maker: { id: 'XrExE9yKIg1WjnnlVkGX', name: 'Matilda', settings: { stability: 0.2, similarity_boost: 0.75, style: 0.7, use_speaker_boost: true } },
   // How the voice gets a name that it would speak badly as written: [written, spoken].
   // Capitals stress a word: the voice gets "DICH", the picture keeps "dich".
   say: [['lernapps.net', 'Lern-Äpps Punkt Net'], ['eine App für dich bleiben', 'eine App für DICH bleiben'], ['Aber mit deinem Assistenten', 'Aber mit DEINEM Assistenten']],

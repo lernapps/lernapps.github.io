@@ -26,6 +26,7 @@ export function lengthOf(b) {
   if (b.press) return 0.5;
   if (b.list) return 0.6;
   if (b.pick) return 0.8;
+  if (b.play) return b.seconds;
   // In the chat the creator types fast; the assistant's answer and each of its steps take a moment to appear.
   if (b.chat) return b.chat === 'you' ? b.text.length / CHAT_CPS + 0.9 : b.chat === 'agent' ? 1.2 : b.chat === 'sent' ? 0.6 : b.chat === 'step' ? 0.7 : 0.5;
   return 0;
