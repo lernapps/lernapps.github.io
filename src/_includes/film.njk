@@ -12,13 +12,14 @@
 {%- set f = films[filmName] -%}
 {%- set FT = l.t.film -%}
 {%- set foreign = f.lang != l.code -%}
+{%- set names = { de: 'Deutsch', en: 'English' } -%}
 {%- set n = films[f.next] if f.next and f.video else null -%}
 {%- if n and not n.video %}{% set n = null %}{% endif -%}
 <figure class="film{% if filmSmall %} film-sm{% endif %}" data-film="{{ filmName }}">
   <div class="film-stage">
     <img src="{{ f.poster | own }}" alt="" width="1280" height="720" loading="lazy">
     {%- if f.video %}
-    <a class="film-play" href="{{ f.video | own }}" data-film-play{% if f.vtt %} data-vtt="{{ f.vtt | own }}"{% endif %} data-lang="{{ f.lang }}" data-captions="{{ FT.captions }}"{% if n %} data-next-at="{{ f.nextAt }}"{% endif %}>
+    <a class="film-play" href="{{ f.video | own }}" data-film-play{% if f.vtt %} data-vtt="{{ f.vtt | own }}"{% endif %} data-lang="{{ f.lang }}" data-captions="{{ names[f.lang] }}"{% if foreign and f.subs[l.code] %} data-vtt-page="{{ f.subs[l.code] | own }}" data-lang-page="{{ l.code }}" data-captions-page="{{ names[l.code] }}"{% endif %}{% if n %} data-next-at="{{ f.nextAt }}"{% endif %}>
       <span class="film-btn" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>
       <span class="sr-only">{{ FT.play }}:</span>
     {%- else %}

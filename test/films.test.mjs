@@ -64,3 +64,17 @@ test('a film that announces a next film names one that exists and has a page', (
     assert.ok(film.nextAt > 0 && film.nextAt < film.seconds, `${film.name}: the outlook begins within the film`);
   }
 });
+
+test('the subtitles in other languages are those of the film, sentence by sentence', async () => {
+  const { translate } = await import('../scripts/promo-video/subtitles.mjs');
+  const fs = await import('node:fs');
+  const media = new URL('../src/media/films/', import.meta.url);
+  for (const film of Object.values(films).filter(f => f.vtt)) {
+    for (const [lang, file] of Object.entries(film.subs)) {
+      const lines = (await import(`../scripts/promo-video/subtitles/${lang}.mjs`)).default;
+      const want = translate(fs.readFileSync(new URL(`${film.name}.vtt`, media), 'utf8'), lines);
+      assert.equal(fs.readFileSync(new URL(file.split('/').pop(), media), 'utf8'), want, `${film.name}: subtitles in ${lang}`);
+    }
+    assert.ok(film.subs.en, `${film.name}: English subtitles`);
+  }
+});

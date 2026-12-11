@@ -13,9 +13,13 @@ for (const link of document.querySelectorAll("[data-film-play]")) {
       video.poster = stage.querySelector("img").currentSrc;
       video.src = link.href;
       video.setAttribute("aria-label", link.querySelector(".film-title").textContent);
-      if (link.dataset.vtt) {
+      // Subtitles: in the film's language, off until asked for. On a page in another language the film also has
+      // subtitles in that language, and they are on.
+      const d = link.dataset;
+      const tracks = [[d.vttPage, d.langPage, d.captionsPage, true], [d.vtt, d.lang, d.captions, false]];
+      for (const [src, srclang, label, on] of tracks.filter(([src]) => src)) {
         const track = document.createElement("track");
-        Object.assign(track, { kind: "captions", src: link.dataset.vtt, srclang: link.dataset.lang, label: link.dataset.captions });
+        Object.assign(track, { kind: on ? "subtitles" : "captions", src, srclang, label, default: on });
         video.append(track);
       }
       stage.replaceChildren(video);

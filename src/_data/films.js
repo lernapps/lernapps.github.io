@@ -31,6 +31,8 @@ export default async function () {
       poster: `/media/films/${name}.webp`,
       video: has(`${name}.mp4`) ? `/media/films/${name}.mp4` : null,
       vtt: has(`${name}.vtt`) ? `/media/films/${name}.vtt` : null,
+      // Subtitles in other languages (scripts/promo-video/subtitles.mjs): language → file.
+      subs: Object.fromEntries(fs.readdirSync(media).filter((f) => f.startsWith(`${name}.`) && /^[^.]+\.[a-z]+\.vtt$/.test(f)).map((f) => [f.split(".")[1], `/media/films/${f}`])),
       chapters: chapters(sp).map((c) => {
         const t = real.chapters?.[c.id] ?? c.t;
         return { id: c.id, t, time: clock(t), label: c.label, title: plain(c.title) };
