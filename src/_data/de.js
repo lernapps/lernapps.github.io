@@ -491,6 +491,7 @@ export default {
     from: "Im Film ab",
     text: "Textfassung lesen",
     captions: "Untertitel",
+    next: "Nächster Film",
     more: "Mehr dazu",
   },
 

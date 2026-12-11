@@ -52,13 +52,35 @@ account. Each film carries this message with its own aspect; none is a tour of t
 12. **Show the way, not pages.** Someone searches, a class solves a real exercise (wrong, then right), an assistant
     builds, the result is used. Scrolling over a page is no scene.
 
+## The German of the films
+
+Good German as Wolf Schneider teaches it. The owner's editor revises every text by these rules before it is spoken:
+
+- **Main things in main clauses.** One thought, one sentence. No nested clauses; a subordinate clause follows its
+  main clause, it does not sit inside it.
+- **Verbs, not nouns.** "Die App sagt ihr, was falsch war", not "Rückmeldung auf typische Fehler". No words on
+  -ung, -heit, -keit where a verb can do the work.
+- **Concrete, short, everyday words.** "hilft jedem einzeln", not "unterstützt individuell". No foreign word where
+  a German one says it; no "dieser", "welcher", "erfolgen", "ermöglichen".
+- **Active voice, and a person who acts.** "Wir verteilen sie", not "Um die Verteilung kümmern wir uns".
+- **No filler.** Cut "eigentlich", "irgendwie", "sozusagen", "im Grunde"; keep a filler only where the figure would
+  truly say it.
+- **What belongs together stays together.** At most a few words between subject and verb, between the halves of a
+  verb, between article and noun. No chains of prepositions ("von der Homepage von …").
+- **Whole sentences, not fragments.** Short is good; a row of verbless scraps is not. Vary the length: a short
+  sentence after two longer ones lands.
+- **For the ear.** The text is heard once. Read it aloud in your head: no word the listener has to spell, the
+  important word at the end of the sentence.
+
 ## Shape of a film
 
 - Hook (the occasion, in the figure's words) → scenes of the way → the platform's part → end.
 - The end has three steps: the figure closes her story (takes up the hook), the narrator invites ("Kostenlos, ohne
   Konto. Probier’s einfach aus."), and after a pause an outlook on the next film on a card of its own
-  (`outro.next`; its lower half stays free for the end screen of a video platform). The outlook names a film that
-  is planned: the film about building, of which adapting is a part.
+  (`outro.next`; its lower half stays free for the end screen of a video platform). `outro.next.film` names the next
+  film: from the second the outlook begins, the site lays a link to that film's page over the player (`src/film.js`).
+  Every film announces one: the films for teachers, parents and the tutor point to the film about building, that one
+  to the tutor.
 - Length follows the story; the teachers' film is 2:21. Cut what repeats before you cut a step of the way.
 
 ## Voices and sound

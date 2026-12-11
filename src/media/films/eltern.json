@@ -1,10 +1,11 @@
 {
-  "seconds": 131,
+  "seconds": 130,
   "chapters": {
     "finden": 13,
     "erklaeren": 38,
     "arbeit": 54,
     "deine-app": 78,
     "fuer-alle": 93
-  }
+  },
+  "nextAt": 116.32
 }

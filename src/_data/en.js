@@ -490,6 +490,7 @@ export default {
     from: "In the film from",
     text: "Read the text version",
     captions: "Subtitles",
+    next: "Next film",
     more: "More about this",
   },
 

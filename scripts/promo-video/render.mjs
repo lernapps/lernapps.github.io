@@ -9,6 +9,7 @@
 //   node render.mjs <screenplay> --site          what the site shows: the still picture in
 //                                                src/media/films/ and, if the film is rendered, a
 //                                                smaller copy of the video and its subtitles
+import { write as writeSubtitles } from './subtitles.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -108,9 +109,10 @@ if (has('--still')) {
     const copy = path.join(P.media, `${name}.mp4`);
     ff(['-i', P.video, '-vf', 'scale=1280:-2', '-c:v', 'libx264', '-preset', 'slow', '-crf', '27', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', copy]);
     fs.writeFileSync(path.join(P.media, `${name}.vtt`), voice.vtt(voice.spoken(sp, footage)));
+    await writeSubtitles(); // the same in other languages (subtitles/<lang>.mjs)
     // The real times of the film, for the pages: the build of the site then needs neither the clips nor ffprobe.
     const seconds = Math.round(Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', copy]).toString()));
-    const real = { seconds, chapters: Object.fromEntries(chapters(sp).map(c => [c.id, c.t])) };
+    const real = { seconds, chapters: Object.fromEntries(chapters(sp).map(c => [c.id, c.t])), ...(sp.nextAt !== undefined ? { nextAt: sp.nextAt } : {}) };
     fs.writeFileSync(path.join(P.media, `${name}.json`), JSON.stringify(real, null, 2) + '\n');
     console.log(`render: ${copy} (${(fs.statSync(copy).size / 1e6).toFixed(1)} MB) and its subtitles; "publish.sh" uploads the video`);
   } else {

@@ -46,7 +46,7 @@
         <p class="text-slate-300 mb-6 sm:mb-8 max-w-2xl" style="font-size: clamp(1.0625rem, 2vw, 1.25rem); line-height: 1.5;">{{ R.subtitle }}</p>
         <a href="{{ R.primaryHref | own }}" class="inline-flex items-center gap-2 px-5 sm:px-7 py-3 sm:py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-colors">{{ R.primary }} →</a>
         </div>
-        {%- set filmName = FP.film %}{% set filmSmall = false %}{% set filmChapters = true %}{% set filmText = true %}
+        {%- set filmName = FP.film %}{% set filmSmall = false %}{% set filmChapters = false %}{% set filmText = true %}
         {% include "film.njk" %}
         </div>
         {%- if R.build %}

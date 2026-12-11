@@ -1,5 +1,5 @@
 // The films (_includes/film.njk): a click on the play button or on a chapter plays the film in place of its still
-// picture, with subtitles. Without this script the button is a link to the video file. Nothing of a video loads
+// picture, with subtitles to switch on. Without this script the button is a link to the video file. Nothing of a video loads
 // before the click.
 for (const link of document.querySelectorAll("[data-film-play]")) {
   const figure = link.closest("[data-film]");
@@ -13,12 +13,31 @@ for (const link of document.querySelectorAll("[data-film-play]")) {
       video.poster = stage.querySelector("img").currentSrc;
       video.src = link.href;
       video.setAttribute("aria-label", link.querySelector(".film-title").textContent);
-      if (link.dataset.vtt) {
+      // Subtitles: in the film's language, off until asked for. On a page in another language the film also has
+      // subtitles in that language, and they are on.
+      const d = link.dataset;
+      const tracks = [[d.vttPage, d.langPage, d.captionsPage, true], [d.vtt, d.lang, d.captions, false]];
+      for (const [src, srclang, label, on] of tracks.filter(([src]) => src)) {
         const track = document.createElement("track");
-        Object.assign(track, { kind: "captions", src: link.dataset.vtt, srclang: link.dataset.lang, label: link.dataset.captions, default: true });
+        Object.assign(track, { kind: on ? "subtitles" : "captions", src, srclang, label, default: on });
         video.append(track);
       }
       stage.replaceChildren(video);
+      // The next film: when this film announces it, its link moves from under the stage onto the film. A browser
+      // shows nothing but the video in full screen, so the full screen ends then. Going back in the film removes it.
+      const next = figure.querySelector("[data-film-next]");
+      const at = Number(link.dataset.nextAt);
+      if (next && at) {
+        const home = next.nextSibling;
+        video.addEventListener("timeupdate", () => {
+          const due = video.currentTime >= at;
+          if (due === stage.contains(next)) return;
+          if (due) {
+            if (document.fullscreenElement === video) document.exitFullscreen().catch(() => {});
+            stage.append(next);
+          } else figure.insertBefore(next, home);
+        });
+      }
     }
     video.currentTime = seconds;
     video.play().catch(() => {});
