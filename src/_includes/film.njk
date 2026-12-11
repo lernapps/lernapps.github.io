@@ -46,8 +46,9 @@
   {%- if filmText and f.video %}
   <details class="film-text">
     <summary>{{ FT.text }}</summary>
-    <div{% if foreign %} lang="{{ f.lang }}"{% endif %}>
-      {%- for p in f.transcript %}
+    {%- set own_text = f.transcripts[l.code] if foreign else null %}
+    <div{% if foreign and not own_text %} lang="{{ f.lang }}"{% endif %}>
+      {%- for p in (own_text or f.transcript) %}
       <p>{% if p.title %}<b>{{ p.title }}</b> {% endif %}{{ p.text }}</p>
       {%- endfor %}
     </div>

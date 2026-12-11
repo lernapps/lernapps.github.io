@@ -78,3 +78,7 @@ test('the subtitles in other languages are those of the film, sentence by senten
     assert.ok(film.subs.en, `${film.name}: English subtitles`);
   }
 });
+
+test('every film with a video has its text version in English', () => {
+  for (const film of Object.values(films).filter(f => f.vtt)) assert.ok(film.transcripts.en, `${film.name}: a heading or a sentence has no English version`);
+});

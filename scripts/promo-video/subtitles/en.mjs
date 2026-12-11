@@ -1,4 +1,5 @@
-// The English subtitles of the films: every spoken sentence of a screenplay and what it says in English.
+// The English subtitles and text versions of the films: every spoken sentence of a screenplay, and every heading of
+// a text version, in English.
 // "node subtitles.mjs" (one folder up) writes src/media/films/<name>.en.vtt from the German subtitles and this list; the page shows
 // them when it is in English. A sentence that is missing here stops that script and fails test/films.test.mjs.
 export default {
@@ -67,4 +68,24 @@ export default {
   'Mir fehlten in einer Englisch-App freie Aufgaben und eine Seite zu once, twice, three times. Mein KI-Assistent hat die App aus dem Katalog genommen und beides ergänzt.': 'In an English app I missed open tasks and a page on once, twice, three times. My AI assistant took the app from the catalog and added both.',
   'Deine Verbesserung kannst du einbringen. Dann haben alle etwas davon.': 'You can contribute your improvement. Then everyone benefits.',
   'Übrigens: Dein KI-Assistent kann auch Tutor sein, wenn du mit einer App lernst. Wie das geht, zeigt der nächste Film.': 'By the way: your AI assistant can also be a tutor while you learn with an app. The next film shows how.',
+  // The headings of the text version (the titles of the scenes), for the English pages.
+  'Ein Kollege hat schon was gebaut? Super!': 'A colleague has already built something? Great!',
+  'QR-Code an die Wand. Los.': 'QR code on the wall. Go.',
+  'Fehlt was? Bau es selbst.': 'Something missing? Build it yourself.',
+  'Das ist meine App.': 'This is my app.',
+  'Aus deiner Übung wird eine App für alle.': 'Your exercise becomes an app for everyone.',
+  'Gibt es dazu schon was? Ja.': 'Is there something on it already? Yes.',
+  'Sie macht allein weiter.': 'She carries on by herself.',
+  'Aus den Arbeitsblättern wird eine Übung.': 'The worksheets become an exercise.',
+  'Das ist ihre Übung.': 'This is her exercise.',
+  'Hilft sie auch anderen? Gib sie weiter.': 'Does it help others too? Pass it on.',
+  'Tatsächlich: Da ist eine.': 'Indeed: there is one.',
+  'Falsch. Und warum?': 'Wrong. And why?',
+  'Ich schalte meinen Tutor dazu.': 'I switch on my tutor.',
+  'Er rechnet nicht für mich.': 'It does not calculate for me.',
+  'Gelöst wird in der App.': 'The solving happens in the app.',
+  'Ein Satz, und dein KI-Assistent legt los.': 'One sentence, and your AI assistant gets going.',
+  'Das ist deine App.': 'This is your app.',
+  'Deine App finden andere.': 'Others find your app.',
+  'Du musst nicht bei null anfangen.': 'You need not start from zero.',
 };

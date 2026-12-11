@@ -12,6 +12,11 @@ const has = (file) => fs.existsSync(new URL(file, media));
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.round(s) % 60).padStart(2, "0")}`;
 const plain = (s) => s.replace(/\[\[(.+?)\]\]/g, "$1");
 
+// The sentences and headings of the films in other languages (scripts/promo-video/subtitles/<lang>.mjs).
+const tool = new URL("../../scripts/promo-video/subtitles/", import.meta.url);
+const tongues = {};
+for (const file of fs.readdirSync(tool).filter((f) => f.endsWith(".mjs"))) tongues[file.slice(0, -4)] = (await import(new URL(file, tool))).default;
+
 export default async function () {
   const films = {};
   for (const name of names()) {
@@ -38,6 +43,8 @@ export default async function () {
         return { id: c.id, t, time: clock(t), label: c.label, title: plain(c.title) };
       }),
       transcript: transcript(sp).map((p) => ({ title: p.title && plain(p.title), text: p.lines.join(" ") })),
+      // The text version in another language, when every heading and sentence has its translation.
+      transcripts: Object.fromEntries(Object.entries(tongues).map(([lang, say]) => [lang, transcript(sp).map((p) => ({ title: p.title && say[plain(p.title)], text: p.lines.map((line) => say[line]).join(" "), whole: (!p.title || say[plain(p.title)]) && p.lines.every((line) => say[line]) }))]).filter(([, parts]) => parts.every((p) => p.whole))),
     };
   }
   return films;
