@@ -44,3 +44,19 @@ a.film-play:focus-visible { outline: 3px solid #facc15; outline-offset: -3px; bo
 /* On a small stage the note "film follows" moves up and shrinks, so that it stays clear of the title. */
 .film-sm .film-soon { top: 30%; font-size: 0.75rem; padding: 0.3rem 0.75rem; }
 @media (max-width: 40rem) { .film-soon { top: 30%; font-size: 0.75rem; padding: 0.3rem 0.75rem; } }
+
+/* The next film: under the stage a quiet link; laid over the film (film.js) a card above the player's controls. */
+.film-next { display: inline-flex; align-items: center; gap: 0.75rem; margin-top: 0.9rem; padding: 0.4rem 0.9rem 0.4rem 0.4rem; border-radius: 0.75rem; border: 1px solid #64748b; color: inherit; text-decoration: none; max-width: 100%; }
+.film-next img { width: 5.5rem; height: auto; aspect-ratio: 16 / 9; border-radius: 0.5rem; flex: none; }
+.film-next > span { display: grid; gap: 0.1rem; min-width: 0; }
+.film-next-title { font-weight: 700; line-height: 1.25; }
+.film-next:hover { border-color: #facc15; }
+.film-next:focus-visible { outline: 3px solid #60a5fa; outline-offset: 2px; }
+.film-stage .film-next { position: absolute; left: 50%; top: 6%; transform: translateX(-50%); margin: 0; width: max-content; max-width: 92%; background: rgba(15, 23, 42, 0.96); border: 2px solid #facc15; color: #fff; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); }
+.film-stage .film-next img { position: static; width: clamp(4.5rem, 18%, 9rem); height: auto; }
+.film-next .film-tag { white-space: nowrap; }
+.film-stage .film-next .film-tag { color: #facc15; }
+.film-stage .film-next:focus-visible { outline-color: #fff; }
+/* A small film beside other content shows the next film only on the film itself. */
+.film-sm > .film-next { display: none; }
+.film-stage .film-next { display: inline-flex; }

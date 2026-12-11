@@ -19,6 +19,21 @@ for (const link of document.querySelectorAll("[data-film-play]")) {
         video.append(track);
       }
       stage.replaceChildren(video);
+      // The next film: when this film announces it, its link moves from under the stage onto the film. A browser
+      // shows nothing but the video in full screen, so the full screen ends then. Going back in the film removes it.
+      const next = figure.querySelector("[data-film-next]");
+      const at = Number(link.dataset.nextAt);
+      if (next && at) {
+        const home = next.nextSibling;
+        video.addEventListener("timeupdate", () => {
+          const due = video.currentTime >= at;
+          if (due === stage.contains(next)) return;
+          if (due) {
+            if (document.fullscreenElement === video) document.exitFullscreen().catch(() => {});
+            stage.append(next);
+          } else figure.insertBefore(next, home);
+        });
+      }
     }
     video.currentTime = seconds;
     video.play().catch(() => {});

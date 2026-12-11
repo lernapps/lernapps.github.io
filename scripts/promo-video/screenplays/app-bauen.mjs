@@ -97,7 +97,7 @@ export default {
       ],
       label: 'Fang an auf',
       link: 'lernapps.net',
-      next: { kicker: 'Nächster Film', title: 'Lernen mit dem eigenen [[Tutor]]', hold: 5 },
+      next: { film: 'tutor', kicker: 'Nächster Film', title: 'Lernen mit dem eigenen [[Tutor]]', hold: 3 },
     },
   },
 };

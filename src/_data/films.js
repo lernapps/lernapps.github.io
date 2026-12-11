@@ -21,6 +21,10 @@ export default async function () {
     films[name] = {
       name,
       title: sp.title,
+      page: sp.page,
+      // The film that this one announces at its end (outro.next.film) and the second from which the page links it.
+      next: sp.film.outro.next?.film || null,
+      nextAt: Math.floor(real.nextAt ?? sp.nextAt ?? seconds),
       lang: sp.lang || "de",
       seconds,
       length: clock(seconds),

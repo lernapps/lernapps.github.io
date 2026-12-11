@@ -110,6 +110,8 @@ export function time(sp) {
   outro.seconds = r(Math.max(t + 1.4, outro.ctaAt + 3) + (outro.nextAt !== undefined ? (outro.next?.hold ?? 4) : 0));
   sp.takeSeconds = schedule(sp.take, len);
   sp.seconds = r(intro.seconds + sp.takeSeconds + outro.seconds);
+  // When the outlook on the next film begins, in the seconds of the film: the site shows its link from then on.
+  if (outro.nextAt !== undefined) sp.nextAt = r(intro.seconds + sp.takeSeconds + outro.nextAt);
   return sp;
 }
 

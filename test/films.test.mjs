@@ -56,3 +56,11 @@ for (const root of ['', 'en/']) {
     }
   });
 }
+
+test('a film that announces a next film names one that exists and has a page', () => {
+  for (const film of Object.values(films).filter(f => f.next)) {
+    assert.ok(films[film.next], `${film.name}: next film "${film.next}"`);
+    assert.match(films[film.next].page, /^\/.+\/$/, `${film.next}: page`);
+    assert.ok(film.nextAt > 0 && film.nextAt < film.seconds, `${film.name}: the outlook begins within the film`);
+  }
+});

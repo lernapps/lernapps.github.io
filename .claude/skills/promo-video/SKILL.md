@@ -77,8 +77,10 @@ Good German as Wolf Schneider teaches it. The owner's editor revises every text 
 - Hook (the occasion, in the figure's words) → scenes of the way → the platform's part → end.
 - The end has three steps: the figure closes her story (takes up the hook), the narrator invites ("Kostenlos, ohne
   Konto. Probier’s einfach aus."), and after a pause an outlook on the next film on a card of its own
-  (`outro.next`; its lower half stays free for the end screen of a video platform). The outlook names a film that
-  is planned: the film about building, of which adapting is a part.
+  (`outro.next`; its lower half stays free for the end screen of a video platform). `outro.next.film` names the next
+  film: from the second the outlook begins, the site lays a link to that film's page over the player (`src/film.js`).
+  Every film announces one: the films for teachers, parents and the tutor point to the film about building, that one
+  to the tutor.
 - Length follows the story; the teachers' film is 2:21. Cut what repeats before you cut a step of the way.
 
 ## Voices and sound

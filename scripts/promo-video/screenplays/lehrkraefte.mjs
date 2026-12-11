@@ -96,7 +96,7 @@ export default {
       ],
       label: 'Fang an auf',
       link: 'lernapps.net',
-      next: { kicker: 'Nächster Film', title: 'Eine App [[bauen]] lassen', hold: 5 },
+      next: { film: 'app-bauen', kicker: 'Nächster Film', title: 'Eine App [[bauen]] lassen', hold: 3 },
     },
   },
 };
