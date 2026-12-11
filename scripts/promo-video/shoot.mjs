@@ -130,9 +130,11 @@ for (const cam of Object.keys(footage.cameras)) {
   const c = CAMERAS[cam];
   const context = await browser.newContext({
     viewport: { width: c.width, height: c.height }, deviceScaleFactor: c.scale, locale: sp.lang === 'en' ? 'en-GB' : 'de-DE',
-    colorScheme: 'light', reducedMotion: 'no-preference', ...(cam !== 'desktop' ? { isMobile: true, hasTouch: true } : {}),
+    colorScheme: 'light', reducedMotion: 'no-preference', permissions: ['clipboard-read', 'clipboard-write'], // the button "Hilfe" copies text ...(cam !== 'desktop' ? { isMobile: true, hasTouch: true } : {}),
   });
   pages[cam] = await context.newPage();
+  // The button "Hilfe" opens the assistant's site in a new tab. The film never shows it: close it at once.
+  context.on('page', p => p.close().catch(() => {}));
   await pages[cam].setContent('<body style="background:#fff"></body>');
 }
 
@@ -233,7 +235,12 @@ for (const b of sp.take) {
     } else if (b.chat === 'you') {
       // The creator types a message into the chat and sends it.
       await page.locator('#prompt').click();
-      await page.keyboard.type(b.text, { delay: 1000 / CHAT_CPS });
+      // A line break in the text is Shift+Enter: a plain Enter sends the message.
+      const rows = b.text.split('\n');
+      for (const [i, row] of rows.entries()) {
+        if (i) await page.keyboard.press('Shift+Enter');
+        await page.keyboard.type(row, { delay: 1000 / CHAT_CPS });
+      }
       await sleep(350);
       await page.keyboard.press('Enter');
     } else if (b.chat) {
@@ -250,6 +257,17 @@ for (const b of sp.take) {
       // To a number of pixels from the top, or to the first element that a selector or a text finds.
       const top = typeof b.scroll === 'number' ? b.scroll : await (await find(page, b.scroll)).evaluate(el => el.getBoundingClientRect().top + scrollY - 90);
       await page.evaluate(y => scrollTo({ top: y, behavior: 'smooth' }), top);
+    } else if (b.list) {
+      // A native select does not show its options in a screenshot: give it a size, so that they stand as a list.
+      const sel = page.locator(b.list.replace(/^css=/, '')).first();
+      await sel.evaluate(el => { el.size = el.options.length; });
+    } else if (b.pick) {
+      // Picks an option (by its value or its label) of a select and closes the list that "list" opened.
+      const sel = page.locator(b.pick.replace(/^css=/, '')).first();
+      const box = await sel.boundingBox();
+      if (box) footage.clicks.push({ t: Number((now() + 0.05).toFixed(3)), cam, x: box.x + 60, y: box.y + 20 });
+      await sel.selectOption(b.value);
+      await sel.evaluate(el => { el.size = 0; el.removeAttribute('size'); });
     } else if (b.press) {
       await page.keyboard.press(b.press);
     }

@@ -19,8 +19,8 @@ export const CAMERAS = {
 // "class" is a classroom: the desktop as the projector and the tablet three times, as the learners' devices.
 export const LAYOUTS = { desktop: ['desktop'], phone: ['phone'], both: ['desktop', 'phone'], class: ['desktop', 'tablet'] };
 
-// chat: what happens in the chat with an assistant (stage/chat.html): { chat: 'you' | 'agent' | 'step' | 'attach', text }.
-const ACTIONS = ['browse', 'click', 'fill', 'scroll', 'press', 'chat'];
+// chat: what happens in the chat with an assistant (stage/chat.html): { chat: 'you' | 'sent' | 'agent' | 'step' | 'attach', text }.
+const ACTIONS = ['browse', 'click', 'fill', 'scroll', 'press', 'chat', 'list', 'pick'];
 
 // The names of all screenplays.
 export function names() {
@@ -48,7 +48,7 @@ export function problems(sp) {
     }
     if (b.on && !(LAYOUTS[layout] || []).includes(b.on)) out.push(`${where}: the camera "${b.on}" is not in the layout "${layout}"`);
     if (b.fill && typeof b.text !== 'string') out.push(`${where}: fill needs a text`);
-    if (b.chat && (!['you', 'agent', 'step', 'attach'].includes(b.chat) || typeof b.text !== 'string')) out.push(`${where}: chat is you, agent, step or attach, with a text`);
+    if (b.chat && (!['you', 'sent', 'agent', 'step', 'attach'].includes(b.chat) || typeof b.text !== 'string')) out.push(`${where}: chat is you, sent, agent, step or attach, with a text`);
     if (typeof b.browse === 'string' && /^[a-z]+:/.test(b.browse) && !(sp.places || {})[b.browse.split(':')[0]]) out.push(`${where}: the place "${b.browse.split(':')[0]}" is not in places`);
   });
   const film = sp.film || {};

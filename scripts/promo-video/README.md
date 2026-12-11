@@ -109,7 +109,8 @@ More than pages of the site:
   same shoot a moment apart.
 - `places` names folders of the repository that the shoot serves, with the address the film shows:
   `places: { chat: { dir: 'scripts/promo-video/stage', label: 'Dein KI-Assistent' } }`, then `{ browse: 'chat:/chat.html' }`.
-- `stage/chat.html` is the chat with an assistant: `{ chat: 'attach' | 'you' | 'agent' | 'step', text }`.
+- `stage/chat.html` is the chat with an assistant: `{ chat: 'attach' | 'you' | 'sent' | 'agent' | 'step', text }`. `you` types a message into the field and sends it; `sent` puts it into the log at once, for a message that the app's button "Hilfe" passed on without typing.
+- `{ list: 'css=select' }` shows the options of a select as a standing list (a screenshot does not catch a native open select); `{ pick: 'css=select', value }` picks one and closes the list.
 - `{ fill: …, text: …, clear: true }` types over what a field holds.
 - A sentence names its voice with `by: 'figure'`; without it the narrator speaks. Also in `intro.say` and `outro.say`.
 - `film.note` is a quiet line at the bottom of the picture; a scene can set its own `note`.
