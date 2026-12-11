@@ -1,5 +1,5 @@
 // The films (_includes/film.njk): a click on the play button or on a chapter plays the film in place of its still
-// picture, with subtitles. Without this script the button is a link to the video file. Nothing of a video loads
+// picture, with subtitles to switch on. Without this script the button is a link to the video file. Nothing of a video loads
 // before the click.
 for (const link of document.querySelectorAll("[data-film-play]")) {
   const figure = link.closest("[data-film]");
@@ -15,7 +15,7 @@ for (const link of document.querySelectorAll("[data-film-play]")) {
       video.setAttribute("aria-label", link.querySelector(".film-title").textContent);
       if (link.dataset.vtt) {
         const track = document.createElement("track");
-        Object.assign(track, { kind: "captions", src: link.dataset.vtt, srclang: link.dataset.lang, label: link.dataset.captions, default: true });
+        Object.assign(track, { kind: "captions", src: link.dataset.vtt, srclang: link.dataset.lang, label: link.dataset.captions });
         video.append(track);
       }
       stage.replaceChildren(video);
