@@ -103,7 +103,7 @@ permalink: "{{ l.root }}features/index.html"
         {#- The film shows the way from an idea to a listed app; the blocks below hold the details and open on demand.
             A block that is the target of a link opens by itself (film.js); without JavaScript the reader opens it. #}
         <div class="text-slate-200 mb-10">
-        {%- set filmName = filmPlaces.maker %}{% set filmSmall = false %}{% set filmChapters = true %}{% set filmText = true %}
+        {%- set filmName = filmPlaces.maker %}{% set filmSmall = false %}{% set filmChapters = false %}{% set filmText = true %}
         {% include "film.njk" %}
         </div>
         <div class="text-white">
