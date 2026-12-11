@@ -20,26 +20,11 @@ export default {
     app: { dir: 'scripts/promo-video/stage/englisch-zeiten', label: 'Zeiten auf dem Zeitstrahl, angepasst' },
   },
   take: [
-    // The catalog is full already: explainers along the curriculum, quizzes. Her idea, a game, was missing.
-    { scene: 'idee', layout: 'desktop', kicker: 'Deine Idee', title: 'Viele Apps gibt es schon. [[Deine]] fehlt noch.', sub: 'Erklären, abfragen, spielen.',
-      still: { desktop: 'scripts/promo-video/stills/katalog-desktop.webp' }, url: 'lernapps.net/apps/' },
-    { browse: '/apps/' },
-    { say: 'Im Katalog gibt es schon eine ganze Menge Apps: viele Erklär-Apps, die sich am Lehrplan orientieren, und auch Quizze.', by: 'maker' },
-    { scroll: 'Oder wähle ein Fach', hold: 1 },
-    { scroll: 'css=#alle', hold: 1 },
-    { browse: '/apps/start/mathe-arithmetik/prozent/prozentwert/?prozentwert-rechnen=47&prozentwert-mwst=19&prozentwert-aufgabe=56' },
-    { scroll: 'css=#prozentwert-streifen', hold: 0.4 },
-    { click: 'der Prozentsatz' },
-    { click: 'Prüfen', hold: 1 },
-    { browse: '/apps/start/naturwunder-quiz/?seed=2&n=25' },
-    { say: 'Aber ich wollte das Zehnfingerschreiben nicht nur erklären. Die Kinder sollten es im Spiel erleben.', by: 'maker' },
-    { click: 'css=label:has-text("Vietnam")' },
-    { click: 'Prüfen', hold: 1 },
-
     // The page with the sentence for the assistant, then the chat: invented, a rough "how the Typonaut came to be".
     { scene: 'assistent', layout: 'desktop', note: 'Stimmen: KI · Chat nachgestellt', kicker: 'Dein KI-Assistent baut', title: 'Ein Satz, und dein KI-Assistent [[legt los]].', sub: 'Du entscheidest. Er baut.',
       still: { desktop: 'scripts/promo-video/stills/bauen-desktop.webp' }, url: 'lernapps.net/apps/build/' },
     { browse: '/apps/build/' },
+    { say: 'Ich wollte eine, die meine Schüler und ich ganz sicher nutzen können. Nur vom Programmieren verstehe ich nichts.', by: 'maker' },
     { say: 'Ich kopiere einen Satz von lernapps.net und erzähle meinem KI-Assistenten von meiner Idee.', by: 'maker' },
     { scroll: 'Auftrag für deinen Assistenten', hold: 2.4 },
     { browse: 'chat:/chat.html', after: 'speech' },
@@ -96,10 +81,10 @@ export default {
     // What is real in the picture, as a quiet line at the bottom of the whole film.
     note: 'Stimmen: KI · Apps und Abläufe echt',
     intro: {
-      hook: ['Ich hatte eine Idee.', 'Aber programmieren kann ich nicht.', '[[Kein Problem]].'],
+      hook: ['Tipp-Apps gibt es viele.', 'Mit Werbung. Mit Anmeldung.', 'Ich wollte eine [[sichere]].'],
       say: [
-        { text: 'Meine Schüler sollten endlich mit zehn Fingern tippen lernen. Nur vom Programmieren verstehe ich nichts.', by: 'maker' },
-        { text: 'Das war kein Problem.', by: 'maker' },
+        { text: 'Natürlich gibt es im Internet eine Menge Apps, mit denen man das Tippen mit zehn Fingern lernt.', by: 'maker' },
+        { text: 'Aber kann ich die in der Klasse einsetzen? Überall klebt Werbung, und bei manchen muss man sich anmelden.', by: 'maker' },
       ],
       tagline: 'Deine Idee. Dein KI-Assistent.',
     },
