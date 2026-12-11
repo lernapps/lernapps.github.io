@@ -5,7 +5,7 @@ export default {
   roles: {
     teachers: { film: "lehrkraefte", build: "app-bauen", chapters: ["finden", "bauen", "klasse", null, "klasse", "fuer-alle"] },
     parents: { film: "eltern", build: "app-bauen", chapters: ["finden", "arbeit", "finden", "erklaeren", null] },
-    students: { film: "schueler", build: null, chapters: ["erklaeren", "arbeit", "tutor", "thema", "spielen", "serie"] },
+    students: { film: "tutor", build: null, chapters: ["finden", null, "tutor-dazu", null, null, null] },
   },
   tutor: "tutor",
   maker: "app-bauen",

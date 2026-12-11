@@ -61,3 +61,7 @@ a.film-play:focus-visible { outline: 3px solid #facc15; outline-offset: -3px; bo
 /* A small film beside other content shows the next film only on the film itself. */
 .film-sm > .film-next { display: none; }
 .film-stage .film-next { display: inline-flex; }
+
+/* Under the stage the link to the next film and the text version are for screen readers and the keyboard: out of
+   sight until they have the focus, so that the page stays calm. On the film (film.js) the link is seen. */
+.film > .film-next:not(:focus-visible), .film-text:not(:focus-within):not([open]) { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
