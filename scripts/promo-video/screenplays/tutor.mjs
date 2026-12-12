@@ -7,7 +7,7 @@
 // owner's editor's: do not reword them.
 const STILL = 'scripts/promo-video/stills/katalog-desktop.webp';
 export default {
-  title: 'Festhängen? Dein Tutor fragt nach.',
+  title: 'Du hängst fest? Dein Tutor hilft.',
   lang: 'de',
   page: '/tutor/',
   places: {

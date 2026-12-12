@@ -92,5 +92,5 @@ export default {
   'Eine App bauen lassen': 'Have an app built',
   'Freitag Mathearbeit? Hilfe für zu Hause.': 'Maths test on Friday? Help for home.',
   'Morgen Vertretung? Probier’s aus.': 'Cover lesson tomorrow? Try it.',
-  'Festhängen? Dein Tutor fragt nach.': 'Stuck? Your tutor asks.',
+  'Du hängst fest? Dein Tutor hilft.': 'You are stuck? Your tutor helps.',
 };
