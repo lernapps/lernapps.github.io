@@ -23,16 +23,16 @@ concurrency:
 
 jobs:
   changes:
-    uses: lernapps/tooling/.github/workflows/changes.yml@412cd38c326be19bb66fba71f9c208b76bc6e0b3 # main
+    uses: lernapps/tooling/.github/workflows/changes.yml@5b0dbbd5b6fcee1a33b37cd9f12e13855f9507ec # main
     with:
-      tooling-ref: 412cd38c326be19bb66fba71f9c208b76bc6e0b3 # the classifier of the same commit, and TOOLING_REF of the pre-push hook
+      tooling-ref: 5b0dbbd5b6fcee1a33b37cd9f12e13855f9507ec # the classifier of the same commit, and TOOLING_REF of the pre-push hook
 
   build: # builds and checks the site
     needs: changes
     if: needs.changes.outputs.site == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: lernapps/tooling/actions/site-check@412cd38c326be19bb66fba71f9c208b76bc6e0b3 # main
+      - uses: lernapps/tooling/actions/site-check@5b0dbbd5b6fcee1a33b37cd9f12e13855f9507ec # main
 
   # The tests of the pre-push hook (npm test, test/pre-push.test.mjs); they need no install
   test:
@@ -55,7 +55,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: lernapps/tooling/actions/site-deploy@412cd38c326be19bb66fba71f9c208b76bc6e0b3 # main
+      - uses: lernapps/tooling/actions/site-deploy@5b0dbbd5b6fcee1a33b37cd9f12e13855f9507ec # main
 
   site: # required status check: always runs, fails when a job above failed or was cancelled
     needs: [changes, build, test, deploy]
