@@ -21,7 +21,7 @@ import { fileURLToPath } from "node:url";
  * run TypeScript below node_modules/, so not the installed @lernapps/tooling). The same commit as `tooling-ref` and
  * changes.yml@ in .github/workflows/ (test/pre-push.test.mjs).
  */
-export const TOOLING_REF = "5b0dbbd5b6fcee1a33b37cd9f12e13855f9507ec";
+export const TOOLING_REF = "9b8af2e3addf0885fdb33e2112d9b0aedb2c38aa";
 
 /** The steps of a scope: [name, command]; each runs after the one before has passed. */
 export function steps(scope) {
