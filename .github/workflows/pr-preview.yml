@@ -20,9 +20,9 @@ concurrency:
 
 jobs:
   changes:
-    uses: lernapps/tooling/.github/workflows/changes.yml@1eeba9c0fc1a6986b26afc8dca0f49095f07b06e # main
+    uses: lernapps/tooling/.github/workflows/changes.yml@d668d1e821939a234bd0b3c54f42ac7bbbd11dac # main
     with:
-      tooling-ref: 1eeba9c0fc1a6986b26afc8dca0f49095f07b06e # the classifier of the same commit, and TOOLING_REF of the pre-push hook
+      tooling-ref: d668d1e821939a234bd0b3c54f42ac7bbbd11dac # the classifier of the same commit, and TOOLING_REF of the pre-push hook
     permissions:
       contents: read
 
@@ -34,7 +34,7 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository &&
       (github.event.action == 'closed' || needs.changes.outputs.site == 'true')
     steps:
-      - uses: lernapps/tooling/actions/site-preview@1eeba9c0fc1a6986b26afc8dca0f49095f07b06e # main
+      - uses: lernapps/tooling/actions/site-preview@d668d1e821939a234bd0b3c54f42ac7bbbd11dac # main
         with:
           site: /
 
