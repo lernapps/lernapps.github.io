@@ -30,9 +30,9 @@
   },
   "devDependencies": {
     "@11ty/eleventy": "3.2.0",
-    "@unocss/cli": "66.14.0",
-    "@unocss/preset-typography": "66.14.0",
-    "@unocss/preset-wind4": "66.14.0"
+    "@unocss/cli": "66.15.0",
+    "@unocss/preset-typography": "66.15.0",
+    "@unocss/preset-wind4": "66.15.0"
   },
   "license": "MIT"
 }
